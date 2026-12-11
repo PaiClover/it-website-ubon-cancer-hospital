@@ -1,26 +1,288 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #1e293b;
+  --surface: #ffffff;
+  --border-subtle: #e2e8f0;
+  color-scheme: light;
+}
+
+html.dark {
+  --background: #0b1623;
+  --foreground: #e2e8f0;
+  --surface: #112236;
+  --border-subtle: #1e3550;
+  color-scheme: dark;
 }
 
 @theme inline {
+  /* Core surfaces */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-canvas: #f8fafc;
+
+  /* Midnight Clinical Navy Dark Mode surfaces */
+  --color-dark-canvas: #0b1623;
+  --color-dark-surface: #112236;
+  --color-dark-elevated: #172d45;
+  --color-dark-border: #1e3550;
+
+  /* Clinical Navy palette (Trust, Government Healthcare, IT Backbone) */
+  --color-navy-950: #091b2d;
+  --color-navy-900: #0f2942;
+  --color-navy-800: #163a5c;
+  --color-navy-700: #1f4e79;
+  --color-navy-600: #2b6496;
+  --color-navy-100: #e6eff7;
+  --color-navy-50: #f2f7fb;
+
+  /* Medical Teal palette (Digital Health, Calm Eye-Friendly Accent) */
+  --color-medical-700: #0f766e;
+  --color-medical-600: #0d9488;
+  --color-medical-500: #14b8a6;
+  --color-medical-400: #2dd4bf;
+  --color-medical-300: #5eead4;
+  --color-medical-200: #99f6e4;
+  --color-medical-100: #ccfbf1;
+  --color-medical-50: #f0fdfa;
+
+  /* Tech Cyan highlight */
+  --color-cyber-600: #0284c7;
+  --color-cyber-500: #0ea5e9;
+  --color-cyber-400: #38bdf8;
+  --color-cyber-50: #f0f9ff;
+
+  /* Typography */
+  --font-sans: var(--font-ibm-plex-thai), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Subtle tech grid pattern for hero & IT accent sections */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 41, 66, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 41, 66, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+html.dark .bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+}
+
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(94, 234, 212, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* =========================================================
+   Calm Professional Motion System (GPU-accelerated)
+   ========================================================= */
+
+@keyframes ubch-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ubch-ambient-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-14px, 12px, 0) scale(1.06);
+  }
+}
+
+@keyframes ubch-ambient-float-alt {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(14px, -10px, 0) scale(1.05);
+  }
+}
+
+@keyframes ubch-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ubch-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ubch-banner-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ubch-drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ubch-pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes ubch-circuit-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.animate-hero-in {
+  animation: ubch-fade-up 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-delay-100 {
+  animation-delay: 90ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 180ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 270ms;
+}
+
+.animate-ambient-slow {
+  animation: ubch-ambient-float 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-ambient-alt {
+  animation: ubch-ambient-float-alt 17s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-backdrop {
+  animation: ubch-backdrop-in 180ms ease-out both;
+}
+
+.animate-modal-panel {
+  animation: ubch-modal-in 230ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-banner-in {
+  animation: ubch-banner-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: ubch-drawer-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pulse-soft {
+  animation: ubch-pulse-soft 2.8s ease-in-out infinite;
+}
+
+.group:hover .circuit-dash-flow {
+  animation: ubch-circuit-flow 1.8s linear infinite;
+}
+
+/* ยกการ์ดขึ้นนุ่มๆ เมื่อวางเมาส์ */
+.card-lift {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 220ms ease;
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+/* Accessible focus ring across all interactive elements */
+:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline-color: #2dd4bf;
+}
+
+/* เคารพการตั้งค่าลดการเคลื่อนไหวของผู้ใช้งาน (Accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-in,
+  .animate-ambient-slow,
+  .animate-ambient-alt,
+  .animate-backdrop,
+  .animate-modal-panel,
+  .animate-banner-in,
+  .animate-drawer-in,
+  .animate-pulse-soft,
+  .group:hover .circuit-dash-flow {
+    animation: none !important;
+  }
+
+  .card-lift,
+  .card-lift:hover {
+    transform: none !important;
+    transition: none !important;
+  }
 }

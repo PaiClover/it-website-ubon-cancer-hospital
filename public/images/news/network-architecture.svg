@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <defs>
+    <linearGradient id="bgNet" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091B2D"/>
+      <stop offset="100%" stop-color="#0F2942"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bgNet)"/>
+  <!-- Subtle grid -->
+  <g stroke="#2DD4BF" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960"/>
+    <path d="M120 0V540M240 0V540M360 0V540M480 0V540M600 0V540M720 0V540M840 0V540"/>
+  </g>
+  <!-- Title -->
+  <rect x="48" y="38" width="236" height="30" rx="15" fill="#0D9488" fill-opacity="0.22" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="66" y="58" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1">CORE BACKBONE TOPOLOGY</text>
+  <text x="48" y="102" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">โครงข่าย Backbone ความเร็วสูงและเส้นทางสำรอง (Redundant Link)</text>
+  <text x="48" y="128" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Connection lines -->
+  <path d="M260 280 H400" stroke="#2DD4BF" stroke-width="4"/>
+  <path d="M260 300 H400" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M560 275 L700 215" stroke="#2DD4BF" stroke-width="3.5"/>
+  <path d="M560 290 H700" stroke="#38BDF8" stroke-width="3.5"/>
+  <path d="M560 305 L700 370" stroke="#2DD4BF" stroke-width="3.5"/>
+
+  <!-- Node Left: Data Center -->
+  <rect x="64" y="218" width="196" height="148" rx="18" fill="#112236" stroke="#2DD4BF" stroke-width="2"/>
+  <rect x="86" y="242" width="152" height="34" rx="8" fill="#172D45"/>
+  <circle cx="104" cy="259" r="5" fill="#2DD4BF"/>
+  <text x="120" y="264" fill="#E2E8F0" font-family="monospace" font-size="13" font-weight="700">HIS / PACS CORE</text>
+  <rect x="86" y="286" width="152" height="34" rx="8" fill="#172D45"/>
+  <circle cx="104" cy="303" r="5" fill="#38BDF8"/>
+  <text x="120" y="308" fill="#E2E8F0" font-family="monospace" font-size="13" font-weight="700">AUTO BACKUP</text>
+  <text x="162" y="348" text-anchor="middle" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">ศูนย์คอมพิวเตอร์หลัก</text>
+
+  <!-- Node Center: Core Switch HA -->
+  <rect x="400" y="212" width="160" height="160" rx="22" fill="url(#tealGrad)" fill-opacity="0.18" stroke="#5EEAD4" stroke-width="2.2"/>
+  <circle cx="480" cy="274" r="32" fill="#0D9488" fill-opacity="0.35" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="480" y="279" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800">10G HA</text>
+  <text x="480" y="330" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Core Switch คู่สำรอง</text>
+  <text x="480" y="352" text-anchor="middle" fill="#99F6E4" font-family="monospace" font-size="11">Active / Failover</text>
+
+  <!-- Node Right 1: OPD -->
+  <rect x="700" y="172" width="204" height="74" rx="14" fill="#112236" stroke="#1E3550" stroke-width="2"/>
+  <circle cx="726" cy="209" r="7" fill="#2DD4BF"/>
+  <text x="746" y="205" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">อาคารผู้ป่วยนอก (OPD)</text>
+  <text x="746" y="226" fill="#94A3B8" font-family="monospace" font-size="11">VLAN 10 · Clinical</text>
+
+  <!-- Node Right 2: Radiotherapy / PACS -->
+  <rect x="700" y="256" width="204" height="74" rx="14" fill="#112236" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="726" cy="293" r="7" fill="#38BDF8"/>
+  <text x="746" y="289" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">ศูนย์รังสีรักษา &amp; PACS</text>
+  <text x="746" y="310" fill="#94A3B8" font-family="monospace" font-size="11">VLAN 20 · High Bandwidth</text>
+
+  <!-- Node Right 3: IPD -->
+  <rect x="700" y="340" width="204" height="74" rx="14" fill="#112236" stroke="#1E3550" stroke-width="2"/>
+  <circle cx="726" cy="377" r="7" fill="#2DD4BF"/>
+  <text x="746" y="373" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">หอผู้ป่วยใน (IPD)</text>
+  <text x="746" y="394" fill="#94A3B8" font-family="monospace" font-size="11">VLAN 30 · 24/7 Care</text>
+
+  <!-- Legend -->
+  <rect x="48" y="456" width="864" height="48" rx="12" fill="#112236" stroke="#1E3550"/>
+  <line x1="76" y1="480" x2="116" y2="480" stroke="#2DD4BF" stroke-width="4"/>
+  <text x="128" y="485" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13">เส้นทางหลัก (Primary Fiber 10 Gbps)</text>
+  <line x1="420" y1="480" x2="460" y2="480" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="472" y="485" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13">เส้นทางสำรองอัตโนมัติ (Redundant Failover)</text>
+</svg>

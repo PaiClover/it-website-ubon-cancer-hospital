@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <rect width="960" height="540" fill="#0B1623"/>
+  <rect x="48" y="38" width="215" height="30" rx="15" fill="#0D9488" fill-opacity="0.22" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="68" y="58" fill="#99F6E4" font-family="monospace" font-size="13" font-weight="700">3-2-1 BACKUP STRATEGY</text>
+  <text x="48" y="102" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">มาตรฐานการสำรองข้อมูล 3-2-1 เพื่อความต่อเนื่องทางคลินิก</text>
+
+  <!-- Card 1 -->
+  <rect x="48" y="156" width="268" height="290" rx="20" fill="#112236" stroke="#2DD4BF" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="80" y="232" fill="#2DD4BF" font-family="monospace" font-size="60" font-weight="800">3</text>
+  <text x="80" y="276" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">สำเนาข้อมูล 3 ชุด</text>
+  <text x="80" y="310" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">ชุดใช้งานจริง 1 ชุด</text>
+  <text x="80" y="334" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">และชุดสำรองอีก 2 ชุด</text>
+  <text x="80" y="358" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">ลดโอกาสสูญหายจากฮาร์ดแวร์</text>
+
+  <!-- Card 2 -->
+  <rect x="346" y="156" width="268" height="290" rx="20" fill="#112236" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="378" y="232" fill="#38BDF8" font-family="monospace" font-size="60" font-weight="800">2</text>
+  <text x="378" y="276" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">สื่อบันทึกต่างชนิด 2 แบบ</text>
+  <text x="378" y="310" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">แยกจัดเก็บบน Storage หลัก</text>
+  <text x="378" y="334" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">และอุปกรณ์ Backup เฉพาะทาง</text>
+  <text x="378" y="358" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">ตรวจสอบความสมบูรณ์อัตโนมัติ</text>
+
+  <!-- Card 3 -->
+  <rect x="644" y="156" width="268" height="290" rx="20" fill="#112236" stroke="#5EEAD4" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="676" y="232" fill="#5EEAD4" font-family="monospace" font-size="60" font-weight="800">1</text>
+  <text x="676" y="276" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="700">แยกเก็บนอกเครือข่าย 1 ชุด</text>
+  <text x="676" y="310" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">ป้องกัน Ransomware และ</text>
+  <text x="676" y="334" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14">เหตุฉุกเฉินในศูนย์คอมพิวเตอร์</text>
+  <text x="676" y="358" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">พร้อมกู้คืนตามแผน BCP</text>
+
+  <text x="48" y="498" fill="#64748B" font-family="monospace" font-size="12">IT · UBON RATCHATHANI CANCER HOSPITAL · BUSINESS CONTINUITY PLAN</text>
+</svg>

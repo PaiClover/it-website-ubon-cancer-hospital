@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="โลโก้งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี">
+  <defs>
+    <linearGradient id="itBadgeBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2942"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="itAccent" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield / Rounded Tech Container -->
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#itBadgeBg)"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="12.5" stroke="#5EEAD4" stroke-opacity="0.3" stroke-width="1.5"/>
+  <!-- Subtle Circuit Nodes -->
+  <circle cx="15" cy="15" r="2" fill="#5EEAD4" fill-opacity="0.75"/>
+  <path d="M17 15H24L27 18" stroke="#5EEAD4" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="49" cy="49" r="2" fill="#38BDF8" fill-opacity="0.8"/>
+  <path d="M47 49H40L37 46" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Medical Plus + Digital Core -->
+  <path d="M44 13V19M41 16H47" stroke="url(#itAccent)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- IT Monogram -->
+  <text x="32" y="39" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="1.2">IT</text>
+  <text x="32" y="51" text-anchor="middle" fill="#CCFBF1" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1.4">UBCH</text>
+</svg>

@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# เว็บไซต์งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี
 
-## Getting Started
+เว็บไซต์อย่างเป็นทางการสำหรับ **งานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี** พัฒนาด้วย **Next.js 16 + Tailwind CSS 4 + TypeScript** โดยเน้นสถาปัตยกรรมแบบ **Static-First ความเร็วสูง ไม่ใช้ฐานข้อมูล** พร้อม Deploy บน **Vercel**
 
-First, run the development server:
+## ฟีเจอร์หลัก
+
+- **โครงสร้าง Static-First ความเร็วสูง**: Pre-render หน้าเว็บล่วงหน้าด้วย Next.js 16 Cache Components & Partial Prefetching
+- **โทนสี Clinical Navy & Medical Teal + โหมดสว่าง/มืด (Light/Dark Mode)**: สบายตา คงความเป็นหน่วยงานสาธารณสุขและ IT พร้อมป้องกันจอกระพริบขาว
+- **แนะนำหน่วยงาน (`/about`)**: ข้อมูลแนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โครงสร้างสังกัด วิสัยทัศน์ พันธกิจ และขอบเขตบริการ
+- **ข่าวสารพร้อมพรีวิว (`/news`, `/news/[slug]`)**: กรองตามหมวดหมู่ มีหน้าต่าง Quick Preview, รูปภาพแทรกในเนื้อหา และแกลเลอรีพร้อม Lightbox ขยายเต็มจอ
+- **บอร์ดแสดงผลงาน IT (`/portfolio`, `/portfolio/[slug]`)**: แสดงโครงการเด่น สถานะ แท็กเทคโนโลยี โจทย์-แนวทาง-ผลลัพธ์ พร้อมรูปภาพประกอบและ Lightbox
+- **ระบบค้นหาแบบทันที (`Ctrl + K` / `/search`)**: ค้นหาข่าวสาร ผลงาน ข้อมูลหน่วยงาน และข้อมูลติดต่อจาก Static Search Index
+- **Cookie Consent (PDPA)**: แถบขอความยินยอมคุกกี้พร้อมหน้าต่างตั้งค่าแยกหมวดหมู่
+- **สถิติการเข้าชมเว็บไซต์ (`/api/stats`)**: แสดงยอด วันนี้ / เมื่อวาน / สัปดาห์นี้ / ปีนี้ / ทั้งหมด (เวลาประเทศไทย `Asia/Bangkok`) นับเฉพาะการเข้าชมครั้งแรก รองรับ Upstash Redis ฟรีบน Vercel และมีโหมดจำลองในเครื่องตอนพัฒนา
+- **ข้อมูลติดต่อและแผนที่ Google Map (`/contact`)**: ที่อยู่โรงพยาบาลมะเร็งอุบลราชธานี ปุ่มคัดลอกที่อยู่ และแผนที่ Google Map แบบ Lazy-load
+- **แผนผังเว็บไซต์ & SEO (`/sitemap`, `/sitemap.xml`, `/robots.txt`)**: ครบทั้งหน้าแผนผังสำหรับผู้ใช้และไฟล์ XML สำหรับ Search Engine
+
+## การรันในเครื่องพัฒนา
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+เปิดดูได้ที่ `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ตำแหน่งไฟล์สำหรับแก้ไขข้อมูล
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **โลโก้และชื่อหน่วยงาน**: `data/site.ts` (วางไฟล์โลโก้ใน `public/images/`)
+- **ข้อมูลแนะนำหน่วยงาน**: `data/about.ts`
+- **ข่าวสาร**: `data/news.ts` (วางรูปข่าวใน `public/images/news/`)
+- **บอร์ดผลงาน IT**: `data/portfolio.ts` (วางรูปผลงานใน `public/images/portfolio/`)
+- **ข้อมูลติดต่อและ Google Map**: `data/contact.ts`
 
-## Learn More
+## การ Deploy ขึ้น Vercel และเปิดสถิติผู้เข้าชมจริง
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. เชื่อมต่อ Repository นี้ใน [Vercel](https://vercel.com) แล้วกด Deploy
+2. ตั้งค่า Environment Variable:
+   - `NEXT_PUBLIC_SITE_URL` = โดเมนจริงของเว็บไซต์
+3. (สำหรับสถิติผู้เข้าชมจริง) ไปที่ Vercel Project → **Storage → Marketplace → Upstash Redis (Free Tier)** แล้วเชื่อมต่อกับโปรเจกต์ ระบบจะเพิ่ม `UPSTASH_REDIS_REST_URL` และ `UPSTASH_REDIS_REST_TOKEN` ให้อัตโนมัติ (ดูตัวอย่างใน `.env.example`)

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <rect width="960" height="540" fill="#0F2942"/>
+  <rect x="48" y="38" width="230" height="30" rx="15" fill="#F59E0B" fill-opacity="0.18" stroke="#FBBF24" stroke-opacity="0.5"/>
+  <text x="68" y="58" fill="#FDE68A" font-family="monospace" font-size="13" font-weight="700">CYBERSECURITY CHECKLIST</text>
+  <text x="48" y="102" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">4 ขั้นตอนสังเกตและรับมืออีเมล Phishing / มัลแวร์</text>
+
+  <g font-family="system-ui, sans-serif">
+    <rect x="48" y="142" width="420" height="156" rx="18" fill="#112236" stroke="#2DD4BF" stroke-opacity="0.4"/>
+    <circle cx="88" cy="186" r="18" fill="#0D9488"/>
+    <text x="88" y="192" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800">01</text>
+    <text x="122" y="191" fill="#FFFFFF" font-size="17" font-weight="700">ตรวจชื่ออีเมลผู้ส่งให้ละเอียด</text>
+    <text x="72" y="232" fill="#CBD5E1" font-size="14">ระวังโดเมนเลียนแบบที่สะกดคล้ายหน่วยงานจริง</text>
+    <text x="72" y="258" fill="#94A3B8" font-size="13">อย่าหลงเชื่อเฉพาะชื่อที่แสดง (Display Name)</text>
+
+    <rect x="492" y="142" width="420" height="156" rx="18" fill="#112236" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <circle cx="532" cy="186" r="18" fill="#0284C7"/>
+    <text x="532" y="192" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800">02</text>
+    <text x="566" y="191" fill="#FFFFFF" font-size="17" font-weight="700">ไม่คลิกลิงก์เร่งให้กรอกรหัสผ่าน</text>
+    <text x="516" y="232" fill="#CBD5E1" font-size="14">งาน IT ไม่มีนโยบายส่งลิงก์ขอรหัสผ่านทางอีเมล</text>
+    <text x="516" y="258" fill="#94A3B8" font-size="13">ตรวจสอบ URL ปลายทางก่อนเปิดทุกครั้ง</text>
+
+    <rect x="48" y="320" width="420" height="156" rx="18" fill="#112236" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <circle cx="88" cy="364" r="18" fill="#0284C7"/>
+    <text x="88" y="370" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800">03</text>
+    <text x="122" y="369" fill="#FFFFFF" font-size="17" font-weight="700">งดเปิดไฟล์แนบนามสกุลเสี่ยง</text>
+    <text x="72" y="410" fill="#CBD5E1" font-size="14">ระวังไฟล์ .zip, .exe, .iso หรือไฟล์เอกสารเปิด Macro</text>
+    <text x="72" y="436" fill="#94A3B8" font-size="13">และสแกนไวรัสอุปกรณ์ USB ก่อนใช้งานเสมอ</text>
+
+    <rect x="492" y="320" width="420" height="156" rx="18" fill="#112236" stroke="#FBBF24" stroke-opacity="0.45"/>
+    <circle cx="532" cy="364" r="18" fill="#D97706"/>
+    <text x="532" y="370" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800">04</text>
+    <text x="566" y="369" fill="#FFFFFF" font-size="17" font-weight="700">พบผิดปกติ ตัดเน็ตและแจ้ง IT ทันที</text>
+    <text x="516" y="410" fill="#CBD5E1" font-size="14">ถอดสาย LAN / ปิด Wi-Fi เพื่อป้องกันการแพร่กระจาย</text>
+    <text x="516" y="436" fill="#FDE68A" font-size="13">แจ้งงานเทคโนโลยีสารสนเทศเพื่อเข้ากักกันเหตุทันที</text>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <rect width="960" height="540" fill="#0F2942"/>
+  <rect x="40" y="34" width="880" height="472" rx="20" fill="#112236" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="72" y="84" fill="#99F6E4" font-family="monospace" font-size="13" font-weight="700">OPD QUEUE &amp; SCREENING MONITOR</text>
+  <text x="72" y="116" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">มุมมองติดตามจุดคัดกรองและคิวห้องตรวจแบบเรียลไทม์</text>
+
+  <!-- Queue columns -->
+  <rect x="72" y="148" width="256" height="320" rx="16" fill="#0B1623" stroke="#1E3550"/>
+  <text x="96" y="184" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="15" font-weight="700">จุดคัดกรอง / ซักประวัติ</text>
+  <rect x="96" y="206" width="208" height="62" rx="12" fill="#172D45"/>
+  <text x="114" y="232" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="700">A-104</text>
+  <text x="114" y="254" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">กำลังคัดกรอง · ช่อง 2</text>
+  <rect x="96" y="282" width="208" height="62" rx="12" fill="#172D45"/>
+  <text x="114" y="308" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="700">A-105</text>
+  <text x="114" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">รอเรียกคิวถัดไป</text>
+
+  <rect x="352" y="148" width="256" height="320" rx="16" fill="#0B1623" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="376" y="184" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="15" font-weight="700">ห้องตรวจแพทย์เฉพาะทาง</text>
+  <rect x="376" y="206" width="208" height="62" rx="12" fill="#0D9488" fill-opacity="0.25" stroke="#2DD4BF" stroke-opacity="0.5"/>
+  <text x="394" y="232" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="700">B-042</text>
+  <text x="394" y="254" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="12">เข้าตรวจ · ห้องตรวจ 3</text>
+  <rect x="376" y="282" width="208" height="62" rx="12" fill="#172D45"/>
+  <text x="394" y="308" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="700">B-043</text>
+  <text x="394" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">รอเรียก · ห้องตรวจ 5</text>
+
+  <rect x="632" y="148" width="256" height="320" rx="16" fill="#0B1623" stroke="#1E3550"/>
+  <text x="656" y="184" fill="#34D399" font-family="system-ui, sans-serif" font-size="15" font-weight="700">ห้องยา / นัดหมายต่อเนื่อง</text>
+  <rect x="656" y="206" width="208" height="62" rx="12" fill="#172D45"/>
+  <text x="674" y="232" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="700">P-218</text>
+  <text x="674" y="254" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">พร้อมรับยา · ช่อง 1</text>
+  <rect x="656" y="282" width="208" height="62" rx="12" fill="#172D45"/>
+  <text x="674" y="308" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="700">P-219</text>
+  <text x="674" y="330" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">กำลังจัดยา</text>
+</svg>

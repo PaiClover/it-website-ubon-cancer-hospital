@@ -1,0 +1,76 @@
+import type { MetadataRoute } from "next";
+import { cacheLife } from "next/cache";
+import { getAllNews } from "@/data/news";
+import { getAllPortfolio } from "@/data/portfolio";
+import { SITE_CONFIG } from "@/data/site";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  "use cache";
+  cacheLife("max");
+
+  const baseUrl = SITE_CONFIG.baseUrl.replace(/\/+$/, "");
+  const newsItems = getAllNews();
+  const portfolioItems = getAllPortfolio();
+  const latestNewsDate = newsItems[0]?.publishedAt ?? "2026-12-09";
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/`,
+      lastModified: latestNewsDate,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: latestNewsDate,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/news`,
+      lastModified: latestNewsDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/portfolio`,
+      lastModified: latestNewsDate,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: latestNewsDate,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/search`,
+      lastModified: latestNewsDate,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/sitemap`,
+      lastModified: latestNewsDate,
+      changeFrequency: "weekly",
+      priority: 0.5,
+    },
+  ];
+
+  const newsRoutes: MetadataRoute.Sitemap = newsItems.map((item) => ({
+    url: `${baseUrl}/news/${item.slug}`,
+    lastModified: item.publishedAt,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  const portfolioRoutes: MetadataRoute.Sitemap = portfolioItems.map((item) => ({
+    url: `${baseUrl}/portfolio/${item.slug}`,
+    lastModified: latestNewsDate,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...newsRoutes, ...portfolioRoutes];
+}

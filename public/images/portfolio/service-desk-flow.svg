@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <rect width="960" height="540" fill="#0B1623"/>
+  <rect x="48" y="38" width="228" height="30" rx="15" fill="#0D9488" fill-opacity="0.22" stroke="#2DD4BF" stroke-opacity="0.45"/>
+  <text x="66" y="58" fill="#99F6E4" font-family="monospace" font-size="13" font-weight="700">IT SERVICE DESK WORKFLOW</text>
+  <text x="48" y="102" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="24" font-weight="700">ขั้นตอนการแจ้งซ่อมและติดตามงานบริการไอที (UBCH)</text>
+
+  <!-- Arrows -->
+  <path d="M242 292 H286" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M466 292 H510" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M690 292 H734" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Step 1 -->
+  <rect x="48" y="182" width="194" height="220" rx="18" fill="#112236" stroke="#2DD4BF" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="72" y="224" fill="#2DD4BF" font-family="monospace" font-size="14" font-weight="800">STEP 01</text>
+  <text x="72" y="256" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="17" font-weight="700">แจ้งงานออนไลน์</text>
+  <text x="72" y="290" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">เลือกหมวดหมู่ปัญหา</text>
+  <text x="72" y="314" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">แนบรูปหน้าจอและระบุ</text>
+  <text x="72" y="338" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">จุดบริการที่พบปัญหา</text>
+
+  <!-- Step 2 -->
+  <rect x="286" y="182" width="180" height="220" rx="18" fill="#112236" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="308" y="224" fill="#38BDF8" font-family="monospace" font-size="14" font-weight="800">STEP 02</text>
+  <text x="308" y="256" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="17" font-weight="700">จัดลำดับ SLA</text>
+  <text x="308" y="290" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">จ่ายงานอัตโนมัติให้</text>
+  <text x="308" y="314" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">เจ้าหน้าที่ตามความ</text>
+  <text x="308" y="338" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">เร่งด่วนของคลินิก</text>
+
+  <!-- Step 3 -->
+  <rect x="510" y="182" width="180" height="220" rx="18" fill="#112236" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="532" y="224" fill="#5EEAD4" font-family="monospace" font-size="14" font-weight="800">STEP 03</text>
+  <text x="532" y="256" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="17" font-weight="700">ดำเนินการแก้ไข</text>
+  <text x="532" y="290" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">อัปเดตสถานะแบบ</text>
+  <text x="532" y="314" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">โปร่งใส พร้อมบันทึก</text>
+  <text x="532" y="338" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">ประวัติซ่อมบำรุง</text>
+
+  <!-- Step 4 -->
+  <rect x="734" y="182" width="178" height="220" rx="18" fill="#0D9488" fill-opacity="0.2" stroke="#34D399" stroke-opacity="0.6" stroke-width="2"/>
+  <text x="756" y="224" fill="#34D399" font-family="monospace" font-size="14" font-weight="800">STEP 04</text>
+  <text x="756" y="256" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="17" font-weight="700">ปิดงาน &amp; สรุปผล</text>
+  <text x="756" y="290" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13">ยืนยันการใช้งานปกติ</text>
+  <text x="756" y="314" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13">และสรุปรายงาน SLA</text>
+  <text x="756" y="338" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13">ประจำเดือน</text>
+</svg>
