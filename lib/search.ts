@@ -5,6 +5,7 @@ import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { NEWS_ITEMS } from "@/data/news";
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
 import { SITE_CONFIG } from "@/data/site";
+import { TEAM_MEMBERS } from "@/data/team";
 
 export type SearchDocType =
   | "ข่าวสาร"
@@ -156,6 +157,36 @@ function buildSearchIndex(): readonly SearchDocument[] {
       keywords: [area.subtitle],
       searchableText: normalizeText(
         [area.title, area.subtitle, area.description, ...area.items].join(" ")
+      ),
+    });
+  }
+
+  // 3.5 บุคลากรงานเทคโนโลยีสารสนเทศ (data/team.ts)
+  for (const member of TEAM_MEMBERS) {
+    docs.push({
+      id: `team:${member.id}`,
+      type: "ข้อมูลหน่วยงาน",
+      title: member.name,
+      description: member.roleLabel
+        ? `${member.roleLabel} · ${member.position}`
+        : `${member.position} · ${SITE_CONFIG.shortName}`,
+      href: "/about#team",
+      category: "บุคลากรงานเทคโนโลยีสารสนเทศ",
+      meta: member.roleLabel ?? member.position,
+      keywords: [
+        "บุคลากร",
+        "เจ้าหน้าที่",
+        member.position,
+        ...(member.roleLabel ? [member.roleLabel] : []),
+      ],
+      searchableText: normalizeText(
+        [
+          member.name,
+          member.position,
+          member.roleLabel ?? "",
+          "บุคลากร เจ้าหน้าที่ ทีมงาน",
+          SITE_CONFIG.shortName,
+        ].join(" ")
       ),
     });
   }

@@ -8,8 +8,14 @@ import {
   type ResponsibilityIconKey,
 } from "@/data/about";
 import { SITE_CONFIG } from "@/data/site";
+import { TEAM_MEMBERS } from "@/data/team";
 import { ItLogo } from "@/components/ui/ItLogo";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import {
+  AboutSectionNav,
+  type AboutJumpItem,
+} from "@/components/sections/AboutSectionNav";
+import { TeamSection } from "@/components/sections/TeamSection";
 import {
   ActivityIcon,
   ArrowRightIcon,
@@ -26,7 +32,7 @@ import {
 export const metadata: Metadata = {
   title: "เกี่ยวกับหน่วยงาน",
   description:
-    "ข้อมูลแนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี วิสัยทัศน์ พันธกิจ และขอบเขตงานบริการ",
+    "ข้อมูลแนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี วิสัยทัศน์ พันธกิจ บุคลากร และขอบเขตงานบริการ",
 };
 
 function ResponsibilityIcon({ icon }: { icon: ResponsibilityIconKey }) {
@@ -43,6 +49,14 @@ function ResponsibilityIcon({ icon }: { icon: ResponsibilityIconKey }) {
 }
 
 export default function AboutPage() {
+  const jumpItems: readonly AboutJumpItem[] = [
+    { id: "overview", label: "แนะนำหน่วยงาน" },
+    { id: "vision-mission", label: "วิสัยทัศน์ & พันธกิจ" },
+    { id: "team", label: "บุคลากร", badge: String(TEAM_MEMBERS.length) },
+    { id: "responsibilities", label: "ขอบเขตบริการ" },
+    { id: "standards", label: "มาตรฐานการทำงาน" },
+  ];
+
   return (
     <div className="flex flex-col">
       {/* ส่วนหัวหน้า (Page Header Banner) */}
@@ -83,8 +97,14 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* แถบปุ่มทางลัดข้ามหัวข้อ (Quick Jump Bar) */}
+      <AboutSectionNav items={jumpItems} />
+
       {/* ส่วนที่ 1: ข้อความแนะนำหน่วยงาน + แผนผังลำดับโครงสร้างสังกัด */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section
+        id="overview"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* ข้อความแนะนำหน่วยงานฉบับเต็ม */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7 dark:border-dark-border dark:bg-dark-surface">
@@ -171,7 +191,10 @@ export default function AboutPage() {
       </section>
 
       {/* ส่วนที่ 2: วิสัยทัศน์และพันธกิจ */}
-      <section className="border-y border-slate-200/80 bg-white bg-tech-grid dark:border-dark-border dark:bg-dark-surface/50">
+      <section
+        id="vision-mission"
+        className="scroll-mt-36 border-y border-slate-200/80 bg-white bg-tech-grid dark:border-dark-border dark:bg-dark-surface/50"
+      >
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* การ์ดวิสัยทัศน์ */}
@@ -232,8 +255,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ส่วนที่ 3: ขอบเขตภารกิจและงานบริการหลัก 4 ด้าน */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      {/* ส่วนที่ 3: บุคลากรงานเทคโนโลยีสารสนเทศ (จำนวน 9 ท่าน) */}
+      <TeamSection />
+
+      {/* ส่วนที่ 4: ขอบเขตภารกิจและงานบริการหลัก 4 ด้าน */}
+      <section
+        id="responsibilities"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200/80 px-4 py-12 sm:px-6 lg:px-8 lg:py-16 dark:border-dark-border"
+      >
         <div className="max-w-2xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-medical-700 dark:text-medical-400">
             Core Responsibilities
@@ -285,8 +314,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ส่วนที่ 4: หลักการและมาตรฐานการดำเนินงาน */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-14 sm:px-6 lg:px-8 lg:pb-18">
+      {/* ส่วนที่ 5: หลักการและมาตรฐานการดำเนินงาน */}
+      <section
+        id="standards"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 pb-14 sm:px-6 lg:px-8 lg:pb-18"
+      >
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-dark-border dark:bg-dark-surface">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
