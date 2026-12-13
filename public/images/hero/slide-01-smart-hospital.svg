@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none">
+  <defs>
+    <linearGradient id="s1Bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071726"/>
+      <stop offset="52%" stop-color="#0D2F49"/>
+      <stop offset="100%" stop-color="#0B5357"/>
+    </linearGradient>
+    <radialGradient id="s1GlowA" cx="0.72" cy="0.34" r="0.48">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#071726" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s1GlowB" cx="0.22" cy="0.76" r="0.42">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#071726" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#s1Bg)"/>
+  <rect width="1920" height="1080" fill="url(#s1GlowA)"/>
+  <rect width="1920" height="1080" fill="url(#s1GlowB)"/>
+  <!-- Architectural Hospital Silhouette & Digital Grid -->
+  <g stroke="#5EEAD4" stroke-opacity="0.11" stroke-width="1.2">
+    <path d="M0 200H1920M0 360H1920M0 520H1920M0 680H1920M0 840H1920"/>
+    <path d="M240 0V1080M480 0V1080M720 0V1080M960 0V1080M1200 0V1080M1440 0V1080M1680 0V1080"/>
+  </g>
+  <!-- Stylized Modern Medical Building Geometry (Right) -->
+  <g opacity="0.55">
+    <rect x="1140" y="290" width="540" height="580" rx="28" fill="#0B2237" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="2"/>
+    <rect x="1030" y="450" width="160" height="420" rx="20" fill="#091C2E" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.5"/>
+    <rect x="1620" y="410" width="180" height="460" rx="20" fill="#091C2E" stroke="#2DD4BF" stroke-opacity="0.3" stroke-width="1.5"/>
+    <!-- Illuminated Glass Floors -->
+    <g fill="#5EEAD4" fill-opacity="0.16">
+      <rect x="1190" y="360" width="440" height="24" rx="6"/>
+      <rect x="1190" y="420" width="440" height="24" rx="6"/>
+      <rect x="1190" y="480" width="440" height="24" rx="6"/>
+      <rect x="1190" y="540" width="440" height="24" rx="6"/>
+      <rect x="1190" y="600" width="440" height="24" rx="6"/>
+      <rect x="1190" y="660" width="440" height="24" rx="6"/>
+    </g>
+    <!-- Glowing Hospital Cross Emblem -->
+    <circle cx="1410" cy="220" r="68" fill="#0D9488" fill-opacity="0.24" stroke="#5EEAD4" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M1410 184V256M1374 220H1446" stroke="#99F6E4" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- Flowing Horizon Waves -->
+  <path d="M0 860 C420 770 840 960 1320 820 C1580 745 1780 790 1920 760 V1080 H0 Z" fill="#071522" fill-opacity="0.65"/>
+  <path d="M0 820 C480 730 900 910 1400 770 C1650 700 1810 740 1920 715" stroke="#5EEAD4" stroke-opacity="0.35" stroke-width="2.5"/>
+</svg>

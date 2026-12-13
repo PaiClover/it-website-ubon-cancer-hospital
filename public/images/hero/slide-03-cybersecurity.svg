@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none">
+  <defs>
+    <linearGradient id="s3Bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081622"/>
+      <stop offset="48%" stop-color="#0D3140"/>
+      <stop offset="100%" stop-color="#0B4F4A"/>
+    </linearGradient>
+    <radialGradient id="s3GlowA" cx="0.7" cy="0.5" r="0.48">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#0D9488" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#081622" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s3GlowB" cx="0.25" cy="0.22" r="0.36">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#081622" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#s3Bg)"/>
+  <rect width="1920" height="1080" fill="url(#s3GlowA)"/>
+  <rect width="1920" height="1080" fill="url(#s3GlowB)"/>
+  <!-- Hexagonal Security Lattice -->
+  <g stroke="#5EEAD4" stroke-opacity="0.14" stroke-width="1.5">
+    <polygon points="1380,190 1560,295 1560,505 1380,610 1200,505 1200,295"/>
+    <polygon points="1380,250 1510,325 1510,475 1380,550 1250,475 1250,325"/>
+    <polygon points="1120,490 1240,560 1240,700 1120,770 1000,700 1000,560"/>
+    <polygon points="1640,490 1760,560 1760,700 1640,770 1520,700 1520,560"/>
+  </g>
+  <!-- Shield Emblem (Cybersecurity & PDPA) -->
+  <g opacity="0.65">
+    <path d="M1380 230 L1540 302 V458 C1540 572 1470 658 1380 704 C1290 658 1220 572 1220 458 V302 L1380 230 Z" fill="#0A2434" fill-opacity="0.72" stroke="#5EEAD4" stroke-opacity="0.55" stroke-width="3"/>
+    <path d="M1380 278 L1496 330 V450 C1496 534 1444 600 1380 636 C1316 600 1264 534 1264 450 V330 L1380 278 Z" fill="#0D9488" fill-opacity="0.18" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="2"/>
+    <path d="M1332 456 L1366 490 L1436 416" stroke="#99F6E4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Soft diagonal light rays -->
+  <path d="M0 940 L1920 620 V1080 H0 Z" fill="#06121E" fill-opacity="0.55"/>
+  <path d="M0 780 H480 L590 670 H920 L1040 550 H1220" stroke="#5EEAD4" stroke-opacity="0.3" stroke-width="2.5"/>
+</svg>
