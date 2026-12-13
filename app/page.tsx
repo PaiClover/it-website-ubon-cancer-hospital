@@ -25,7 +25,7 @@ export default function HomePage() {
       <HomeHero />
 
       {/* 2. ส่วนข้อความแนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ (Requirement ข้อ 5) */}
-      <div id="home-about" className="scroll-mt-28">
+      <div id="home-about" className="scroll-mt-20">
         <AboutIntroSection />
       </div>
 

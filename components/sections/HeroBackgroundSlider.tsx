@@ -69,7 +69,7 @@ export function HeroBackgroundSlider({
   return (
     <section
       aria-label="ส่วนเปิดตัวเว็บไซต์งานเทคโนโลยีสารสนเทศ"
-      className="relative flex min-h-[calc(100svh-93px)] flex-col justify-between overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-navy-950 via-navy-900 to-[#0a2f44] bg-tech-grid-dark text-white sm:min-h-[calc(100svh-101px)] dark:border-dark-border dark:from-[#06101c] dark:via-[#08192b] dark:to-[#0a283a]"
+      className="relative flex min-h-[calc(100svh-65px)] flex-col justify-between overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-navy-950 via-navy-900 to-[#0a2f44] bg-tech-grid-dark text-white sm:min-h-[calc(100svh-73px)] dark:border-dark-border dark:from-[#06101c] dark:via-[#08192b] dark:to-[#0a283a]"
     >
       {/* 1. เลเยอร์ภาพสไลด์เต็มหน้าจอแบบ Crossfade นุ่มนวล */}
       {slideCount > 0 && (

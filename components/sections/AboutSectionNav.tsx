@@ -56,7 +56,7 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
   }, [items]);
 
   return (
-    <div className="border-b border-slate-200/90 bg-white/95 backdrop-blur-md transition-colors md:sticky md:top-[101px] md:z-30 dark:border-dark-border dark:bg-dark-surface/95">
+    <div className="border-b border-slate-200/90 bg-white/95 backdrop-blur-md transition-colors md:sticky md:top-[73px] md:z-30 dark:border-dark-border dark:bg-dark-surface/95">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="ทางลัดข้ามหัวข้อในหน้าเกี่ยวกับหน่วยงาน"

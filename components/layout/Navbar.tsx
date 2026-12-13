@@ -4,16 +4,10 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
-import { SITE_CONFIG } from "@/data/site";
 import { ItLogo } from "@/components/ui/ItLogo";
 import { SiteSearchModal } from "@/components/search/SiteSearchModal";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import {
-  CloseIcon,
-  MenuIcon,
-  SearchIcon,
-  ShieldCheckIcon,
-} from "@/components/ui/Icons";
+import { CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/Icons";
 
 function isActiveRoute(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
@@ -51,27 +45,6 @@ export function NavbarClient() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-slate-200/85 bg-white/92 backdrop-blur-md transition-colors dark:border-dark-border dark:bg-dark-surface/92">
-        {/* แถบข้อมูลหน่วยงานระดับบน (Institutional Utility Bar) */}
-        <div className="bg-navy-900 text-slate-200 dark:bg-navy-950">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2 truncate">
-              <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0 text-medical-500 dark:text-medical-400" />
-              <span className="truncate">
-                {SITE_CONFIG.groupName} · {SITE_CONFIG.missionName}
-              </span>
-            </div>
-            <div className="hidden items-center gap-4 sm:flex">
-              <span className="text-slate-300">
-                {SITE_CONFIG.departmentName}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-medical-200">
-                <span className="animate-pulse-soft h-1.5 w-1.5 rounded-full bg-medical-400" />
-                IT PORTAL
-              </span>
-            </div>
-          </div>
-        </div>
-
         {/* แถบเมนูนำทางหลัก */}
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-8">
           {/* โลโก้และชื่อหน่วยงาน */}
@@ -216,19 +189,6 @@ export function NavbarClient() {
 export function NavbarFallback() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/85 bg-white/92 backdrop-blur-md dark:border-dark-border dark:bg-dark-surface/92">
-      <div className="bg-navy-900 text-slate-200 dark:bg-navy-950">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 truncate">
-            <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0 text-medical-500 dark:text-medical-400" />
-            <span className="truncate">
-              {SITE_CONFIG.groupName} · {SITE_CONFIG.missionName}
-            </span>
-          </div>
-          <span className="hidden text-slate-300 sm:inline">
-            {SITE_CONFIG.departmentName}
-          </span>
-        </div>
-      </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:px-8">
         <Link href="/" className="group rounded-xl">
           <ItLogo size="md" priority />
