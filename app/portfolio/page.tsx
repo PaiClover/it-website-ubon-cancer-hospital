@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  getAllPortfolio,
-  PORTFOLIO_CATEGORIES,
-} from "@/data/portfolio";
+import { getAllPortfolio } from "@/data/portfolio";
 import { PortfolioBoard } from "@/components/portfolio/PortfolioBoard";
 import { PageHeaderAura } from "@/components/motion/PageHeaderAura";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
@@ -46,26 +43,6 @@ export default function PortfolioPage() {
             <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
               รวบรวมผลงานการพัฒนาระบบสารสนเทศทางการแพทย์ เว็บและบริการดิจิทัล โครงสร้างพื้นฐานเครือข่าย และงานความมั่นคงปลอดภัยไซเบอร์ของโรงพยาบาลมะเร็งอุบลราชธานี
             </p>
-          </div>
-
-          {/* แถบสรุปจำนวนผลงานแยกตามหมวดหมู่ */}
-          <div className="animate-hero-in animate-delay-100 mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {PORTFOLIO_CATEGORIES.map((category) => {
-              const count = projects.filter(
-                (item) => item.category === category
-              ).length;
-              return (
-                <div
-                  key={category}
-                  className="rounded-xl border border-white/12 bg-white/6 px-4 py-3 backdrop-blur-xs transition-colors hover:border-medical-400/40 hover:bg-white/10"
-                >
-                  <p className="font-mono text-xl font-bold text-medical-200">
-                    {count}
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-200">{category}</p>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>

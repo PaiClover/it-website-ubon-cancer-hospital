@@ -99,13 +99,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* แถบปุ่มทางลัดข้ามหัวข้อ (Quick Jump Bar) */}
+      {/* ระบบนำทางข้ามหัวข้อ: มือถือแสดง Dropdown พับเปิด-ปิด / คอมพิวเตอร์แสดง Floating Sidebar ชิดขอบขวา */}
       <AboutSectionNav items={jumpItems} />
 
       {/* ส่วนที่ 1: ข้อความแนะนำหน่วยงาน + แผนผังลำดับโครงสร้างสังกัด */}
       <section
         id="overview"
-        className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-12 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-16"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* ข้อความแนะนำหน่วยงานฉบับเต็ม */}
@@ -199,7 +199,7 @@ export default function AboutPage() {
       {/* ส่วนที่ 2: วิสัยทัศน์และพันธกิจ */}
       <section
         id="vision-mission"
-        className="scroll-mt-32 border-y border-slate-200/80 bg-white bg-tech-grid dark:border-dark-border dark:bg-dark-surface/50"
+        className="scroll-mt-36 border-y border-slate-200/80 bg-white bg-tech-grid lg:scroll-mt-24 dark:border-dark-border dark:bg-dark-surface/50"
       >
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -271,7 +271,7 @@ export default function AboutPage() {
       {/* ส่วนที่ 4: ขอบเขตภารกิจและงานบริการหลัก 4 ด้าน */}
       <section
         id="responsibilities"
-        className="mx-auto w-full max-w-7xl scroll-mt-32 border-t border-slate-200/80 px-4 py-12 sm:px-6 lg:px-8 lg:py-16 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200/80 px-4 py-12 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-16 dark:border-dark-border"
       >
         <ScrollReveal>
           <div className="max-w-2xl">
@@ -329,7 +329,7 @@ export default function AboutPage() {
       {/* ส่วนที่ 5: หลักการและมาตรฐานการดำเนินงาน */}
       <section
         id="standards"
-        className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 pb-14 sm:px-6 lg:px-8 lg:pb-18"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 pb-14 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:pb-18"
       >
         <ScrollReveal>
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-dark-border dark:bg-dark-surface">

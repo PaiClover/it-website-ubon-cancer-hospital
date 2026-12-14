@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getFeaturedNews } from "@/data/news";
 import { getFeaturedPortfolio } from "@/data/portfolio";
 import { HomeHero } from "@/components/sections/HomeHero";
-import { AboutIntroSection } from "@/components/sections/AboutIntroSection";
 import { NewsBoard } from "@/components/news/NewsBoard";
 import { PortfolioBoard } from "@/components/portfolio/PortfolioBoard";
 import { VisitorStatsSection } from "@/components/analytics/VisitorStatsSection";
@@ -24,15 +23,11 @@ export default function HomePage() {
       {/* 1. Full-Screen Hero เต็มความสูงหน้าจอ + ภาพแอนิเมชันดิจิทัลการแพทย์ (รองรับใส่ภาพถ่ายจริงใน data/site.ts) */}
       <HomeHero />
 
-      {/* 2. ส่วนข้อความแนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ (Requirement ข้อ 5) */}
-      <div id="home-about" className="scroll-mt-20">
-        <AboutIntroSection />
-      </div>
-
-      {/* 3. ข่าวสารล่าสุดพร้อมระบบพรีวิวทันที (Requirement ข้อ 1) */}
+      {/* 2. ข่าวสารล่าสุดพร้อมระบบพรีวิวทันที (Requirement ข้อ 1) */}
       <section
+        id="home-news"
         aria-labelledby="home-news-heading"
-        className="border-y border-slate-200/80 bg-white dark:border-dark-border dark:bg-dark-surface/55"
+        className="scroll-mt-20 border-b border-slate-200/80 bg-white dark:border-dark-border dark:bg-dark-surface/55"
       >
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
           <ScrollReveal>
@@ -73,7 +68,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. บอร์ดแสดงผลงานเด่นของงานเทคโนโลยีสารสนเทศ (Requirement ข้อ 8) */}
+      {/* 3. บอร์ดแสดงผลงานเด่นของงานเทคโนโลยีสารสนเทศ (Requirement ข้อ 8) */}
       <section
         aria-labelledby="home-portfolio-heading"
         className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18"
@@ -111,10 +106,10 @@ export default function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 5. สถิติการเข้าชมเว็บไซต์ (Requirement ข้อ 4) */}
+      {/* 4. สถิติการเข้าชมเว็บไซต์ (Requirement ข้อ 4) */}
       <VisitorStatsSection />
 
-      {/* 6. แถบทางลัดติดต่อหน่วยงานและแผนผังเว็บไซต์ */}
+      {/* 5. แถบทางลัดติดต่อหน่วยงานและแผนผังเว็บไซต์ */}
       <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-200 bg-navy-900 bg-tech-grid-dark p-6 text-white sm:p-8 lg:flex-row lg:items-center dark:border-dark-border dark:bg-dark-surface">

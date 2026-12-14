@@ -127,7 +127,7 @@ export function HeroBackgroundSlider({
 
           {/* ปุ่มนำทางเลื่อนลงด้านล่าง */}
           <a
-            href="#home-about"
+            href="#home-news"
             aria-label="เลื่อนลงเพื่อดูเนื้อหาด้านล่าง"
             className="group inline-flex flex-col items-center gap-1 rounded-full px-4 py-1 text-xs font-medium text-slate-300 transition-colors hover:text-medical-200"
           >

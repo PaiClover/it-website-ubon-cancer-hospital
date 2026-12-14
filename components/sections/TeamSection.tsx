@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
   TEAM_MEMBERS,
@@ -8,10 +9,10 @@ import {
   getTeamStaff,
   type TeamMember,
 } from "@/data/team";
-import type { MediaImage } from "@/data/media";
-import { ImageLightbox } from "@/components/media/ImageLightbox";
+import { SITE_CONFIG } from "@/data/site";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
+  CloseIcon,
   ShieldCheckIcon,
   UsersIcon,
   ZoomInIcon,
@@ -19,10 +20,10 @@ import {
 
 interface MemberAvatarProps {
   member: TeamMember;
-  onZoom?: () => void;
+  onPreview?: () => void;
 }
 
-function MemberAvatar({ member, onZoom }: MemberAvatarProps) {
+function MemberAvatar({ member, onPreview }: MemberAvatarProps) {
   const isHead = Boolean(member.isHead);
 
   const frameClass = isHead
@@ -38,15 +39,19 @@ function MemberAvatar({ member, onZoom }: MemberAvatarProps) {
     return (
       <button
         type="button"
-        onClick={onZoom}
-        aria-label={`คลิกขยายดูรูปภาพของ ${member.name}`}
+        onClick={onPreview}
+        aria-label={`เปิดดูรูปภาพของ ${member.name}`}
         className={`group/photo relative mx-auto block cursor-zoom-in overflow-hidden rounded-2xl bg-slate-100 ring-2 transition-all duration-200 hover:ring-medical-500 dark:bg-dark-elevated dark:hover:ring-medical-400 ${frameClass} ${ringClass}`}
       >
         <Image
           src={member.photo}
           alt={`${member.name} — ${member.position}`}
           fill
-          sizes={isHead ? "(max-width: 640px) 160px, 180px" : "(max-width: 640px) 160px, 150px"}
+          sizes={
+            isHead
+              ? "(max-width: 640px) 160px, 180px"
+              : "(max-width: 640px) 160px, 150px"
+          }
           unoptimized={isSvg}
           className="object-cover object-top transition-transform duration-300 group-hover/photo:scale-[1.04]"
         />
@@ -109,47 +114,39 @@ function MemberAvatar({ member, onZoom }: MemberAvatarProps) {
 export function TeamSection() {
   const head = getTeamHead();
   const staff = getTeamStaff();
-  const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(
-    null
-  );
+  const [previewMember, setPreviewMember] = useState<TeamMember | null>(null);
+  const hasAnyPhoto = TEAM_MEMBERS.some((member) => Boolean(member.photo));
 
-  // ปิดหน้าต่างขยายภาพอัตโนมัติเมื่อเปลี่ยนหน้าภายใต้ Next.js 16 Activity
+  // ปิดหน้าต่างพรีวิวอัตโนมัติเมื่อเปลี่ยนหน้าภายใต้ Next.js 16 Activity
   useLayoutEffect(() => {
-    return () => setActiveLightboxIndex(null);
+    return () => setPreviewMember(null);
   }, []);
 
-  // รวมรายการรูปบุคลากรที่มีไฟล์รูปจริงสำหรับแสดงและกดเลื่อนใน Lightbox
-  const { photoGallery, indexByMemberId } = useMemo(() => {
-    const gallery: MediaImage[] = [];
-    const indexMap = new Map<string, number>();
+  // ล็อกการเลื่อนพื้นหลังและรองรับปุ่ม Esc ขณะเปิดหน้าต่างพรีวิวบุคลากร
+  useEffect(() => {
+    if (!previewMember) return;
 
-    for (const member of TEAM_MEMBERS) {
-      if (!member.photo) continue;
-      indexMap.set(member.id, gallery.length);
-      gallery.push({
-        src: member.photo,
-        alt: member.name,
-        caption: member.roleLabel
-          ? `${member.name} — ${member.roleLabel} (${member.position})`
-          : `${member.name} — ${member.position}`,
-      });
-    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setPreviewMember(null);
+      }
+    };
 
-    return { photoGallery: gallery, indexByMemberId: indexMap };
-  }, []);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
 
-  const openMemberPhoto = (memberId: string) => {
-    const idx = indexByMemberId.get(memberId);
-    if (idx !== undefined) {
-      setActiveLightboxIndex(idx);
-    }
-  };
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [previewMember]);
 
   return (
     <section
       id="team"
       aria-labelledby="team-section-heading"
-      className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-12 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-16"
     >
       {/* ส่วนหัวหมวดบุคลากร */}
       <ScrollReveal>
@@ -167,9 +164,9 @@ export function TeamSection() {
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               คณะทำงานด้านเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี
-              {photoGallery.length > 0 && (
+              {hasAnyPhoto && (
                 <span className="ml-1 text-medical-700 dark:text-medical-400">
-                  (คลิกที่รูปภาพเพื่อขยายดูเต็มจอ)
+                  (คลิกที่รูปภาพเพื่อดูภาพขนาดใหญ่)
                 </span>
               )}
             </p>
@@ -198,8 +195,8 @@ export function TeamSection() {
 
               <MemberAvatar
                 member={head}
-                onZoom={
-                  head.photo ? () => openMemberPhoto(head.id) : undefined
+                onPreview={
+                  head.photo ? () => setPreviewMember(head) : undefined
                 }
               />
 
@@ -242,8 +239,8 @@ export function TeamSection() {
             <article className="card-lift group flex h-full flex-col items-center rounded-2xl border border-slate-200/90 bg-white p-3.5 text-center shadow-xs hover:border-medical-500/50 hover:shadow-md sm:p-5 dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50">
               <MemberAvatar
                 member={member}
-                onZoom={
-                  member.photo ? () => openMemberPhoto(member.id) : undefined
+                onPreview={
+                  member.photo ? () => setPreviewMember(member) : undefined
                 }
               />
 
@@ -259,13 +256,94 @@ export function TeamSection() {
         ))}
       </div>
 
-      {/* หน้าต่างขยายดูรูปภาพบุคลากรเต็มจอ (Lightbox) */}
-      <ImageLightbox
-        images={photoGallery}
-        activeIndex={activeLightboxIndex}
-        onClose={() => setActiveLightboxIndex(null)}
-        onSelect={setActiveLightboxIndex}
-      />
+      {/* หน้าต่างพรีวิวรูปภาพบุคลากรเฉพาะท่านที่เลือก (สไตล์เดียวกับพรีวิวข่าวสาร เรนเดอร์ผ่าน Portal กึ่งกลางหน้าจอเสมอ) */}
+      {previewMember &&
+        previewMember.photo &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="team-preview-title"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          >
+            {/* พื้นหลังเบลอมืด */}
+            <div
+              aria-hidden="true"
+              onClick={() => setPreviewMember(null)}
+              className="animate-backdrop fixed inset-0 bg-navy-950/70 backdrop-blur-xs"
+            />
+
+            {/* การ์ดพรีวิวบุคลากรเฉพาะ 1 ท่าน */}
+            <div className="animate-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:max-w-lg dark:border-dark-border dark:bg-dark-surface">
+              {/* พื้นที่แสดงรูปถ่ายขนาดใหญ่ */}
+              <div className="relative bg-navy-950">
+                <div className="relative h-[56vh] min-h-[280px] max-h-[520px] w-full">
+                  <Image
+                    src={previewMember.photo}
+                    alt={`${previewMember.name} — ${previewMember.position}`}
+                    fill
+                    sizes="(max-width: 640px) 92vw, 512px"
+                    unoptimized={previewMember.photo
+                      .toLowerCase()
+                      .endsWith(".svg")}
+                    className="object-contain"
+                    priority
+                  />
+                </div>
+
+                {/* ปุ่มปิดมุมขวาบน */}
+                <button
+                  type="button"
+                  onClick={() => setPreviewMember(null)}
+                  aria-label="ปิดหน้าต่างพรีวิวรูปภาพบุคลากร"
+                  className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-950/70 text-white backdrop-blur-xs transition-colors hover:bg-navy-900"
+                >
+                  <CloseIcon className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* ข้อมูลชื่อและตำแหน่งของบุคลากรท่านที่เลือก */}
+              <div className="overflow-y-auto px-6 py-5 text-center">
+                {previewMember.roleLabel && (
+                  <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-medical-50 px-3 py-1 text-xs font-semibold text-medical-700 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:text-medical-300 dark:ring-medical-500/35">
+                    <ShieldCheckIcon className="h-3.5 w-3.5" />
+                    <span>{previewMember.roleLabel}</span>
+                  </div>
+                )}
+
+                <h3
+                  id="team-preview-title"
+                  className="text-xl font-bold tracking-tight text-navy-900 dark:text-slate-100"
+                >
+                  {previewMember.name}
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-medical-700 dark:text-medical-400">
+                  {previewMember.position}
+                </p>
+                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                  {SITE_CONFIG.departmentName} · {SITE_CONFIG.groupName} ·{" "}
+                  {SITE_CONFIG.hospitalName}
+                </p>
+              </div>
+
+              {/* แถบด้านล่างพร้อมปุ่มปิดหน้าต่าง (สไตล์เดียวกับพรีวิวข่าวสาร) */}
+              <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/80 px-6 py-3.5 dark:border-dark-border dark:bg-dark-elevated/70">
+                <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-400">
+                  {SITE_CONFIG.shortCode} · PROFILE PREVIEW
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPreviewMember(null)}
+                  className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-dark-border dark:bg-dark-surface dark:text-slate-300 dark:hover:bg-navy-800"
+                >
+                  ปิดหน้าต่าง
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
