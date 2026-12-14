@@ -52,7 +52,7 @@ export function SearchPageClient() {
   return (
     <div className="space-y-8">
       {/* กล่องค้นหาหลัก */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-dark-border dark:bg-dark-surface">
+      <div className="animate-hero-in rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-dark-border dark:bg-dark-surface">
         <div className="relative flex items-center">
           <SearchIcon className="pointer-events-none absolute left-4 h-5 w-5 text-medical-600 dark:text-medical-400" />
           <input
@@ -187,7 +187,7 @@ export function SearchPageClient() {
               <Link
                 key={doc.id}
                 href={doc.href}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-medical-500/50 hover:shadow-md dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50"
+                className="card-lift group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-medical-500/50 hover:shadow-md dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">

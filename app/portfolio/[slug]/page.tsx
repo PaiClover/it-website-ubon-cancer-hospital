@@ -6,6 +6,7 @@ import { getAllPortfolio, getPortfolioBySlug } from "@/data/portfolio";
 import { CoverArtwork } from "@/components/ui/CoverArtwork";
 import { ContentRenderer } from "@/components/media/ContentRenderer";
 import { ImageGallery } from "@/components/media/ImageGallery";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -104,7 +105,7 @@ async function PortfolioDetailContent({
 
   return (
     <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-dark-border dark:bg-dark-surface">
+      <div className="animate-hero-in overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-dark-border dark:bg-dark-surface">
         <CoverArtwork
           src={project.coverImage}
           alt={project.title}
@@ -232,45 +233,47 @@ async function PortfolioDetailContent({
       </div>
 
       {/* ผลงานอื่นจากทีมงานเทคโนโลยีสารสนเทศ */}
-      <section aria-labelledby="other-projects-heading" className="mt-12">
-        <div className="flex items-center justify-between">
-          <h2
-            id="other-projects-heading"
-            className="text-lg font-bold text-navy-900 dark:text-slate-100"
-          >
-            ผลงานอื่นจากงานเทคโนโลยีสารสนเทศ
-          </h2>
-          <Link
-            href="/portfolio"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-medical-700 hover:text-navy-900 dark:text-medical-400 dark:hover:text-medical-300"
-          >
-            ดูผลงานทั้งหมด
-            <ArrowRightIcon className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {otherProjects.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/portfolio/${item.slug}`}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-medical-500/50 hover:shadow-sm dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50"
+      <ScrollReveal>
+        <section aria-labelledby="other-projects-heading" className="mt-12">
+          <div className="flex items-center justify-between">
+            <h2
+              id="other-projects-heading"
+              className="text-lg font-bold text-navy-900 dark:text-slate-100"
             >
-              <div>
-                <span className="font-mono text-[11px] font-semibold text-medical-700 dark:text-medical-400">
-                  {item.code} · {item.category}
-                </span>
-                <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-navy-900 group-hover:text-medical-700 dark:text-slate-100 dark:group-hover:text-medical-300">
-                  {item.title}
-                </h3>
-              </div>
-              <span className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                {item.status} · ปี {item.year}
-              </span>
+              ผลงานอื่นจากงานเทคโนโลยีสารสนเทศ
+            </h2>
+            <Link
+              href="/portfolio"
+              className="group inline-flex items-center gap-1 text-xs font-semibold text-medical-700 hover:text-navy-900 dark:text-medical-400 dark:hover:text-medical-300"
+            >
+              ดูผลงานทั้งหมด
+              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {otherProjects.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/portfolio/${item.slug}`}
+                className="card-lift group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-medical-500/50 hover:shadow-md dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50"
+              >
+                <div>
+                  <span className="font-mono text-[11px] font-semibold text-medical-700 dark:text-medical-400">
+                    {item.code} · {item.category}
+                  </span>
+                  <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-navy-900 group-hover:text-medical-700 dark:text-slate-100 dark:group-hover:text-medical-300">
+                    {item.title}
+                  </h3>
+                </div>
+                <span className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  {item.status} · ปี {item.year}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
     </article>
   );
 }

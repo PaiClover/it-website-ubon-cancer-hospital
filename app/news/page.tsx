@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllNews } from "@/data/news";
 import { NewsBoard } from "@/components/news/NewsBoard";
+import { PageHeaderAura } from "@/components/motion/PageHeaderAura";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ChevronRightIcon, NewspaperIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
@@ -16,8 +18,9 @@ export default function NewsPage() {
   return (
     <div className="flex flex-col">
       {/* แบนเนอร์ส่วนหัว */}
-      <section className="border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#081524]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#081524]">
+        <PageHeaderAura />
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex items-center gap-1.5 text-xs text-slate-300"
@@ -60,7 +63,9 @@ export default function NewsPage() {
 
       {/* รายการข่าวสารพร้อมตัวกรองและหน้าต่างพรีวิว */}
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <NewsBoard items={newsItems} showFilters />
+        <ScrollReveal>
+          <NewsBoard items={newsItems} showFilters />
+        </ScrollReveal>
       </section>
     </div>
   );

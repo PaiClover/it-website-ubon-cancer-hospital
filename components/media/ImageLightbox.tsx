@@ -99,9 +99,9 @@ export function ImageLightbox({
           </button>
         </div>
 
-        {/* พื้นที่ภาพหลัก + ปุ่มเลื่อนซ้าย-ขวา */}
-        <div className="relative flex min-h-[260px] flex-1 items-center justify-center bg-[#060f19] p-3 sm:min-h-[420px] sm:p-6">
-          <div className="relative aspect-[16/10] w-full max-h-[65vh]">
+        {/* พื้นที่ภาพหลัก + ปุ่มเลื่อนซ้าย-ขวา (รองรับทั้งภาพแนวตั้งและแนวนอนเต็มตา) */}
+        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#060f19] p-3 sm:p-5">
+          <div className="relative h-[calc(92vh-195px)] min-h-[260px] max-h-[76vh] w-full">
             <Image
               src={current.src}
               alt={current.alt}
@@ -166,7 +166,7 @@ export function ImageLightbox({
                       fill
                       sizes="72px"
                       unoptimized={img.src.toLowerCase().endsWith(".svg")}
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </button>
                 );

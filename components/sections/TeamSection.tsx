@@ -1,3 +1,6 @@
+"use client";
+
+import { useLayoutEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   TEAM_MEMBERS,
@@ -5,41 +8,65 @@ import {
   getTeamStaff,
   type TeamMember,
 } from "@/data/team";
+import type { MediaImage } from "@/data/media";
+import { ImageLightbox } from "@/components/media/ImageLightbox";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { ShieldCheckIcon, UsersIcon } from "@/components/ui/Icons";
+import {
+  ShieldCheckIcon,
+  UsersIcon,
+  ZoomInIcon,
+} from "@/components/ui/Icons";
 
-function MemberAvatar({ member }: { member: TeamMember }) {
+interface MemberAvatarProps {
+  member: TeamMember;
+  onZoom?: () => void;
+}
+
+function MemberAvatar({ member, onZoom }: MemberAvatarProps) {
   const isHead = Boolean(member.isHead);
+
+  const frameClass = isHead
+    ? "aspect-[3/4] w-40 sm:w-44"
+    : "aspect-[3/4] w-full max-w-[152px] sm:w-36";
 
   if (member.photo) {
     const isSvg = member.photo.toLowerCase().endsWith(".svg");
+    const ringClass = isHead
+      ? "ring-medical-500/60"
+      : "ring-slate-200 dark:ring-dark-border";
+
     return (
-      <div
-        className={`relative mx-auto overflow-hidden rounded-2xl bg-slate-100 ring-2 dark:bg-dark-elevated ${
-          isHead
-            ? "h-36 w-36 ring-medical-500/60 sm:h-40 sm:w-40"
-            : "h-28 w-28 ring-slate-200 dark:ring-dark-border"
-        }`}
+      <button
+        type="button"
+        onClick={onZoom}
+        aria-label={`คลิกขยายดูรูปภาพของ ${member.name}`}
+        className={`group/photo relative mx-auto block cursor-zoom-in overflow-hidden rounded-2xl bg-slate-100 ring-2 transition-all duration-200 hover:ring-medical-500 dark:bg-dark-elevated dark:hover:ring-medical-400 ${frameClass} ${ringClass}`}
       >
         <Image
           src={member.photo}
           alt={`${member.name} — ${member.position}`}
           fill
-          sizes={isHead ? "160px" : "112px"}
+          sizes={isHead ? "(max-width: 640px) 160px, 180px" : "(max-width: 640px) 160px, 150px"}
           unoptimized={isSvg}
-          className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-cover object-top transition-transform duration-300 group-hover/photo:scale-[1.04]"
         />
-      </div>
+        <span
+          aria-hidden="true"
+          className="absolute bottom-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy-950/70 text-white opacity-85 backdrop-blur-xs transition-all group-hover/photo:scale-105 group-hover/photo:bg-medical-600 group-hover/photo:opacity-100"
+        >
+          <ZoomInIcon className="h-3.5 w-3.5" />
+        </span>
+      </button>
     );
   }
 
   return (
     <div
       aria-label={`กรอบรอใส่รูปถ่ายของ ${member.name}`}
-      className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl ring-2 ${
+      className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl ring-2 ${frameClass} ${
         isHead
-          ? "h-36 w-36 bg-gradient-to-br from-navy-900 via-navy-800 to-medical-700 text-medical-100 ring-medical-500/50 sm:h-40 sm:w-40"
-          : "h-28 w-28 bg-gradient-to-br from-navy-50 to-medical-50 text-navy-700 ring-slate-200/90 dark:from-dark-elevated dark:to-navy-900 dark:text-medical-300 dark:ring-dark-border"
+          ? "bg-gradient-to-br from-navy-900 via-navy-800 to-medical-700 text-medical-100 ring-medical-500/50"
+          : "bg-gradient-to-br from-navy-50 to-medical-50 text-navy-700 ring-slate-200/90 dark:from-dark-elevated dark:to-navy-900 dark:text-medical-300 dark:ring-dark-border"
       }`}
     >
       {/* ลวดลายเส้นตารางบางๆ สไตล์ IT */}
@@ -82,12 +109,47 @@ function MemberAvatar({ member }: { member: TeamMember }) {
 export function TeamSection() {
   const head = getTeamHead();
   const staff = getTeamStaff();
+  const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(
+    null
+  );
+
+  // ปิดหน้าต่างขยายภาพอัตโนมัติเมื่อเปลี่ยนหน้าภายใต้ Next.js 16 Activity
+  useLayoutEffect(() => {
+    return () => setActiveLightboxIndex(null);
+  }, []);
+
+  // รวมรายการรูปบุคลากรที่มีไฟล์รูปจริงสำหรับแสดงและกดเลื่อนใน Lightbox
+  const { photoGallery, indexByMemberId } = useMemo(() => {
+    const gallery: MediaImage[] = [];
+    const indexMap = new Map<string, number>();
+
+    for (const member of TEAM_MEMBERS) {
+      if (!member.photo) continue;
+      indexMap.set(member.id, gallery.length);
+      gallery.push({
+        src: member.photo,
+        alt: member.name,
+        caption: member.roleLabel
+          ? `${member.name} — ${member.roleLabel} (${member.position})`
+          : `${member.name} — ${member.position}`,
+      });
+    }
+
+    return { photoGallery: gallery, indexByMemberId: indexMap };
+  }, []);
+
+  const openMemberPhoto = (memberId: string) => {
+    const idx = indexByMemberId.get(memberId);
+    if (idx !== undefined) {
+      setActiveLightboxIndex(idx);
+    }
+  };
 
   return (
     <section
       id="team"
       aria-labelledby="team-section-heading"
-      className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+      className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       {/* ส่วนหัวหมวดบุคลากร */}
       <ScrollReveal>
@@ -105,6 +167,11 @@ export function TeamSection() {
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               คณะทำงานด้านเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี
+              {photoGallery.length > 0 && (
+                <span className="ml-1 text-medical-700 dark:text-medical-400">
+                  (คลิกที่รูปภาพเพื่อขยายดูเต็มจอ)
+                </span>
+              )}
             </p>
           </div>
 
@@ -122,14 +189,19 @@ export function TeamSection() {
       {head && (
         <ScrollReveal delayMs={60}>
           <div className="mt-10 flex flex-col items-center">
-            <article className="card-lift group relative w-full max-w-md overflow-hidden rounded-2xl border border-medical-500/40 bg-white p-6 text-center shadow-sm hover:border-medical-500 hover:shadow-md sm:p-7 dark:border-medical-500/40 dark:bg-dark-surface">
+            <article className="card-lift group relative w-full max-w-sm overflow-hidden rounded-2xl border border-medical-500/40 bg-white p-5 text-center shadow-sm hover:border-medical-500 hover:shadow-md sm:max-w-md sm:p-7 dark:border-medical-500/40 dark:bg-dark-surface">
               {/* แถบสีเน้นด้านบนการ์ดหัวหน้างาน */}
               <div
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy-900 via-medical-600 to-cyber-500"
               />
 
-              <MemberAvatar member={head} />
+              <MemberAvatar
+                member={head}
+                onZoom={
+                  head.photo ? () => openMemberPhoto(head.id) : undefined
+                }
+              />
 
               {head.roleLabel && (
                 <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-medical-50 px-3 py-1 text-xs font-semibold text-medical-700 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:text-medical-300 dark:ring-medical-500/35">
@@ -159,28 +231,41 @@ export function TeamSection() {
         </ScrollReveal>
       )}
 
-      {/* แถวล่าง: ทีมบุคลากร 8 ท่าน (ตาราง 4 คอลัมน์ × 2 แถว บนจอใหญ่) */}
-      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4">
+      {/* แถวล่าง: ทีมบุคลากร 8 ท่าน (2 คอลัมน์คู่กันบนมือถือและแท็บเล็ต, 4 คอลัมน์ × 2 แถวบนจอใหญ่) */}
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-8 lg:grid-cols-4">
         {staff.map((member, index) => (
           <ScrollReveal
             key={member.id}
             delayMs={(index % 4) * 65}
             className="h-full"
           >
-            <article className="card-lift group flex h-full flex-col items-center rounded-2xl border border-slate-200/90 bg-white p-5 text-center shadow-xs hover:border-medical-500/50 hover:shadow-md dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50">
-              <MemberAvatar member={member} />
+            <article className="card-lift group flex h-full flex-col items-center rounded-2xl border border-slate-200/90 bg-white p-3.5 text-center shadow-xs hover:border-medical-500/50 hover:shadow-md sm:p-5 dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50">
+              <MemberAvatar
+                member={member}
+                onZoom={
+                  member.photo ? () => openMemberPhoto(member.id) : undefined
+                }
+              />
 
-              <h3 className="mt-4 text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-700 dark:text-slate-100 dark:group-hover:text-medical-300">
+              <h3 className="mt-3 text-sm font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-700 sm:mt-4 sm:text-base dark:text-slate-100 dark:group-hover:text-medical-300">
                 {member.name}
               </h3>
 
-              <p className="mt-1.5 text-xs font-medium leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+              <p className="mt-1 text-[11px] font-medium leading-relaxed text-slate-600 sm:mt-1.5 sm:text-sm dark:text-slate-300">
                 {member.position}
               </p>
             </article>
           </ScrollReveal>
         ))}
       </div>
+
+      {/* หน้าต่างขยายดูรูปภาพบุคลากรเต็มจอ (Lightbox) */}
+      <ImageLightbox
+        images={photoGallery}
+        activeIndex={activeLightboxIndex}
+        onClose={() => setActiveLightboxIndex(null)}
+        onSelect={setActiveLightboxIndex}
+      />
     </section>
   );
 }

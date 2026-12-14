@@ -5,6 +5,8 @@ import {
   PORTFOLIO_CATEGORIES,
 } from "@/data/portfolio";
 import { PortfolioBoard } from "@/components/portfolio/PortfolioBoard";
+import { PageHeaderAura } from "@/components/motion/PageHeaderAura";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ChevronRightIcon, CpuIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
@@ -19,8 +21,9 @@ export default function PortfolioPage() {
   return (
     <div className="flex flex-col">
       {/* แบนเนอร์ส่วนหัว */}
-      <section className="border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#081524]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#081524]">
+        <PageHeaderAura />
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex items-center gap-1.5 text-xs text-slate-300"
@@ -46,7 +49,7 @@ export default function PortfolioPage() {
           </div>
 
           {/* แถบสรุปจำนวนผลงานแยกตามหมวดหมู่ */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="animate-hero-in animate-delay-100 mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {PORTFOLIO_CATEGORIES.map((category) => {
               const count = projects.filter(
                 (item) => item.category === category
@@ -54,7 +57,7 @@ export default function PortfolioPage() {
               return (
                 <div
                   key={category}
-                  className="rounded-xl border border-white/12 bg-white/6 px-4 py-3 backdrop-blur-xs"
+                  className="rounded-xl border border-white/12 bg-white/6 px-4 py-3 backdrop-blur-xs transition-colors hover:border-medical-400/40 hover:bg-white/10"
                 >
                   <p className="font-mono text-xl font-bold text-medical-200">
                     {count}
@@ -69,7 +72,9 @@ export default function PortfolioPage() {
 
       {/* บอร์ดแสดงผลงานพร้อมตัวกรอง */}
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <PortfolioBoard items={projects} showFilters />
+        <ScrollReveal>
+          <PortfolioBoard items={projects} showFilters />
+        </ScrollReveal>
       </section>
     </div>
   );

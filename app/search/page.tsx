@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchPageClient } from "@/components/search/SearchPageClient";
+import { PageHeaderAura } from "@/components/motion/PageHeaderAura";
 import { ChevronRightIcon, SearchIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
@@ -22,8 +23,9 @@ export default function SearchPage() {
   return (
     <div className="flex flex-col">
       {/* แบนเนอร์ส่วนหัว */}
-      <section className="border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#081524]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#081524]">
+        <PageHeaderAura />
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
           <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex items-center gap-1.5 text-xs text-slate-300"
