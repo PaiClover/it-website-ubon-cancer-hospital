@@ -15,6 +15,7 @@ import {
   BuildingIcon,
   CloseIcon,
   CpuIcon,
+  FileTextIcon,
   LayersIcon,
   NewspaperIcon,
   SearchIcon,
@@ -26,6 +27,8 @@ function TypeIcon({ type }: { type: SearchDocType }) {
       return <NewspaperIcon className="h-4 w-4 text-medical-600 dark:text-medical-400" />;
     case "ผลงาน IT":
       return <CpuIcon className="h-4 w-4 text-cyber-600 dark:text-cyber-400" />;
+    case "เอกสารเผยแพร่":
+      return <FileTextIcon className="h-4 w-4 text-rose-600 dark:text-rose-400" />;
     case "ข้อมูลหน่วยงาน":
       return <BuildingIcon className="h-4 w-4 text-navy-700 dark:text-slate-200" />;
     case "หน้าเว็บไซต์":

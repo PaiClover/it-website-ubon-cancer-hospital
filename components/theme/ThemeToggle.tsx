@@ -83,7 +83,7 @@ export function ThemeToggle({ showLabel = false }: ThemeToggleProps) {
       aria-label={label}
       aria-pressed={isDark}
       title={label}
-      className="group inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50/90 text-slate-700 transition-all duration-200 hover:border-medical-500/50 hover:bg-medical-50/60 hover:text-navy-900 active:scale-95 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-200 dark:hover:border-medical-400/50 dark:hover:bg-navy-800 dark:hover:text-white"
+      className="group inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50/90 text-slate-700 transition-all duration-200 hover:border-medical-500/50 hover:bg-medical-50/60 hover:text-navy-900 active:scale-95 sm:h-10 sm:w-10 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-200 dark:hover:border-medical-400/50 dark:hover:bg-navy-800 dark:hover:text-white"
     >
       {theme === undefined ? (
         <MoonIcon className="h-4 w-4 text-medical-700 transition-transform duration-300 group-hover:-rotate-12 dark:text-medical-400" />

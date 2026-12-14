@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { getFeaturedNews } from "@/data/news";
 import { getFeaturedPortfolio } from "@/data/portfolio";
+import { getAllDocuments } from "@/data/documents";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { NewsBoard } from "@/components/news/NewsBoard";
 import { PortfolioBoard } from "@/components/portfolio/PortfolioBoard";
+import { DocumentsBoard } from "@/components/documents/DocumentsBoard";
 import { VisitorStatsSection } from "@/components/analytics/VisitorStatsSection";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
   ArrowRightIcon,
   CpuIcon,
+  FileTextIcon,
   LayersIcon,
   MapPinIcon,
   NewspaperIcon,
@@ -17,6 +20,7 @@ import {
 export default function HomePage() {
   const featuredNews = getFeaturedNews(3);
   const featuredPortfolio = getFeaturedPortfolio(3);
+  const publicDocuments = getAllDocuments();
 
   return (
     <div className="flex flex-col">
@@ -106,10 +110,55 @@ export default function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 4. สถิติการเข้าชมเว็บไซต์ (Requirement ข้อ 4) */}
+      {/* 4. เอกสารเผยแพร่ (เปิดดูไฟล์ .pdf และไฟล์เอกสารที่รองรับได้ทันที) */}
+      <section
+        id="home-documents"
+        aria-labelledby="home-documents-heading"
+        className="scroll-mt-20 border-y border-slate-200/80 bg-white dark:border-dark-border dark:bg-dark-surface/55"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
+          <ScrollReveal>
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-medical-50 px-3 py-1 font-mono text-xs font-semibold text-medical-700 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:text-medical-300 dark:ring-medical-500/35">
+                  <FileTextIcon className="h-3.5 w-3.5" />
+                  <span>PUBLIC DOCUMENTS</span>
+                </div>
+                <h2
+                  id="home-documents-heading"
+                  className="mt-3 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100"
+                >
+                  เอกสารเผยแพร่
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  คู่มือการใช้งาน นโยบายความมั่นคงปลอดภัย แบบฟอร์ม และแผนงานด้านเทคโนโลยีสารสนเทศ รองรับเปิดอ่านไฟล์{" "}
+                  <strong className="font-semibold text-medical-700 dark:text-medical-400">
+                    PDF
+                  </strong>{" "}
+                  และไฟล์เอกสารที่รองรับได้ทันที
+                </p>
+              </div>
+
+              <div className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-canvas px-4 py-2 text-xs font-medium text-slate-600 shadow-xs sm:self-auto dark:border-dark-border dark:bg-dark-elevated dark:text-slate-300">
+                <span>เอกสารทั้งหมด</span>
+                <span className="font-mono text-base font-bold text-medical-700 dark:text-medical-400">
+                  {publicDocuments.length}
+                </span>
+                <span>รายการ</span>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delayMs={80}>
+            <DocumentsBoard items={publicDocuments} showFilters />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 5. สถิติการเข้าชมเว็บไซต์ (Requirement ข้อ 4) */}
       <VisitorStatsSection />
 
-      {/* 5. แถบทางลัดติดต่อหน่วยงานและแผนผังเว็บไซต์ */}
+      {/* 6. แถบทางลัดติดต่อหน่วยงานและแผนผังเว็บไซต์ */}
       <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-200 bg-navy-900 bg-tech-grid-dark p-6 text-white sm:p-8 lg:flex-row lg:items-center dark:border-dark-border dark:bg-dark-surface">

@@ -1,5 +1,6 @@
 import { ABOUT_INTRO, CORE_RESPONSIBILITIES, DIGITAL_STANDARDS } from "@/data/about";
 import { CONTACT_INFO } from "@/data/contact";
+import { PUBLIC_DOCUMENTS } from "@/data/documents";
 import { extractContentSearchText } from "@/data/media";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { NEWS_ITEMS } from "@/data/news";
@@ -10,6 +11,7 @@ import { TEAM_MEMBERS } from "@/data/team";
 export type SearchDocType =
   | "ข่าวสาร"
   | "ผลงาน IT"
+  | "เอกสารเผยแพร่"
   | "ข้อมูลหน่วยงาน"
   | "หน้าเว็บไซต์";
 
@@ -34,6 +36,7 @@ export interface SearchResult {
 export const SEARCH_TYPES: readonly SearchDocType[] = [
   "ข่าวสาร",
   "ผลงาน IT",
+  "เอกสารเผยแพร่",
   "ข้อมูลหน่วยงาน",
   "หน้าเว็บไซต์",
 ] as const;
@@ -186,6 +189,32 @@ function buildSearchIndex(): readonly SearchDocument[] {
           member.roleLabel ?? "",
           "บุคลากร เจ้าหน้าที่ ทีมงาน",
           SITE_CONFIG.shortName,
+        ].join(" ")
+      ),
+    });
+  }
+
+  // 3. เอกสารเผยแพร่ (data/documents.ts)
+  for (const docItem of PUBLIC_DOCUMENTS) {
+    docs.push({
+      id: `doc:${docItem.id}`,
+      type: "เอกสารเผยแพร่",
+      title: docItem.title,
+      description: docItem.description,
+      href: "/#home-documents",
+      category: docItem.category,
+      meta: `${docItem.code} · ${docItem.publishedAtLabel}`,
+      keywords: docItem.tags,
+      searchableText: normalizeText(
+        [
+          docItem.code,
+          docItem.title,
+          docItem.description,
+          docItem.category,
+          docItem.publishedAtLabel,
+          docItem.fileSize,
+          "เอกสารเผยแพร่ ดาวน์โหลด คู่มือ PDF",
+          ...docItem.tags,
         ].join(" ")
       ),
     });
