@@ -24,7 +24,7 @@ export function CopyAddressButton({ text }: CopyAddressButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+      className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors sm:w-auto sm:py-1.5 ${
         copied
           ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300"
           : "border-slate-200 bg-white text-navy-900 hover:border-medical-500/50 hover:bg-medical-50/60 hover:text-medical-700 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-100 dark:hover:border-medical-400/50 dark:hover:text-medical-300"

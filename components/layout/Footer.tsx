@@ -30,7 +30,7 @@ export function Footer() {
                 {CONTACT_INFO.addressLine1} {CONTACT_INFO.addressLine2}
                 <br />
                 <span className="font-mono text-slate-400">
-                  โทร. {CONTACT_INFO.phoneMain} · ดูแผนที่ Google Map
+                  โทร. {CONTACT_INFO.phoneMain} (ต่อ {CONTACT_INFO.phoneInternal}) · ดูแผนที่ Google Map
                 </span>
               </span>
             </Link>
