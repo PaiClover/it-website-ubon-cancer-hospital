@@ -1,6 +1,7 @@
 import { ABOUT_INTRO, CORE_RESPONSIBILITIES, DIGITAL_STANDARDS } from "@/data/about";
 import { CONTACT_INFO } from "@/data/contact";
 import { PUBLIC_DOCUMENTS } from "@/data/documents";
+import { SERVICE_REQUEST_FORMS } from "@/data/service-forms";
 import { extractContentSearchText } from "@/data/media";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { NEWS_ITEMS } from "@/data/news";
@@ -215,6 +216,29 @@ function buildSearchIndex(): readonly SearchDocument[] {
           docItem.fileSize,
           "เอกสารเผยแพร่ ดาวน์โหลด คู่มือ PDF",
           ...docItem.tags,
+        ].join(" ")
+      ),
+    });
+  }
+
+  // 3.1 แบบฟอร์มขอใช้บริการระบบสารสนเทศ (data/service-forms.ts)
+  for (const form of SERVICE_REQUEST_FORMS) {
+    docs.push({
+      id: `form:${form.id}`,
+      type: "เอกสารเผยแพร่",
+      title: `แบบฟอร์มขอใช้บริการ ${form.title}`,
+      description: form.description,
+      href: "/#home-service-forms",
+      category: "แบบฟอร์มขอใช้บริการ",
+      meta: `${form.code} · Google Forms`,
+      keywords: form.tags,
+      searchableText: normalizeText(
+        [
+          form.code,
+          form.title,
+          form.description,
+          "แบบฟอร์มขอใช้บริการระบบสารสนเทศ Google Forms ออนไลน์",
+          ...form.tags,
         ].join(" ")
       ),
     });

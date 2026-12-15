@@ -6,6 +6,7 @@ import { HomeHero } from "@/components/sections/HomeHero";
 import { NewsBoard } from "@/components/news/NewsBoard";
 import { PortfolioBoard } from "@/components/portfolio/PortfolioBoard";
 import { DocumentsBoard } from "@/components/documents/DocumentsBoard";
+import { ServiceFormsSection } from "@/components/sections/ServiceFormsSection";
 import { VisitorStatsSection } from "@/components/analytics/VisitorStatsSection";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
@@ -155,10 +156,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. สถิติการเข้าชมเว็บไซต์ (Requirement ข้อ 4) */}
+      {/* 5. แบบฟอร์มขอใช้บริการระบบสารสนเทศ (Google Forms ออนไลน์) */}
+      <ServiceFormsSection />
+
+      {/* 6. สถิติการเข้าชมเว็บไซต์ (Requirement ข้อ 4) */}
       <VisitorStatsSection />
 
-      {/* 6. แถบทางลัดติดต่อหน่วยงานและแผนผังเว็บไซต์ */}
+      {/* 7. แถบทางลัดติดต่อหน่วยงานและแผนผังเว็บไซต์ */}
       <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-200 bg-navy-900 bg-tech-grid-dark p-6 text-white sm:p-8 lg:flex-row lg:items-center dark:border-dark-border dark:bg-dark-surface">
