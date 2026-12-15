@@ -9,28 +9,39 @@ import {
   ListIcon,
 } from "@/components/ui/Icons";
 
-export interface AboutJumpItem {
+export interface SectionJumpItem {
   id: string;
   label: string;
   badge?: string;
 }
 
-interface AboutSectionNavProps {
-  items: readonly AboutJumpItem[];
+interface PageSectionNavProps {
+  items: readonly SectionJumpItem[];
+  /** คำนำหน้า ID ขององค์ประกอบสำหรับ accessibility เช่น "home" หรือ "about" */
+  idPrefix: string;
+  /** ชื่อ aria-label ของสารบัญในหน้านั้นๆ */
+  ariaLabel?: string;
 }
 
 /**
- * ระบบนำทางข้ามหัวข้อสำหรับหน้า "เกี่ยวกับหน่วยงาน"
+ * ระบบสารบัญหัวข้อข้ามส่วนภายในหน้าเว็บ (ใช้ร่วมกันทั้งหน้าแรกและหน้าเกี่ยวกับหน่วยงาน)
  * - บนคอมพิวเตอร์ (lg+): Sidebar แบบปุ่มลอยพับเปิด–ปิดได้ ชิดขอบขวาของหน้าจอ (ไม่เบียดความกว้างเนื้อหาหลัก)
  * - บนมือถือ/แท็บเล็ต (< lg): ปุ่มพับเปิด–ปิดแบบ Dropdown ยึดติดใต้ Navbar พร้อมแสดงหัวข้อที่กำลังอ่านอยู่
  * - ไฮไลต์หัวข้ออัตโนมัติขณะเลื่อนหน้า (Scroll Spy) ด้วย IntersectionObserver
  */
-export function AboutSectionNav({ items }: AboutSectionNavProps) {
+export function PageSectionNav({
+  items,
+  idPrefix,
+  ariaLabel = "สารบัญหัวข้อในหน้านี้",
+}: PageSectionNavProps) {
   const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
   const mobileDropdownRef = useRef<HTMLDivElement>(null);
   const desktopSidebarRef = useRef<HTMLDivElement>(null);
+
+  const mobileMenuId = `${idPrefix}-mobile-toc-menu`;
+  const sidebarId = `${idPrefix}-floating-sidebar`;
 
   // ปิดเมนูพับอัตโนมัติเมื่อเปลี่ยนหน้าภายใต้ Next.js 16 Activity
   useLayoutEffect(() => {
@@ -40,7 +51,7 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
     };
   }, []);
 
-  // ติดตามหัวข้อที่กำลังอ่านอยู่ด้วย IntersectionObserver
+  // ติดตามหัวข้อที่กำลังอ่านอยู่ด้วย IntersectionObserver + ตรวจจับเมื่อเลื่อนถึงท้ายหน้า
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
 
@@ -72,10 +83,26 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
       observer.observe(el);
     }
 
-    return () => observer.disconnect();
+    const handleScrollEdge = () => {
+      const lastItem = items[items.length - 1];
+      if (!lastItem) return;
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 48;
+      if (reachedBottom) {
+        setActiveId(lastItem.id);
+      }
+    };
+
+    window.addEventListener("scroll", handleScrollEdge, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScrollEdge);
+    };
   }, [items]);
 
-  // ปิดด้วยปุ่ม Esc และคลิกนอกพื้นที่สำหรับ Dropdown บนมือถือ
+  // ปิดด้วยปุ่ม Esc และคลิกนอกพื้นที่สำหรับทั้ง Dropdown มือถือและ Floating Sidebar
   useEffect(() => {
     if (!isSidebarOpen && !isMobileDropdownOpen) return;
 
@@ -139,7 +166,7 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
             type="button"
             onClick={() => setIsMobileDropdownOpen((prev) => !prev)}
             aria-expanded={isMobileDropdownOpen}
-            aria-controls="about-mobile-toc-menu"
+            aria-controls={mobileMenuId}
             className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/90 px-3.5 py-2.5 text-left transition-colors hover:border-medical-500/50 hover:bg-white dark:border-dark-border dark:bg-dark-elevated/90 dark:hover:border-medical-400/50"
           >
             <div className="flex min-w-0 items-center gap-2.5">
@@ -165,7 +192,9 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
 
             <ChevronDownIcon
               className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 dark:text-slate-300 ${
-                isMobileDropdownOpen ? "rotate-180 text-medical-600 dark:text-medical-400" : ""
+                isMobileDropdownOpen
+                  ? "rotate-180 text-medical-600 dark:text-medical-400"
+                  : ""
               }`}
             />
           </button>
@@ -173,8 +202,8 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
           {/* รายการหัวข้อแบบ Dropdown ที่กางทับลงมาโดยไม่ดันเนื้อหาด้านล่าง */}
           {isMobileDropdownOpen && (
             <nav
-              id="about-mobile-toc-menu"
-              aria-label="สารบัญหัวข้อในหน้าเกี่ยวกับหน่วยงาน"
+              id={mobileMenuId}
+              aria-label={ariaLabel}
               className="animate-modal-panel absolute inset-x-4 top-full mt-1.5 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl sm:inset-x-6 dark:border-dark-border dark:bg-dark-surface"
             >
               <ul className="space-y-1">
@@ -248,7 +277,7 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
           type="button"
           onClick={() => setIsSidebarOpen(true)}
           aria-expanded={isSidebarOpen}
-          aria-controls="about-floating-sidebar"
+          aria-controls={sidebarId}
           aria-label="เปิดแถบสารบัญหัวข้อ"
           tabIndex={isSidebarOpen ? -1 : 0}
           className={`group fixed right-0 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-2 rounded-l-2xl border border-r-0 border-slate-200/90 bg-white/95 px-2.5 py-3.5 text-navy-900 shadow-lg backdrop-blur-md transition-all duration-300 ease-out hover:border-medical-500/60 hover:bg-white hover:pr-3.5 dark:border-dark-border dark:bg-dark-surface/95 dark:text-slate-100 dark:hover:border-medical-400/60 ${
@@ -266,7 +295,10 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
           </span>
 
           {/* จุดบอกตำแหน่งหัวข้อปัจจุบัน */}
-          <span aria-hidden="true" className="flex flex-col items-center gap-1 py-0.5">
+          <span
+            aria-hidden="true"
+            className="flex flex-col items-center gap-1 py-0.5"
+          >
             {items.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -289,8 +321,8 @@ export function AboutSectionNav({ items }: AboutSectionNavProps) {
 
         {/* แผง Sidebar ลอยตอนกางออก (Expanded Floating Sidebar) */}
         <aside
-          id="about-floating-sidebar"
-          aria-label="สารบัญหัวข้อในหน้าเกี่ยวกับหน่วยงาน"
+          id={sidebarId}
+          aria-label={ariaLabel}
           aria-hidden={!isSidebarOpen}
           className={`fixed right-0 top-1/2 z-40 w-64 -translate-y-1/2 overflow-hidden rounded-l-2xl border border-r-0 border-slate-200/90 bg-white/95 shadow-2xl backdrop-blur-md transition-all duration-300 ease-out dark:border-dark-border dark:bg-dark-surface/95 ${
             isSidebarOpen

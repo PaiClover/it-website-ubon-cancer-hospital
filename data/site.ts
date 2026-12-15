@@ -58,7 +58,7 @@ export const SITE_CONFIG = {
   heroBackground: {
     images: [
       {
-        src: "/images/hero/slide-01-smart-hospital.svg",
+        src: "/images/hero/itbanner.jpeg",
         alt: "Smart Cancer Hospital โรงพยาบาลมะเร็งอุบลราชธานี",
         caption: "Smart Cancer Hospital · ดิจิทัลการแพทย์",
       },

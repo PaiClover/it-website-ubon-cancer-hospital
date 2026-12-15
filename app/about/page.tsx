@@ -13,9 +13,9 @@ import { ItLogo } from "@/components/ui/ItLogo";
 import { PageHeaderAura } from "@/components/motion/PageHeaderAura";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
-  AboutSectionNav,
-  type AboutJumpItem,
-} from "@/components/sections/AboutSectionNav";
+  PageSectionNav,
+  type SectionJumpItem,
+} from "@/components/sections/PageSectionNav";
 import { TeamSection } from "@/components/sections/TeamSection";
 import {
   ActivityIcon,
@@ -50,7 +50,7 @@ function ResponsibilityIcon({ icon }: { icon: ResponsibilityIconKey }) {
 }
 
 export default function AboutPage() {
-  const jumpItems: readonly AboutJumpItem[] = [
+  const jumpItems: readonly SectionJumpItem[] = [
     { id: "overview", label: "แนะนำหน่วยงาน" },
     { id: "vision-mission", label: "วิสัยทัศน์ & พันธกิจ" },
     { id: "team", label: "บุคลากร", badge: String(TEAM_MEMBERS.length) },
@@ -100,7 +100,11 @@ export default function AboutPage() {
       </section>
 
       {/* ระบบนำทางข้ามหัวข้อ: มือถือแสดง Dropdown พับเปิด-ปิด / คอมพิวเตอร์แสดง Floating Sidebar ชิดขอบขวา */}
-      <AboutSectionNav items={jumpItems} />
+      <PageSectionNav
+        items={jumpItems}
+        idPrefix="about"
+        ariaLabel="สารบัญหัวข้อในหน้าเกี่ยวกับหน่วยงาน"
+      />
 
       {/* ส่วนที่ 1: ข้อความแนะนำหน่วยงาน + แผนผังลำดับโครงสร้างสังกัด */}
       <section

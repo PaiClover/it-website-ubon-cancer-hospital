@@ -44,7 +44,7 @@ export function ServiceFormsSection() {
     <section
       id="home-service-forms"
       aria-labelledby="home-service-forms-heading"
-      className="mx-auto w-full max-w-7xl scroll-mt-20 px-4 py-14 sm:px-6 lg:px-8 lg:py-18"
+      className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-14 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-18"
     >
       {/* ส่วนหัวหมวดแบบฟอร์มขอใช้บริการ */}
       <ScrollReveal>

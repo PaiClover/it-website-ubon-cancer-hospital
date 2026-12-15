@@ -1,6 +1,7 @@
 import { ABOUT_INTRO, CORE_RESPONSIBILITIES, DIGITAL_STANDARDS } from "@/data/about";
 import { CONTACT_INFO } from "@/data/contact";
 import { PUBLIC_DOCUMENTS } from "@/data/documents";
+import { USER_MANUALS } from "@/data/manuals";
 import { SERVICE_REQUEST_FORMS } from "@/data/service-forms";
 import { extractContentSearchText } from "@/data/media";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
@@ -239,6 +240,30 @@ function buildSearchIndex(): readonly SearchDocument[] {
           form.description,
           "แบบฟอร์มขอใช้บริการระบบสารสนเทศ Google Forms ออนไลน์",
           ...form.tags,
+        ].join(" ")
+      ),
+    });
+  }
+
+  // 3.2 คู่มือการใช้งาน (data/manuals.ts)
+  for (const manual of USER_MANUALS) {
+    docs.push({
+      id: `manual:${manual.id}`,
+      type: "เอกสารเผยแพร่",
+      title: `คู่มือการใช้งาน: ${manual.title}`,
+      description: manual.description,
+      href: "/#home-manuals",
+      category: "คู่มือการใช้งาน",
+      meta: `${manual.code} · PDF`,
+      keywords: manual.tags,
+      searchableText: normalizeText(
+        [
+          manual.code,
+          manual.title,
+          manual.description,
+          manual.category,
+          "คู่มือการใช้งาน PDF ตั้งค่า ติดตั้ง",
+          ...manual.tags,
         ].join(" ")
       ),
     });

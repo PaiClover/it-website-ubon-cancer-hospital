@@ -70,8 +70,9 @@ export function VisitorStatsSection() {
 
   return (
     <section
+      id="home-stats"
       aria-labelledby="visitor-stats-heading"
-      className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 pb-12 pt-12 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:pt-14"
     >
       <ScrollReveal>
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-dark-border dark:bg-dark-surface">
