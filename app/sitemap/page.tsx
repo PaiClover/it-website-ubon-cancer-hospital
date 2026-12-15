@@ -54,7 +54,7 @@ export default function SitemapPage() {
                 แผนผังเว็บไซต์ (Sitemap)
               </h1>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                รวบรวมลิงก์หน้าทั้งหมดในเว็บไซต์งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี เพื่อการเข้าถึงข้อมูลอย่างรวดเร็วและครบถ้วน
+                รวมลิงก์ทุกหน้าของเว็บไซต์งานเทคโนโลยีสารสนเทศ
               </p>
             </div>
 
@@ -120,7 +120,7 @@ export default function SitemapPage() {
                           ค้นหาข้อมูลในเว็บไซต์
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
-                          ค้นหาข่าวสาร ผลงาน IT และข้อมูลหน่วยงานแบบทันที
+                          ค้นหาข่าวสาร ผลงาน เอกสาร และคู่มือ
                         </p>
                       </div>
                     </div>

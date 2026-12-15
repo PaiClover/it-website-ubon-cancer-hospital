@@ -135,14 +135,11 @@ export function CookieConsent() {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-sm font-bold text-navy-900 sm:text-base dark:text-slate-100">
-                      เว็บไซต์นี้ใช้คุกกี้เพื่อพัฒนาประสบการณ์การใช้งาน (PDPA)
+                      การใช้คุกกี้ (PDPA)
                     </h2>
-                    <span className="rounded-full bg-medical-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-medical-700 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:text-medical-300 dark:ring-medical-500/35">
-                      PRIVACY FIRST
-                    </span>
                   </div>
                   <p className="max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
-                    งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี ใช้คุกกี้ที่จำเป็นต่อการทำงานของเว็บไซต์ และคุกกี้วิเคราะห์เพื่อจัดเก็บสถิติการเข้าชมแบบไม่ระบุตัวตน (นับเฉพาะการเข้าชมครั้งแรก) ท่านสามารถเลือกยอมรับหรือปรับแต่งการตั้งค่าได้ทุกเมื่อ
+                    เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้สถิติการเข้าชมแบบไม่ระบุตัวตน ท่านสามารถเลือกปรับแต่งได้ทุกเมื่อ
                   </p>
                 </div>
               </div>
@@ -222,17 +219,17 @@ export function CookieConsent() {
 
             <div className="space-y-4 p-6">
               <p className="text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
-                เว็บไซต์นี้ไม่เก็บข้อมูลส่วนบุคคลที่ระบุตัวตนผู้ป่วยหรือผู้ใช้งาน ใช้คุกกี้เฉพาะเท่าที่จำเป็นและเพื่อวัดสถิติภาพรวมการเข้าชมเท่านั้น
+                เว็บไซต์นี้ไม่เก็บข้อมูลส่วนบุคคลที่ระบุตัวตน ใช้คุกกี้เฉพาะที่จำเป็นและเพื่อนับสถิติภาพรวมเท่านั้น
               </p>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 dark:border-dark-border dark:bg-dark-elevated/70">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <h3 className="text-sm font-bold text-navy-900 dark:text-slate-100">
-                      1. คุกกี้ที่จำเป็นต่อการทำงาน (Strictly Necessary)
+                      1. คุกกี้ที่จำเป็น (Strictly Necessary)
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                      ใช้บันทึกตัวเลือกความยินยอมคุกกี้และการทำงานพื้นฐานของเว็บไซต์ ไม่สามารถปิดการใช้งานได้
+                      ใช้บันทึกตัวเลือกคุกกี้และการทำงานพื้นฐานของเว็บไซต์
                     </p>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-medical-50 px-2.5 py-1 text-[11px] font-semibold text-medical-700 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:text-medical-300 dark:ring-medical-500/35">
@@ -246,10 +243,10 @@ export function CookieConsent() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h3 className="text-sm font-bold text-navy-900 dark:text-slate-100">
-                      2. คุกกี้วิเคราะห์และสถิติการเข้าชม (Visitor Statistics)
+                      2. คุกกี้สถิติการเข้าชม (Analytics)
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                      ใช้นับจำนวนผู้เข้าชมเว็บไซต์ภาพรวม (วันนี้, เมื่อวาน, สัปดาห์นี้, ปีนี้ และทั้งหมด) โดยจดจำเฉพาะการเข้าชมเว็บไซต์ครั้งแรก ไม่เก็บชื่อหรือข้อมูลส่วนตัว
+                      ใช้นับยอดผู้เข้าชมภาพรวม (นับเฉพาะการเข้าชมครั้งแรก ไม่เก็บข้อมูลส่วนตัว)
                     </p>
                   </div>
 

@@ -85,11 +85,7 @@ export default function HomePage() {
                   ข่าวสารและประกาศล่าสุด
                 </h2>
                 <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-                  กดปุ่ม{" "}
-                  <strong className="font-semibold text-medical-700 dark:text-medical-400">
-                    “พรีวิวข่าว”
-                  </strong>{" "}
-                  เพื่ออ่านสรุปประเด็นสำคัญได้ทันทีโดยไม่ต้องเปลี่ยนหน้า
+                  ประกาศระบบ แจ้งเตือนความปลอดภัย และข่าวสารล่าสุด
                 </p>
               </div>
 
@@ -129,7 +125,7 @@ export default function HomePage() {
                 บอร์ดแสดงผลงานและนวัตกรรม IT
               </h2>
               <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-                ผลงานเด่นด้านการพัฒนาระบบสารสนเทศ โครงสร้างพื้นฐานเครือข่าย และบริการดิจิทัลทางการแพทย์
+                ผลงานพัฒนาระบบ โครงสร้างเครือข่าย และบริการดิจิทัล
               </p>
             </div>
 
@@ -169,11 +165,7 @@ export default function HomePage() {
                   เอกสารเผยแพร่
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  คู่มือการใช้งาน นโยบายความมั่นคงปลอดภัย แบบฟอร์ม และแผนงานด้านเทคโนโลยีสารสนเทศ รองรับเปิดอ่านไฟล์{" "}
-                  <strong className="font-semibold text-medical-700 dark:text-medical-400">
-                    PDF
-                  </strong>{" "}
-                  และไฟล์เอกสารที่รองรับได้ทันที
+                  นโยบาย มาตรฐาน แบบฟอร์ม และเอกสารประชาสัมพันธ์ (PDF)
                 </p>
               </div>
 
@@ -217,11 +209,7 @@ export default function HomePage() {
                   คู่มือการใช้งาน
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  รวมคู่มือการติดตั้ง ตั้งค่า และแก้ไขปัญหาเบื้องต้นสำหรับโปรแกรมและอุปกรณ์ภายในโรงพยาบาล สามารถเปิดอ่านไฟล์{" "}
-                  <strong className="font-semibold text-medical-700 dark:text-medical-400">
-                    PDF
-                  </strong>{" "}
-                  ได้ทันที
+                  คู่มือติดตั้ง ตั้งค่า และแก้ไขปัญหาโปรแกรมและอุปกรณ์ (PDF)
                 </p>
               </div>
 
@@ -254,13 +242,13 @@ export default function HomePage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-1.5 text-xs font-medium text-medical-200">
                 <MapPinIcon className="h-4 w-4" />
-                <span>ช่องทางการติดต่อและการเข้าถึงข้อมูล</span>
+                <span>ติดต่อหน่วยงาน</span>
               </div>
               <h2 className="mt-2 text-xl font-bold sm:text-2xl">
-                ติดต่อประสานงานกับงานเทคโนโลยีสารสนเทศ
+                ติดต่องานเทคโนโลยีสารสนเทศ
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                สอบถามข้อมูลด้านระบบสารสนเทศ ดูแผนที่ตั้งของโรงพยาบาลมะเร็งอุบลราชธานี หรือสำรวจหน้าทั้งหมดผ่านแผนผังเว็บไซต์
+                สอบถามข้อมูลระบบสารสนเทศ ดูแผนที่ตั้งโรงพยาบาล หรือสำรวจหน้าทั้งหมด
               </p>
             </div>
 

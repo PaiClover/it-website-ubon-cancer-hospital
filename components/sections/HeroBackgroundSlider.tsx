@@ -131,7 +131,7 @@ export function HeroBackgroundSlider({
             aria-label="เลื่อนลงเพื่อดูเนื้อหาด้านล่าง"
             className="group inline-flex flex-col items-center gap-1 rounded-full px-4 py-1 text-xs font-medium text-slate-300 transition-colors hover:text-medical-200"
           >
-            <span>เลื่อนลงเพื่อดูข้อมูลเพิ่มเติม</span>
+            <span>เลื่อนลง</span>
             <span className="animate-scroll-cue inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/8 text-medical-200 transition-colors group-hover:border-medical-400/60 group-hover:bg-medical-600/25">
               <ChevronDownIcon className="h-4 w-4" />
             </span>

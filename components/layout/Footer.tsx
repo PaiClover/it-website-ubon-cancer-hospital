@@ -17,8 +17,8 @@ export function Footer() {
               <ItLogo size="md" inverted />
             </Link>
             <p className="max-w-md text-sm leading-relaxed text-slate-300/90">
-              {SITE_CONFIG.shortName} {SITE_CONFIG.groupName}{" "}
-              {SITE_CONFIG.missionName} {SITE_CONFIG.hospitalName}{" "}
+              {SITE_CONFIG.groupName} · {SITE_CONFIG.missionName}
+              <br />
               {SITE_CONFIG.departmentName}
             </p>
             <Link
@@ -58,7 +58,7 @@ export function Footer() {
           {/* คอลัมน์ที่ 3: โครงสร้างเว็บไซต์ & มาตรฐาน */}
           <div className="md:col-span-4">
             <h2 className="text-sm font-semibold tracking-wide text-white">
-              โครงสร้างและนโยบาย
+              เครื่องมือและนโยบาย
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {FOOTER_RESOURCE_LINKS.map((item) => (
@@ -75,27 +75,16 @@ export function Footer() {
                 <CookieSettingsButton />
               </li>
             </ul>
-
-            {/* หมายเหตุด้านความเร็วและความเป็นส่วนตัว */}
-            <div className="mt-6 rounded-xl border border-white/10 bg-navy-900/80 p-3.5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-medical-500">
-                Performance &amp; Privacy
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                พัฒนาด้วยสถาปัตยกรรม Static-first ไม่ใช้ฐานข้อมูล
-                รองรับระบบสถิติผู้เข้าชมและ Cookie Consent ตามแนวทาง PDPA
-              </p>
-            </div>
           </div>
         </div>
 
         {/* แถบลิขสิทธิ์ด้านล่าง */}
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
           <p>
-            © {SITE_CONFIG.shortName} {SITE_CONFIG.hospitalName} สงวนลิขสิทธิ์
+            © {SITE_CONFIG.shortName} {SITE_CONFIG.hospitalName}
           </p>
           <p className="font-mono text-[11px] text-slate-500">
-            {SITE_CONFIG.shortCode} · Next.js Static-First Architecture
+            {SITE_CONFIG.shortCode} · {SITE_CONFIG.departmentName}
           </p>
         </div>
       </div>

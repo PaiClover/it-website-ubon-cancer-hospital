@@ -163,10 +163,10 @@ export function TeamSection() {
               บุคลากรงานเทคโนโลยีสารสนเทศ
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              คณะทำงานด้านเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี
+              ทีมงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์
               {hasAnyPhoto && (
                 <span className="ml-1 text-medical-700 dark:text-medical-400">
-                  (คลิกที่รูปภาพเพื่อดูภาพขนาดใหญ่)
+                  (คลิกที่รูปเพื่อขยาย)
                 </span>
               )}
             </p>

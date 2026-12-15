@@ -43,10 +43,10 @@ export default function SearchPage() {
               <span>INSTANT SITE SEARCH</span>
             </div>
             <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-              ค้นหาข้อมูลภายในเว็บไซต์
+              ค้นหาข้อมูลในเว็บไซต์
             </h1>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-              ค้นหาข่าวสาร บอร์ดแสดงผลงาน IT ข้อมูลแนะนำหน่วยงาน และหน้าสำคัญทั้งหมดได้ทันทีโดยไม่ต้องรอฐานข้อมูล
+              ค้นหาข่าวสาร ผลงาน เอกสาร แบบฟอร์ม คู่มือ และข้อมูลหน่วยงาน
             </p>
           </div>
         </div>

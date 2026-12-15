@@ -79,7 +79,7 @@ export function ImageGallery({
                   src={img.src}
                   alt={img.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
                   unoptimized={isSvg}
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />

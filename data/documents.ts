@@ -46,7 +46,7 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
     code: "DOC-IT-001",
     title: "คู่มือการใช้งานระบบแจ้งซ่อมและบริการ IT Service Desk",
     description:
-      "ขั้นตอนการแจ้งปัญหาคอมพิวเตอร์ เครื่องพิมพ์ เครือข่าย และระบบสารสนเทศ พร้อมการติดตามสถานะงานซ่อมแบบเรียลไทม์สำหรับบุคลากรทุกกลุ่มงาน",
+      "ขั้นตอนการแจ้งซ่อมคอมพิวเตอร์ เครือข่าย ระบบสารสนเทศ และการติดตามสถานะงาน",
     category: "คู่มือการใช้งาน",
     fileUrl: "/documents/it-service-desk-guide.pdf",
     fileSize: "PDF ตัวอย่าง",
@@ -59,7 +59,7 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
     code: "DOC-IT-002",
     title: "แนวปฏิบัติความมั่นคงปลอดภัยไซเบอร์และการคุ้มครองข้อมูลส่วนบุคคล (PDPA)",
     description:
-      "ข้อควรปฏิบัติในการตั้งรหัสผ่าน การตรวจสอบอีเมลฟิชชิง การป้องกันข้อมูลผู้ป่วย และการแจ้งเหตุผิดปกติด้านไซเบอร์ภายในโรงพยาบาล",
+      "แนวทางตั้งรหัสผ่าน ตรวจสอบฟิชชิง ปกป้องข้อมูลผู้ป่วย และแจ้งเหตุผิดปกติทางไซเบอร์",
     category: "นโยบายและมาตรฐาน",
     fileUrl: "/documents/cybersecurity-pdpa-guideline.pdf",
     fileSize: "PDF ตัวอย่าง",
@@ -72,7 +72,7 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
     code: "DOC-IT-003",
     title: "แบบฟอร์มขอเปิดสิทธิ์ใช้งานระบบสารสนเทศโรงพยาบาล (HIS / เครือข่าย)",
     description:
-      "แบบคำขอสำหรับเปิดบัญชีผู้ใช้งานใหม่ ปรับเปลี่ยนสิทธิ์การเข้าถึงระบบ HIS, Wi-Fi ภายใน และอีเมลหน่วยงาน พร้อมขั้นตอนการอนุมัติ",
+      "แบบคำขอเปิดบัญชี ปรับสิทธิ์ระบบ HIS, Wi-Fi ภายใน และอีเมลหน่วยงาน",
     category: "แบบฟอร์ม",
     fileUrl: "/documents/his-access-request-form.pdf",
     fileSize: "PDF ตัวอย่าง",
@@ -85,7 +85,7 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
     code: "DOC-IT-004",
     title: "สรุปแผนพัฒนาโครงสร้างพื้นฐานดิจิทัลการแพทย์ ประจำปีงบประมาณ 2569",
     description:
-      "ภาพรวมแผนการยกระดับเครือข่ายใยแก้วนำแสง 10 Gbps ระบบ Smart Cancer Service ความมั่นคงปลอดภัยไซเบอร์ และความพร้อมระบบการแพทย์ทางไกล",
+      "ภาพรวมแผนยกระดับเครือข่าย 10 Gbps ระบบ Smart Cancer Service และความปลอดภัยไซเบอร์",
     category: "รายงานและแผนงาน",
     fileUrl: "/documents/digital-health-plan-2569.pdf",
     fileSize: "PDF ตัวอย่าง",

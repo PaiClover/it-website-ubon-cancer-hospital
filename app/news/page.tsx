@@ -39,14 +39,10 @@ export default function NewsPage() {
                 <span>NEWS &amp; ANNOUNCEMENTS</span>
               </div>
               <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-                ข่าวสารและประกาศงานเทคโนโลยีสารสนเทศ
+                ข่าวสารและประกาศ
               </h1>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                ติดตามประกาศบำรุงรักษาระบบ แจ้งเตือนความปลอดภัยไซเบอร์ ความคืบหน้าโครงการ และคู่มือการใช้งาน — กดปุ่ม{" "}
-                <strong className="font-semibold text-medical-200">
-                  “พรีวิวข่าว”
-                </strong>{" "}
-                บนการ์ดเพื่อดูสรุปประเด็นสำคัญได้ทันที
+                ประกาศบำรุงรักษาระบบ แจ้งเตือนความปลอดภัยไซเบอร์ และข่าวประชาสัมพันธ์
               </p>
             </div>
 

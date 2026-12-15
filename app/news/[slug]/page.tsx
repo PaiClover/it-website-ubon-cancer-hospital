@@ -49,10 +49,10 @@ export async function generateMetadata({
 
 function NewsDetailSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-dark-border dark:bg-dark-surface">
-        <div className="aspect-[21/9] w-full animate-pulse bg-navy-900/15 dark:bg-dark-elevated" />
-        <div className="space-y-4 p-6 sm:p-8 lg:p-10">
+        <div className="aspect-[21/8] w-full animate-pulse bg-navy-900/15 dark:bg-dark-elevated" />
+        <div className="space-y-4 p-5 sm:p-8 lg:p-12">
           <div className="flex gap-3">
             <div className="h-6 w-28 animate-pulse rounded-full bg-slate-200 dark:bg-dark-elevated" />
             <div className="h-6 w-32 animate-pulse rounded-full bg-slate-100 dark:bg-dark-elevated/70" />
@@ -105,7 +105,7 @@ async function NewsDetailContent({
     .slice(0, 3);
 
   return (
-    <article className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <article className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="animate-hero-in overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-dark-border dark:bg-dark-surface">
         <CoverArtwork
           src={article.coverImage}
@@ -113,10 +113,10 @@ async function NewsDetailContent({
           badge={article.category}
           code={article.isUrgent ? "IMPORTANT NOTICE" : "IT NEWS"}
           theme={article.accentTheme}
-          aspectClassName="aspect-[21/9]"
+          aspectClassName="aspect-[21/8]"
         />
 
-        <div className="p-6 sm:p-8 lg:p-10">
+        <div className="p-5 sm:p-8 lg:p-12">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="rounded-full bg-navy-50 px-3 py-1 font-semibold text-navy-900 dark:bg-dark-elevated dark:text-slate-100">
               {article.category}
@@ -174,7 +174,7 @@ async function NewsDetailContent({
             <ImageGallery
               images={article.gallery}
               title="แกลเลอรีภาพประกอบข่าว"
-              subtitle="คลิกที่ภาพเพื่อขยายดูขนาดใหญ่และเลื่อนดูภาพทั้งหมด"
+              subtitle="คลิกที่ภาพเพื่อขยายขนาดใหญ่"
             />
           )}
 
@@ -256,7 +256,7 @@ export default function NewsDetailPage({
   return (
     <div className="flex flex-col">
       <div className="border-b border-slate-200 bg-white dark:border-dark-border dark:bg-dark-surface">
-        <div className="mx-auto max-w-4xl px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
           <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"

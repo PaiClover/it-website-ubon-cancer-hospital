@@ -203,7 +203,7 @@ export function NewsBoard({ items, showFilters = false }: NewsBoardProps) {
               className="animate-backdrop fixed inset-0 bg-navy-950/70 backdrop-blur-xs"
             />
 
-            <div className="animate-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-dark-border dark:bg-dark-surface">
+            <div className="animate-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-dark-border dark:bg-dark-surface">
               <div className="relative">
                 <CoverArtwork
                   src={previewItem.coverImage}

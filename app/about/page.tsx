@@ -121,7 +121,7 @@ export default function AboutPage() {
               </div>
 
               <h2 className="mt-4 text-xl font-bold text-navy-900 sm:text-2xl dark:text-slate-100">
-                พลังขับเคลื่อนเทคโนโลยีสารสนเทศเพื่อระบบสุขภาพโรคมะเร็ง
+                บทบาทหน้าที่ของหน่วยงาน
               </h2>
 
               <div className="mt-4 space-y-4 text-sm leading-7 text-slate-700 sm:text-base dark:text-slate-300">
@@ -142,10 +142,10 @@ export default function AboutPage() {
                 Organization Structure
               </p>
               <h2 className="mt-1 text-lg font-bold text-navy-900 dark:text-slate-100">
-                โครงสร้างสังกัดภายในโรงพยาบาล
+                โครงสร้างสังกัด
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                สายการบังคับบัญชาและตำแหน่งของงานเทคโนโลยีสารสนเทศในโครงสร้างองค์กร
+                ลำดับสายงานภายในโรงพยาบาล
               </p>
 
               <ol className="mt-6 space-y-3">
@@ -283,10 +283,10 @@ export default function AboutPage() {
               Core Responsibilities
             </p>
             <h2 className="mt-1 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
-              ขอบเขตภารกิจและงานบริการด้านเทคโนโลยีสารสนเทศ
+              ขอบเขตภารกิจและงานบริการ
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              ครอบคลุมการดูแลระบบสารสนเทศทางการแพทย์ โครงสร้างพื้นฐาน ความมั่นคงปลอดภัยไซเบอร์ และการสนับสนุนบุคลากรทุกกลุ่มงาน
+              พัฒนาระบบ โครงสร้างเครือข่าย ความปลอดภัยไซเบอร์ และบริการ IT Support
             </p>
           </div>
         </ScrollReveal>
@@ -343,7 +343,7 @@ export default function AboutPage() {
                   Operating Principles
                 </p>
                 <h2 className="mt-1 text-xl font-bold text-navy-900 sm:text-2xl dark:text-slate-100">
-                  มาตรฐานและแนวทางการทำงานด้านดิจิทัลการแพทย์
+                  มาตรฐานการดำเนินงาน
                 </h2>
               </div>
             </div>
@@ -370,7 +370,7 @@ export default function AboutPage() {
             {/* แถบเชื่อมต่อไปยังส่วนอื่นของเว็บไซต์ */}
             <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl bg-navy-50 px-5 py-4 sm:flex-row sm:items-center dark:border dark:border-dark-border dark:bg-dark-elevated">
               <p className="text-sm font-medium text-navy-900 dark:text-slate-100">
-                ต้องการชมผลงานพัฒนาระบบ ติดตามข่าวสาร หรือติดต่อประสานงานกับทีม IT?
+                สำรวจส่วนอื่นของหน่วยงาน
               </p>
               <div className="flex flex-wrap gap-2.5">
                 <Link

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Thai, JetBrains_Mono } from "next/font/google";
+import { Anuphan, JetBrains_Mono } from "next/font/google";
 import { SITE_CONFIG } from "@/data/site";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { NavbarClient, NavbarFallback } from "@/components/layout/Navbar";
@@ -10,10 +10,9 @@ import { CookieConsent } from "@/components/privacy/CookieConsent";
 import { VisitorTracker } from "@/components/analytics/VisitorTracker";
 import "./globals.css";
 
-const ibmPlexThai = IBM_Plex_Sans_Thai({
-  variable: "--font-ibm-plex-thai",
+const anuphan = Anuphan({
+  variable: "--font-anuphan",
   subsets: ["thai", "latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -52,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="th"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${ibmPlexThai.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${anuphan.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         {/* ตั้งค่าธีมมืด/สว่างก่อนเบราว์เซอร์วาดหน้าเว็บเพื่อไม่ให้เกิดอาการจอกระพริบ */}

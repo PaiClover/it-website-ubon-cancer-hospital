@@ -43,10 +43,10 @@ export async function generateMetadata({
 
 function PortfolioDetailSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-dark-border dark:bg-dark-surface">
         <div className="aspect-[21/8] w-full animate-pulse bg-navy-900/15 dark:bg-dark-elevated" />
-        <div className="space-y-4 p-6 sm:p-8 lg:p-10">
+        <div className="space-y-4 p-5 sm:p-8 lg:p-12">
           <div className="flex gap-2">
             <div className="h-6 w-24 animate-pulse rounded-full bg-slate-200 dark:bg-dark-elevated" />
             <div className="h-6 w-36 animate-pulse rounded-full bg-slate-100 dark:bg-dark-elevated/70" />
@@ -55,12 +55,12 @@ function PortfolioDetailSkeleton() {
           <div className="h-4 w-full animate-pulse rounded bg-slate-100 dark:bg-dark-elevated/70" />
           <div className="h-4 w-5/6 animate-pulse rounded bg-slate-100 dark:bg-dark-elevated/70" />
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-8">
+            <div className="space-y-4 lg:col-span-9">
               <div className="h-28 animate-pulse rounded-xl bg-slate-100 dark:bg-dark-elevated/70" />
               <div className="h-28 animate-pulse rounded-xl bg-slate-100 dark:bg-dark-elevated/70" />
               <div className="h-36 animate-pulse rounded-xl bg-medical-50/70 dark:bg-medical-600/15" />
             </div>
-            <div className="space-y-4 lg:col-span-4">
+            <div className="space-y-4 lg:col-span-3">
               <div className="h-32 animate-pulse rounded-xl bg-slate-100 dark:bg-dark-elevated/70" />
               <div className="h-24 animate-pulse rounded-xl bg-slate-100 dark:bg-dark-elevated/70" />
             </div>
@@ -104,7 +104,7 @@ async function PortfolioDetailContent({
     .slice(0, 3);
 
   return (
-    <article className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <article className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="animate-hero-in overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-dark-border dark:bg-dark-surface">
         <CoverArtwork
           src={project.coverImage}
@@ -115,7 +115,7 @@ async function PortfolioDetailContent({
           aspectClassName="aspect-[21/8]"
         />
 
-        <div className="p-6 sm:p-8 lg:p-10">
+        <div className="p-5 sm:p-8 lg:p-12">
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
             <span className="inline-flex items-center gap-1 rounded-full bg-medical-50 px-3 py-1 font-semibold text-medical-700 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:text-medical-300 dark:ring-medical-500/35">
               <SparklesIcon className="h-3.5 w-3.5" />
@@ -137,7 +137,7 @@ async function PortfolioDetailContent({
           </p>
 
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-8">
+            <div className="space-y-6 lg:col-span-9">
               <section className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-5 dark:border-dark-border dark:bg-dark-elevated/70">
                 <h2 className="text-sm font-bold text-navy-900 dark:text-slate-100">
                   โจทย์และความท้าทายเดิม (Challenge)
@@ -183,7 +183,7 @@ async function PortfolioDetailContent({
               </section>
             </div>
 
-            <aside className="space-y-5 lg:col-span-4">
+            <aside className="space-y-5 lg:col-span-3">
               <div className="rounded-xl border border-slate-200 bg-slate-50/75 p-5 dark:border-dark-border dark:bg-dark-elevated/70">
                 <div className="flex items-center gap-2 text-navy-900 dark:text-slate-100">
                   <CodeIcon className="h-4 w-4 text-medical-600 dark:text-medical-400" />
@@ -226,7 +226,7 @@ async function PortfolioDetailContent({
             <ImageGallery
               images={project.gallery}
               title="ภาพหน้าจอและภาพประกอบผลงาน"
-              subtitle="คลิกที่ภาพเพื่อขยายดูรายละเอียดขนาดใหญ่และเลื่อนดูภาพทั้งหมด"
+              subtitle="คลิกที่ภาพเพื่อขยายขนาดใหญ่"
             />
           )}
         </div>
@@ -286,7 +286,7 @@ export default function PortfolioDetailPage({
   return (
     <div className="flex flex-col">
       <div className="border-b border-slate-200 bg-white dark:border-dark-border dark:bg-dark-surface">
-        <div className="mx-auto max-w-6xl px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
           <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"

@@ -77,7 +77,7 @@ export function ContentRenderer({
                   src={block.src}
                   alt={block.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 820px"
+                  sizes="(max-width: 768px) 100vw, 1180px"
                   unoptimized={isSvg}
                   className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />

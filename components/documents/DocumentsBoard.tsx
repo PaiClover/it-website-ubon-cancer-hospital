@@ -315,15 +315,14 @@ export function DocumentsBoard({
               {/* แถบด้านล่างพร้อมคำแนะนำสำหรับเบราว์เซอร์มือถือ */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/90 px-4 py-3 sm:px-6 dark:border-dark-border dark:bg-dark-elevated/70">
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  หากเบราว์เซอร์บนมือถือไม่แสดงตัวอย่างไฟล์ในกรอบ สามารถกด{" "}
+                  หากไม่แสดงตัวอย่างในกรอบ สามารถกด{" "}
                   <strong className="font-semibold text-navy-900 dark:text-slate-200">
                     เปิดแท็บใหม่
                   </strong>{" "}
                   หรือ{" "}
                   <strong className="font-semibold text-navy-900 dark:text-slate-200">
                     ดาวน์โหลด
-                  </strong>{" "}
-                  ได้ทันที
+                  </strong>
                 </p>
                 <button
                   type="button"

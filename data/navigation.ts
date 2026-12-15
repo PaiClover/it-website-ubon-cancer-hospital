@@ -8,44 +8,44 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   {
     label: "หน้าแรก",
     href: "/",
-    description: "ภาพรวมข่าวสาร ผลงานเด่น และข้อมูลสำคัญ",
+    description: "ข่าวสาร ผลงาน เอกสาร แบบฟอร์ม และคู่มือ",
   },
   {
     label: "เกี่ยวกับหน่วยงาน",
     href: "/about",
-    description: "แนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์",
+    description: "วิสัยทัศน์ พันธกิจ บุคลากร และขอบเขตบริการ",
   },
   {
     label: "ข่าวสาร",
     href: "/news",
-    description: "ข่าวประชาสัมพันธ์ แจ้งเตือนระบบ และประกาศสำคัญด้านไอที",
+    description: "ประกาศระบบ แจ้งเตือนความปลอดภัย และข่าวไอที",
   },
   {
     label: "บอร์ดผลงาน",
     href: "/portfolio",
-    description: "ผลงานการพัฒนาระบบและนวัตกรรมดิจิทัลการแพทย์",
+    description: "ผลงานพัฒนาระบบและนวัตกรรมดิจิทัลการแพทย์",
   },
   {
     label: "ติดต่อเรา",
     href: "/contact",
-    description: "ที่อยู่ ช่องทางการติดต่อ และแผนที่ Google Map",
+    description: "ที่ตั้ง เบอร์โทรภายใน 8122 และแผนที่ Google Map",
   },
 ] as const;
 
 export const FOOTER_RESOURCE_LINKS: readonly NavItem[] = [
   {
-    label: "ค้นหาข้อมูลในเว็บไซต์",
+    label: "ค้นหาข้อมูล",
     href: "/search",
-    description: "ค้นหาข่าวสาร ผลงาน และข้อมูลหน่วยงานแบบทันที",
+    description: "ค้นหาข่าวสาร ผลงาน เอกสาร และคู่มือ",
   },
   {
-    label: "แผนผังเว็บไซต์ (Sitemap)",
+    label: "แผนผังเว็บไซต์",
     href: "/sitemap",
-    description: "โครงสร้างหน้าทั้งหมดภายในเว็บไซต์",
+    description: "รวมหน้าทั้งหมดของเว็บไซต์",
   },
   {
-    label: "XML Sitemap (SEO)",
+    label: "XML Sitemap",
     href: "/sitemap.xml",
-    description: "แผนผังเว็บไซต์สำหรับระบบค้นหา (Search Engine)",
+    description: "ไฟล์แผนผังสำหรับ Search Engine",
   },
 ] as const;

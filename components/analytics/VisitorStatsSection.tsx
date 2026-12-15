@@ -90,7 +90,7 @@ export function VisitorStatsSection() {
               สถิติการเข้าชมเว็บไซต์
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
-              สรุปจำนวนผู้เข้าชมตามเขตเวลาประเทศไทย (Asia/Bangkok) โดยนับเฉพาะการเข้ามาเยี่ยมชมเว็บไซต์ครั้งแรก
+              จำนวนผู้เข้าชมเว็บไซต์ (นับเฉพาะการเข้าชมครั้งแรก)
             </p>
           </div>
 
@@ -98,12 +98,12 @@ export function VisitorStatsSection() {
             {stats?.mode === "upstash" ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/35">
                 <span className="animate-pulse-soft h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Upstash Redis · ข้อมูลจริง
+                ข้อมูลจริง
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 font-medium text-slate-600 ring-1 ring-slate-200 dark:bg-dark-elevated dark:text-slate-300 dark:ring-dark-border">
                 <span className="animate-pulse-soft h-1.5 w-1.5 rounded-full bg-medical-500" />
-                โหมดจำลองในเครื่อง · พร้อมเชื่อม Upstash Redis
+                โหมดทดสอบ
               </span>
             )}
           </div>
@@ -167,8 +167,8 @@ export function VisitorStatsSection() {
             )}
             <span>
               {justCounted
-                ? "บันทึกการเข้าชมครั้งแรกของท่านเรียบร้อยแล้ว (การเปลี่ยนหน้าหรือรีเฟรชจะไม่นับซ้ำ)"
-                : "ระบบนับยอดเฉพาะการเข้าชมครั้งแรกเมื่อได้รับความยินยอมคุกกี้สถิติ (PDPA)"}
+                ? "บันทึกการเข้าชมครั้งแรกแล้ว (รีเฟรชจะไม่นับซ้ำ)"
+                : "นับเฉพาะการเข้าชมครั้งแรกตามความยินยอมคุกกี้ (PDPA)"}
             </span>
           </div>
           <CookieSettingsButton variant="inline" />

@@ -68,14 +68,10 @@ export function HomeHero() {
             </Link>
           </div>
 
-          {/* แถบข้อมูลด่วนด้านความน่าเชื่อถือ */}
+          {/* แถบข้อมูลด่วน */}
           <div className="animate-hero-in animate-delay-300 mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 border-t border-white/12 pt-6 text-xs text-slate-300">
             <span className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-medical-400" />
-              Static-First โหลดเร็วสูง
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
               มาตรฐาน PDPA &amp; ความปลอดภัยข้อมูล
             </span>
             <Link

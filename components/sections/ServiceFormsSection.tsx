@@ -61,11 +61,7 @@ export function ServiceFormsSection() {
               แบบฟอร์มขอใช้บริการระบบสารสนเทศ
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              ยื่นคำขอเปิดบัญชีและขอใช้บริการด้านเทคโนโลยีสารสนเทศออนไลน์ผ่าน{" "}
-              <strong className="font-semibold text-medical-700 dark:text-medical-400">
-                Google Forms
-              </strong>{" "}
-              สำหรับบุคลากรและหน่วยงานภายในโรงพยาบาลมะเร็งอุบลราชธานี
+              ยื่นคำขอใช้บริการด้านไอทีออนไลน์สำหรับบุคลากรภายใน
             </p>
           </div>
 
