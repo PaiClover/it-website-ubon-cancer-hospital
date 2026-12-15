@@ -37,7 +37,7 @@ export function HomeHero() {
 
           <h1 className="animate-hero-in animate-delay-100 mt-6 text-3xl font-bold leading-[1.3] tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.28]">
             {SITE_CONFIG.shortName}
-            <span className="mt-1 block px-1 py-1.5 bg-gradient-to-r from-medical-200 via-medical-300 to-sky-300 bg-clip-text text-transparent">
+            <span className="mt-1 block px-1 py-1.5 text-medical-300">
               {SITE_CONFIG.hospitalName}
             </span>
           </h1>

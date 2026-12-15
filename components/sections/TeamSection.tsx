@@ -70,8 +70,8 @@ function MemberAvatar({ member, onPreview }: MemberAvatarProps) {
       aria-label={`กรอบรอใส่รูปถ่ายของ ${member.name}`}
       className={`relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl ring-2 ${frameClass} ${
         isHead
-          ? "bg-gradient-to-br from-navy-900 via-navy-800 to-medical-700 text-medical-100 ring-medical-500/50"
-          : "bg-gradient-to-br from-navy-50 to-medical-50 text-navy-700 ring-slate-200/90 dark:from-dark-elevated dark:to-navy-900 dark:text-medical-300 dark:ring-dark-border"
+          ? "bg-navy-900 text-medical-200 ring-medical-500/50"
+          : "bg-navy-50 text-navy-700 ring-slate-200/90 dark:bg-dark-elevated dark:text-medical-300 dark:ring-dark-border"
       }`}
     >
       {/* ลวดลายเส้นตารางบางๆ สไตล์ IT */}
@@ -190,7 +190,7 @@ export function TeamSection() {
               {/* แถบสีเน้นด้านบนการ์ดหัวหน้างาน */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy-900 via-medical-600 to-cyber-500"
+                className="absolute inset-x-0 top-0 h-1.5 bg-medical-600"
               />
 
               <MemberAvatar

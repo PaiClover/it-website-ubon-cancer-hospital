@@ -1,23 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none">
-  <defs>
-    <linearGradient id="s1Bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#071726"/>
-      <stop offset="52%" stop-color="#0D2F49"/>
-      <stop offset="100%" stop-color="#0B5357"/>
-    </linearGradient>
-    <radialGradient id="s1GlowA" cx="0.72" cy="0.34" r="0.48">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.45"/>
-      <stop offset="55%" stop-color="#0EA5E9" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#071726" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="s1GlowB" cx="0.22" cy="0.76" r="0.42">
-      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#071726" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1920" height="1080" fill="url(#s1Bg)"/>
-  <rect width="1920" height="1080" fill="url(#s1GlowA)"/>
-  <rect width="1920" height="1080" fill="url(#s1GlowB)"/>
+  <rect width="1920" height="1080" fill="#0F2942"/>
   <!-- Architectural Hospital Silhouette & Digital Grid -->
   <g stroke="#5EEAD4" stroke-opacity="0.11" stroke-width="1.2">
     <path d="M0 200H1920M0 360H1920M0 520H1920M0 680H1920M0 840H1920"/>

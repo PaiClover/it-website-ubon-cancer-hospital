@@ -1,23 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none">
-  <defs>
-    <linearGradient id="s3Bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#081622"/>
-      <stop offset="48%" stop-color="#0D3140"/>
-      <stop offset="100%" stop-color="#0B4F4A"/>
-    </linearGradient>
-    <radialGradient id="s3GlowA" cx="0.7" cy="0.5" r="0.48">
-      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.48"/>
-      <stop offset="55%" stop-color="#0D9488" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#081622" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="s3GlowB" cx="0.25" cy="0.22" r="0.36">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#081622" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1920" height="1080" fill="url(#s3Bg)"/>
-  <rect width="1920" height="1080" fill="url(#s3GlowA)"/>
-  <rect width="1920" height="1080" fill="url(#s3GlowB)"/>
+  <rect width="1920" height="1080" fill="#0A2232"/>
   <!-- Hexagonal Security Lattice -->
   <g stroke="#5EEAD4" stroke-opacity="0.14" stroke-width="1.5">
     <polygon points="1380,190 1560,295 1560,505 1380,610 1200,505 1200,295"/>

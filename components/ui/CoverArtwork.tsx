@@ -16,37 +16,27 @@ const THEME_STYLES: Record<
   CoverTheme,
   {
     bg: string;
-    orbPrimary: string;
-    orbSecondary: string;
     badgeBg: string;
     lineStroke: string;
   }
 > = {
   navy: {
-    bg: "from-navy-950 via-navy-900 to-navy-800",
-    orbPrimary: "bg-medical-500/25",
-    orbSecondary: "bg-cyber-500/20",
+    bg: "bg-navy-900",
     badgeBg: "border-medical-500/40 bg-medical-600/25 text-medical-100",
     lineStroke: "rgba(94, 234, 212, 0.22)",
   },
   teal: {
-    bg: "from-navy-900 via-[#0d4a5a] to-medical-700",
-    orbPrimary: "bg-medical-200/25",
-    orbSecondary: "bg-navy-950/35",
+    bg: "bg-medical-700",
     badgeBg: "border-white/25 bg-white/15 text-white",
     lineStroke: "rgba(204, 251, 241, 0.24)",
   },
   cyan: {
-    bg: "from-navy-950 via-[#0e3a5c] to-cyber-600",
-    orbPrimary: "bg-cyber-500/30",
-    orbSecondary: "bg-medical-500/20",
+    bg: "bg-navy-800",
     badgeBg: "border-sky-300/35 bg-sky-400/20 text-sky-100",
     lineStroke: "rgba(186, 230, 253, 0.24)",
   },
   slate: {
-    bg: "from-slate-900 via-navy-900 to-slate-800",
-    orbPrimary: "bg-medical-500/20",
-    orbSecondary: "bg-slate-400/15",
+    bg: "bg-slate-800",
     badgeBg: "border-slate-300/25 bg-white/10 text-slate-100",
     lineStroke: "rgba(148, 163, 184, 0.22)",
   },
@@ -79,20 +69,10 @@ export function CoverArtwork({
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-gradient-to-br ${style.bg} ${aspectClassName}`}
+      className={`relative w-full overflow-hidden ${style.bg} ${aspectClassName}`}
       role="img"
       aria-label={alt}
     >
-      {/* แสงฟุ้งนุ่มตาแบบดิจิทัล */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full blur-2xl ${style.orbPrimary}`}
-      />
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -bottom-10 -left-8 h-32 w-32 rounded-full blur-2xl ${style.orbSecondary}`}
-      />
-
       {/* ลายเส้นโครงข่ายไอทีน้ำหนักเบา (Inline SVG) */}
       <svg
         aria-hidden="true"

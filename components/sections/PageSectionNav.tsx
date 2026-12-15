@@ -333,7 +333,7 @@ export function PageSectionNav({
           {/* แถบสีเน้นด้านบน */}
           <div
             aria-hidden="true"
-            className="h-1 w-full bg-gradient-to-r from-navy-900 via-medical-600 to-cyber-500"
+            className="h-1 w-full bg-medical-600"
           />
 
           {/* ส่วนหัว Sidebar พร้อมปุ่มพับเก็บ */}
