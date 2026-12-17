@@ -18,8 +18,7 @@ interface ImageLightboxProps {
 }
 
 /**
- * หน้าต่างขยายดูภาพขนาดเต็มจอ (Lightbox) เรนเดอร์ผ่าน createPortal บน document.body
- * รองรับปุ่มลูกศรซ้าย-ขวา (← / →) และ Esc บนคีย์บอร์ด
+ * หน้าต่างขยายดูภาพขนาดเต็มจอ (Lightbox) สไตล์มินิมอลไร้เงาและไร้ขอบมน
  */
 export function ImageLightbox({
   images,
@@ -67,21 +66,19 @@ export function ImageLightbox({
       aria-label={current.alt}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
     >
-      {/* พื้นหลังเบลอมืด */}
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="animate-backdrop fixed inset-0 bg-navy-950/85 backdrop-blur-sm"
+        className="animate-backdrop fixed inset-0 bg-navy-950/90"
       />
 
-      {/* กล่องแสดงรูปขนาดใหญ่ */}
-      <div className="animate-modal-panel relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-navy-950 text-white shadow-2xl">
+      <div className="animate-modal-panel relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border-y border-white/20 bg-navy-950 text-white">
         {/* แถบด้านบน: ตัวนับรูปและปุ่มปิด */}
-        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
-          <div className="flex items-center gap-2.5 text-xs">
+        <div className="flex items-center justify-between gap-3 border-b border-white/15 px-5 py-3.5">
+          <div className="flex items-baseline gap-3 text-xs">
             {total > 1 && (
-              <span className="rounded-full bg-medical-600/25 px-2.5 py-0.5 font-mono font-semibold text-medical-200 ring-1 ring-medical-500/40">
-                {activeIndex + 1} / {total}
+              <span className="font-mono font-bold text-medical-300">
+                0{activeIndex + 1} / 0{total}
               </span>
             )}
             <span className="line-clamp-1 font-medium text-slate-200">
@@ -93,14 +90,15 @@ export function ImageLightbox({
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่างดูภาพขยาย"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition-colors hover:bg-white/15 hover:text-white"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 transition-colors hover:text-white"
           >
+            <span>ปิด</span>
             <CloseIcon className="h-4 w-4" />
           </button>
         </div>
 
-        {/* พื้นที่ภาพหลัก + ปุ่มเลื่อนซ้าย-ขวา (รองรับทั้งภาพแนวตั้งและแนวนอนเต็มตา) */}
-        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#0d0805] p-3 sm:p-5">
+        {/* พื้นที่ภาพหลัก + ปุ่มเลื่อนซ้าย-ขวา */}
+        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#0d0805] p-3 sm:p-6">
           <div className="relative h-[calc(92vh-195px)] min-h-[260px] max-h-[76vh] w-full">
             <Image
               src={current.src}
@@ -119,7 +117,7 @@ export function ImageLightbox({
                 type="button"
                 onClick={() => onSelect((activeIndex - 1 + total) % total)}
                 aria-label="ภาพก่อนหน้า"
-                className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-navy-950/80 text-white backdrop-blur-xs transition-colors hover:bg-medical-600"
+                className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-navy-950/75 text-white transition-colors hover:bg-medical-600"
               >
                 <ChevronLeftIcon className="h-5 w-5" />
               </button>
@@ -127,7 +125,7 @@ export function ImageLightbox({
                 type="button"
                 onClick={() => onSelect((activeIndex + 1) % total)}
                 aria-label="ภาพถัดไป"
-                className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-navy-950/80 text-white backdrop-blur-xs transition-colors hover:bg-medical-600"
+                className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-navy-950/75 text-white transition-colors hover:bg-medical-600"
               >
                 <ChevronRightIcon className="h-5 w-5" />
               </button>
@@ -136,7 +134,7 @@ export function ImageLightbox({
         </div>
 
         {/* คำบรรยายใต้ภาพและแถบเลือกภาพย่อ */}
-        <div className="border-t border-white/10 bg-navy-950 px-4 py-3.5 sm:px-6">
+        <div className="border-t border-white/15 bg-navy-950 px-5 py-4">
           {current.caption && (
             <p className="text-center text-xs leading-relaxed text-slate-200 sm:text-sm">
               {current.caption}
@@ -154,10 +152,10 @@ export function ImageLightbox({
                     onClick={() => onSelect(idx)}
                     aria-label={`ดูภาพที่ ${idx + 1}: ${img.alt}`}
                     aria-current={isSelected ? "true" : undefined}
-                    className={`relative h-12 w-18 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
+                    className={`relative h-12 w-18 shrink-0 overflow-hidden border-b-2 transition-all ${
                       isSelected
-                        ? "border-medical-400 opacity-100"
-                        : "border-transparent opacity-55 hover:opacity-90"
+                        ? "border-medical-300 opacity-100"
+                        : "border-transparent opacity-50 hover:opacity-85"
                     }`}
                   >
                     <Image

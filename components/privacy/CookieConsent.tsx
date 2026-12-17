@@ -9,13 +9,7 @@ import {
   saveCookieConsent,
   type CookieConsentState,
 } from "@/lib/cookie-consent";
-import {
-  CheckCircleIcon,
-  CloseIcon,
-  CookieIcon,
-  ShieldCheckIcon,
-  SlidersIcon,
-} from "@/components/ui/Icons";
+import { CloseIcon } from "@/components/ui/Icons";
 
 function subscribeConsent(callback: () => void): () => void {
   if (typeof window === "undefined") return () => {};
@@ -120,62 +114,54 @@ export function CookieConsent() {
 
   return (
     <>
+      {/* แถบขอความยินยอมคุกกี้เต็มความกว้างด้านล่าง คั่นด้วยเส้นแนวนอนบาง ไม่มีกล่องลอยหรือเงา */}
       {showBanner && (
         <aside
           role="region"
           aria-label="การขอความยินยอมใช้คุกกี้ (Cookie Consent)"
-          className="animate-banner-in fixed inset-x-0 bottom-0 z-50 p-3 sm:p-5"
+          className="animate-banner-in fixed inset-x-0 bottom-0 z-50 border-t-2 border-navy-900 bg-canvas/98 backdrop-blur-sm dark:border-medical-400/60 dark:bg-dark-canvas/98"
         >
-          <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200/90 bg-white/98 p-5 shadow-2xl ring-1 ring-navy-900/5 backdrop-blur-md sm:p-6 dark:border-dark-border dark:bg-dark-surface/98 dark:ring-white/5">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-start gap-3.5">
-                <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-medical-700 ring-1 ring-navy-100 dark:bg-dark-elevated dark:text-medical-400 dark:ring-dark-border">
-                  <CookieIcon className="h-5 w-5" />
-                </div>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-sm font-bold text-navy-900 sm:text-base dark:text-slate-100">
-                      การใช้คุกกี้ (PDPA)
-                    </h2>
-                  </div>
-                  <p className="max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
-                    เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้สถิติการเข้าชมแบบไม่ระบุตัวตน ท่านสามารถเลือกปรับแต่งได้ทุกเมื่อ
-                  </p>
-                </div>
-              </div>
+          <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+                Cookie Notice · PDPA
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+                เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้สถิติการเข้าชมแบบไม่ระบุตัวตน ท่านสามารถเลือกปรับแต่งได้ทุกเมื่อ
+              </p>
+            </div>
 
-              <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAnalyticsDraft(true);
-                    setSettingsOpen(true);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-medical-500/50 hover:text-navy-900 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-200 dark:hover:border-medical-400/50 dark:hover:text-white"
-                >
-                  <SlidersIcon className="h-3.5 w-3.5" />
-                  ตั้งค่าคุกกี้
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNecessaryOnly}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-navy-900 transition-colors hover:bg-slate-100 dark:border-dark-border dark:bg-dark-canvas dark:text-slate-200 dark:hover:bg-dark-elevated"
-                >
-                  ยอมรับเฉพาะที่จำเป็น
-                </button>
-                <button
-                  type="button"
-                  onClick={handleAcceptAll}
-                  className="rounded-xl bg-medical-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-medical-700 dark:hover:bg-medical-500"
-                >
-                  ยอมรับทั้งหมด
-                </button>
-              </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setAnalyticsDraft(true);
+                  setSettingsOpen(true);
+                }}
+                className="text-xs font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-navy-900 hover:underline dark:text-slate-300 dark:hover:text-white"
+              >
+                ตั้งค่าคุกกี้
+              </button>
+              <button
+                type="button"
+                onClick={handleNecessaryOnly}
+                className="border-b border-slate-400 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-dark-border dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
+              >
+                ยอมรับเฉพาะที่จำเป็น
+              </button>
+              <button
+                type="button"
+                onClick={handleAcceptAll}
+                className="border-b-2 border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+              >
+                ยอมรับทั้งหมด
+              </button>
             </div>
           </div>
         </aside>
       )}
 
+      {/* หน้าต่างตั้งค่าคุกกี้แบบแผ่นเรียบ ไร้เงา ไร้กรอบมน */}
       {settingsOpen && (
         <div
           role="dialog"
@@ -186,44 +172,39 @@ export function CookieConsent() {
           <div
             aria-hidden="true"
             onClick={() => setSettingsOpen(false)}
-            className="animate-backdrop fixed inset-0 bg-navy-950/70 backdrop-blur-xs"
+            className="animate-backdrop fixed inset-0 bg-navy-950/75"
           />
 
-          <div className="animate-modal-panel relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-dark-border dark:bg-dark-surface">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 bg-navy-900 px-6 py-5 text-white dark:border-dark-border dark:bg-[#2c0b0b]">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-medical-600/25 text-medical-200 ring-1 ring-medical-500/40">
-                  <ShieldCheckIcon className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2
-                    id="cookie-settings-title"
-                    className="text-base font-bold"
-                  >
-                    การตั้งค่าความเป็นส่วนตัวและคุกกี้
-                  </h2>
-                  <p className="text-xs text-slate-300">
-                    ตามแนวทาง พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)
-                  </p>
-                </div>
+          <div className="animate-modal-panel relative z-10 w-full max-w-lg border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-5 dark:border-dark-border">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+                  Privacy &amp; PDPA Settings
+                </p>
+                <h2
+                  id="cookie-settings-title"
+                  className="mt-1 text-lg font-bold text-navy-900 dark:text-slate-100"
+                >
+                  การตั้งค่าความเป็นส่วนตัวและคุกกี้
+                </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSettingsOpen(false)}
                 aria-label="ปิดหน้าต่างตั้งค่าคุกกี้"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
+                className="inline-flex h-8 w-8 items-center justify-center text-slate-500 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="space-y-4 p-6">
+            <div className="px-6 py-5">
               <p className="text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
                 เว็บไซต์นี้ไม่เก็บข้อมูลส่วนบุคคลที่ระบุตัวตน ใช้คุกกี้เฉพาะที่จำเป็นและเพื่อนับสถิติภาพรวมเท่านั้น
               </p>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 dark:border-dark-border dark:bg-dark-elevated/70">
-                <div className="flex items-center justify-between gap-3">
+              <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
+                <div className="flex items-start justify-between gap-4 py-4">
                   <div>
                     <h3 className="text-sm font-bold text-navy-900 dark:text-slate-100">
                       1. คุกกี้ที่จำเป็น (Strictly Necessary)
@@ -232,15 +213,12 @@ export function CookieConsent() {
                       ใช้บันทึกตัวเลือกคุกกี้และการทำงานพื้นฐานของเว็บไซต์
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-medical-50 px-2.5 py-1 text-[11px] font-semibold text-medical-700 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:text-medical-300 dark:ring-medical-500/35">
-                    <CheckCircleIcon className="h-3.5 w-3.5" />
+                  <span className="shrink-0 font-mono text-[11px] font-semibold text-medical-600 dark:text-medical-300">
                     เปิดตลอดเวลา
                   </span>
                 </div>
-              </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-dark-border dark:bg-dark-elevated/40">
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start justify-between gap-4 py-4">
                   <div>
                     <h3 className="text-sm font-bold text-navy-900 dark:text-slate-100">
                       2. คุกกี้สถิติการเข้าชม (Analytics)
@@ -256,15 +234,15 @@ export function CookieConsent() {
                     aria-checked={analyticsDraft}
                     aria-label="เปิดหรือปิดคุกกี้วิเคราะห์และสถิติการเข้าชม"
                     onClick={() => setAnalyticsDraft((prev) => !prev)}
-                    className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+                    className={`relative mt-0.5 inline-flex h-5 w-10 shrink-0 cursor-pointer items-center transition-colors ${
                       analyticsDraft
-                        ? "bg-medical-600"
-                        : "bg-slate-300 dark:bg-slate-600"
+                        ? "bg-medical-600 dark:bg-medical-400"
+                        : "bg-slate-300 dark:bg-dark-elevated"
                     }`}
                   >
                     <span
-                      className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition-transform ${
-                        analyticsDraft ? "translate-x-6" : "translate-x-1"
+                      className={`inline-block h-3.5 w-3.5 transform bg-white transition-transform ${
+                        analyticsDraft ? "translate-x-5.5" : "translate-x-1"
                       }`}
                     />
                   </button>
@@ -272,26 +250,26 @@ export function CookieConsent() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-6 py-4 dark:border-dark-border dark:bg-dark-elevated/70">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-6 py-4 dark:border-dark-border">
               <button
                 type="button"
                 onClick={handleNecessaryOnly}
-                className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-dark-border dark:bg-dark-surface dark:text-slate-300 dark:hover:bg-navy-800"
+                className="text-xs font-semibold text-slate-500 transition-colors hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
               >
                 เฉพาะที่จำเป็น
               </button>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-5">
                 <button
                   type="button"
                   onClick={handleSaveCustom}
-                  className="rounded-xl border border-navy-900 bg-white px-4 py-2 text-xs font-semibold text-navy-900 transition-colors hover:bg-navy-50 dark:border-medical-400/60 dark:bg-dark-surface dark:text-medical-300 dark:hover:bg-medical-600/15"
+                  className="border-b border-navy-900 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
                 >
                   บันทึกการตั้งค่า
                 </button>
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="rounded-xl bg-medical-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-medical-700 dark:hover:bg-medical-500"
+                  className="border-b-2 border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                 >
                   ยอมรับทั้งหมด
                 </button>

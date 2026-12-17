@@ -2,11 +2,11 @@ import Image from "next/image";
 import { SITE_CONFIG } from "@/data/site";
 
 interface ItLogoProps {
-  /** ขนาดของกรอบโลโก้ */
+  /** ขนาดของโลโก้ */
   size?: "sm" | "md" | "lg";
   /** แสดงข้อความชื่อหน่วยงานข้างโลโก้ */
   showText?: boolean;
-  /** ใช้บนพื้นหลังสีเข้ม เช่น Footer */
+  /** ใช้บนพื้นหลังสีเข้ม */
   inverted?: boolean;
   /** โหลดภาพแบบ priority สำหรับโลโก้ส่วนบนของหน้า */
   priority?: boolean;
@@ -15,9 +15,9 @@ interface ItLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: { box: "h-9 w-9", px: 36, title: "text-sm", subtitle: "text-[11px]" },
-  md: { box: "h-11 w-11", px: 44, title: "text-base", subtitle: "text-xs" },
-  lg: { box: "h-14 w-14", px: 56, title: "text-lg", subtitle: "text-xs" },
+  sm: { box: "h-8 w-8", px: 32, title: "text-sm", subtitle: "text-[11px]" },
+  md: { box: "h-10 w-10", px: 40, title: "text-base", subtitle: "text-xs" },
+  lg: { box: "h-12 w-12", px: 48, title: "text-lg", subtitle: "text-xs" },
 } as const;
 
 export function ItLogo({
@@ -30,8 +30,8 @@ export function ItLogo({
   const { logo, shortName, hospitalName } = SITE_CONFIG;
   const dims = SIZE_MAP[size];
   const boxClass =
-    compactOnMobile && size === "md" ? "h-9 w-9 sm:h-11 sm:w-11" : dims.box;
-  const gapClass = compactOnMobile ? "gap-2 sm:gap-3" : "gap-3";
+    compactOnMobile && size === "md" ? "h-8 w-8 sm:h-10 sm:w-10" : dims.box;
+  const gapClass = compactOnMobile ? "gap-2.5 sm:gap-3" : "gap-3";
   const titleClass =
     compactOnMobile && size === "md"
       ? "text-[13px] sm:text-base"
@@ -42,14 +42,10 @@ export function ItLogo({
       : dims.subtitle;
 
   return (
-    <div className={`inline-flex max-w-full min-w-0 items-center ${gapClass} select-none`}>
-      <div
-        className={`relative ${boxClass} shrink-0 overflow-hidden rounded-xl ring-1 transition-transform duration-200 group-hover:scale-[1.03] ${
-          inverted
-            ? "bg-white/10 ring-white/20"
-            : "bg-slate-100 ring-slate-200/90 shadow-xs dark:bg-white/10 dark:ring-white/20"
-        }`}
-      >
+    <div
+      className={`inline-flex max-w-full min-w-0 items-center ${gapClass} select-none`}
+    >
+      <div className={`relative ${boxClass} shrink-0`}>
         <Image
           src={logo.src}
           alt={logo.alt}
@@ -63,7 +59,7 @@ export function ItLogo({
       {showText && (
         <div className="flex min-w-0 flex-col leading-tight">
           <span
-            className={`truncate ${titleClass} font-semibold tracking-tight ${
+            className={`truncate ${titleClass} font-bold tracking-tight ${
               inverted
                 ? "text-white"
                 : "text-navy-900 dark:text-slate-100"
@@ -75,7 +71,7 @@ export function ItLogo({
             className={`truncate ${subtitleClass} font-normal ${
               inverted
                 ? "text-medical-300/90"
-                : "text-slate-600 dark:text-medical-300/90"
+                : "text-slate-500 dark:text-medical-300/90"
             }`}
           >
             {hospitalName}

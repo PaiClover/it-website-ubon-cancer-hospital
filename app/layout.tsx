@@ -61,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* ลิงก์ข้ามไปยังเนื้อหาหลัก เพื่อการเข้าถึง (Accessibility) */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg dark:focus:bg-medical-600"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border-b focus:border-medical-600 focus:bg-canvas focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-navy-900 dark:focus:border-medical-300 dark:focus:bg-dark-canvas dark:focus:text-slate-100"
         >
           ข้ามไปยังเนื้อหาหลัก
         </a>

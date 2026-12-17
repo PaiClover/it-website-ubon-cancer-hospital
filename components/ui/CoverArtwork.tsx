@@ -16,29 +16,29 @@ const THEME_STYLES: Record<
   CoverTheme,
   {
     bg: string;
-    badgeBg: string;
+    accentText: string;
     lineStroke: string;
   }
 > = {
   navy: {
     bg: "bg-dark-coffee-500",
-    badgeBg: "border-camel-500/45 bg-camel-500/20 text-light-apricot-500",
-    lineStroke: "rgba(255, 230, 167, 0.22)",
+    accentText: "text-light-apricot-500",
+    lineStroke: "rgba(255, 230, 167, 0.2)",
   },
   teal: {
     bg: "bg-dark-wine-500",
-    badgeBg: "border-light-apricot-500/35 bg-light-apricot-500/15 text-light-apricot-700",
-    lineStroke: "rgba(255, 230, 167, 0.24)",
+    accentText: "text-light-apricot-600",
+    lineStroke: "rgba(255, 230, 167, 0.22)",
   },
   cyan: {
     bg: "bg-chocolate-brown-500",
-    badgeBg: "border-light-apricot-500/40 bg-dark-coffee-300/30 text-light-apricot-600",
-    lineStroke: "rgba(255, 230, 167, 0.26)",
+    accentText: "text-light-apricot-600",
+    lineStroke: "rgba(255, 230, 167, 0.24)",
   },
   slate: {
     bg: "bg-dark-coffee-300",
-    badgeBg: "border-camel-600/35 bg-camel-500/15 text-camel-800",
-    lineStroke: "rgba(214, 192, 155, 0.22)",
+    accentText: "text-camel-800",
+    lineStroke: "rgba(214, 192, 155, 0.2)",
   },
 };
 
@@ -52,14 +52,16 @@ export function CoverArtwork({
 }: CoverArtworkProps) {
   if (src) {
     return (
-      <div className={`relative w-full overflow-hidden bg-navy-900 ${aspectClassName}`}>
+      <div
+        className={`relative w-full overflow-hidden bg-navy-900 ${aspectClassName}`}
+      >
         <Image
           src={src}
           alt={alt}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           unoptimized={src.toLowerCase().endsWith(".svg")}
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>
     );
@@ -73,7 +75,7 @@ export function CoverArtwork({
       role="img"
       aria-label={alt}
     >
-      {/* ลายเส้นโครงข่ายไอทีน้ำหนักเบา (Inline SVG) */}
+      {/* ลายเส้นบางสไตล์กราฟิกนิตยสาร (Inline SVG ไม่ใช้กรอบกล่อง) */}
       <svg
         aria-hidden="true"
         viewBox="0 0 400 225"
@@ -82,55 +84,38 @@ export function CoverArtwork({
         preserveAspectRatio="xMidYMid slice"
       >
         <path
-          d="M0 170 H110 L145 135 H255 L290 100 H400"
-          stroke={style.lineStroke}
-          strokeWidth="1.5"
-        />
-        <path
-          d="M0 72 H82 L116 106 H210 L238 78 H400"
+          d="M0 165 H115 L150 130 H255 L290 95 H400"
           stroke={style.lineStroke}
           strokeWidth="1.2"
+        />
+        <path
+          d="M0 72 H85 L120 106 H215 L245 76 H400"
+          stroke={style.lineStroke}
+          strokeWidth="1"
           strokeDasharray="4 4"
           className="circuit-dash-flow"
         />
-        <circle cx="145" cy="135" r="4" fill="#FFE6A7" fillOpacity="0.7" />
-        <circle cx="290" cy="100" r="4" fill="#BB9457" fillOpacity="0.8" />
-        <circle cx="116" cy="106" r="3.5" fill="#F1EADE" fillOpacity="0.6" />
-        <rect
-          x="324"
-          y="26"
-          width="48"
-          height="48"
-          rx="12"
-          stroke={style.lineStroke}
-          strokeWidth="1.2"
-        />
-        <path
-          d="M348 40 V60 M338 50 H358"
-          stroke="#FFE6A7"
-          strokeOpacity="0.65"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
+        <circle cx="150" cy="130" r="3" fill="#FFE6A7" fillOpacity="0.65" />
+        <circle cx="290" cy="95" r="3" fill="#BB9457" fillOpacity="0.75" />
       </svg>
 
-      {/* ป้ายหมวดหมู่และรหัส */}
-      <div className="relative flex h-full flex-col justify-between p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2">
+      {/* ตัวอักษรกำกับมุมภาพสไตล์เพลตนิตยสาร */}
+      <div className="relative flex h-full flex-col justify-between p-5">
+        <div className="flex items-baseline justify-between gap-2 border-b border-white/15 pb-2.5">
           <span
-            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-xs ${style.badgeBg}`}
+            className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${style.accentText}`}
           >
             {badge}
           </span>
           {code && (
-            <span className="font-mono text-[11px] font-semibold tracking-wider text-white/75">
+            <span className="font-mono text-[11px] tracking-wider text-white/75">
               {code}
             </span>
           )}
         </div>
 
         <div className="flex items-end justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-white/55">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
             IT · UBON RATCHATHANI CANCER HOSPITAL
           </span>
         </div>

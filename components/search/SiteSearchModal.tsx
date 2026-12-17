@@ -12,33 +12,13 @@ import {
 import { HighlightedText } from "@/components/search/HighlightedText";
 import {
   ArrowRightIcon,
-  BuildingIcon,
   CloseIcon,
-  CpuIcon,
-  FileTextIcon,
-  LayersIcon,
-  NewspaperIcon,
   SearchIcon,
 } from "@/components/ui/Icons";
 
 interface SiteSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
-}
-
-function TypeIcon({ type }: { type: SearchDocType }) {
-  switch (type) {
-    case "ข่าวสาร":
-      return <NewspaperIcon className="h-4 w-4 text-medical-600 dark:text-medical-400" />;
-    case "ผลงาน IT":
-      return <CpuIcon className="h-4 w-4 text-cyber-600 dark:text-cyber-400" />;
-    case "เอกสารเผยแพร่":
-      return <FileTextIcon className="h-4 w-4 text-rose-600 dark:text-rose-400" />;
-    case "ข้อมูลหน่วยงาน":
-      return <BuildingIcon className="h-4 w-4 text-navy-700 dark:text-slate-200" />;
-    case "หน้าเว็บไซต์":
-      return <LayersIcon className="h-4 w-4 text-slate-500 dark:text-slate-400" />;
-  }
 }
 
 export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
@@ -128,12 +108,12 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
       <div
         aria-hidden="true"
         onClick={handleClose}
-        className="animate-backdrop fixed inset-0 bg-navy-950/70 backdrop-blur-xs"
+        className="animate-backdrop fixed inset-0 bg-navy-950/75"
       />
 
-      <div className="animate-modal-panel relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-dark-border dark:bg-dark-surface">
+      <div className="animate-modal-panel relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
         {/* ช่องกรอกคำค้น */}
-        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-5 dark:border-dark-border">
+        <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-dark-border">
           <SearchIcon className="h-5 w-5 shrink-0 text-medical-600 dark:text-medical-400" />
           <input
             ref={inputRef}
@@ -156,7 +136,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                 setActiveIndex(0);
                 inputRef.current?.focus();
               }}
-              className="rounded-md px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-400 dark:hover:bg-dark-elevated dark:hover:text-white"
+              className="text-xs font-semibold text-slate-500 transition-colors hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
             >
               ล้าง
             </button>
@@ -165,14 +145,14 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
             type="button"
             onClick={handleClose}
             aria-label="ปิดหน้าต่างค้นหา"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-navy-900 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-300 dark:hover:bg-navy-800 dark:hover:text-white"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-slate-500 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
         </div>
 
-        {/* แถบตัวกรองประเภทข้อมูล */}
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-100 bg-slate-50/80 px-4 py-2.5 sm:px-5 dark:border-dark-border dark:bg-dark-elevated/60">
+        {/* แถบตัวกรองประเภทข้อมูลแบบเส้นใต้ */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-slate-200 px-5 pt-3 sm:px-6 dark:border-dark-border">
           {(["ทั้งหมด", ...SEARCH_TYPES] as const).map((type) => {
             const count =
               type === "ทั้งหมด"
@@ -189,19 +169,15 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                   setSelectedType(type);
                   setActiveIndex(0);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                className={`-mb-px inline-flex items-baseline gap-1 border-b-2 pb-2.5 text-xs transition-colors ${
                   active
-                    ? "bg-navy-900 text-white dark:bg-medical-600"
-                    : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-navy-900 dark:bg-dark-surface dark:text-slate-300 dark:ring-dark-border dark:hover:text-white"
+                    ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
+                    : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
                 <span>{type}</span>
-                <span
-                  className={`font-mono text-[10px] ${
-                    active ? "text-medical-200 dark:text-white" : "text-slate-400"
-                  }`}
-                >
-                  {count}
+                <span className="font-mono text-[10px] opacity-75">
+                  ({count})
                 </span>
               </button>
             );
@@ -209,43 +185,41 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
         </div>
 
         {/* พื้นที่แสดงคำค้นแนะนำและผลลัพธ์ */}
-        <div className="overflow-y-auto p-3 sm:p-4">
+        <div className="overflow-y-auto px-5 py-4 sm:px-6">
           {!query.trim() && (
-            <div className="mb-4 px-1">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                คำค้นแนะนำ
-              </p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {SUGGESTED_SEARCH_TERMS.map((term) => (
-                  <button
-                    key={term}
-                    type="button"
-                    onClick={() => {
-                      setQuery(term);
-                      setActiveIndex(0);
-                      inputRef.current?.focus();
-                    }}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-navy-900 transition-colors hover:border-medical-500/50 hover:bg-medical-50 hover:text-medical-700 dark:border-dark-border dark:bg-dark-elevated dark:text-slate-200 dark:hover:border-medical-400/50 dark:hover:text-medical-300"
-                  >
-                    {term}
-                  </button>
-                ))}
-              </div>
+            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-slate-200/80 pb-4 text-xs dark:border-dark-border">
+              <span className="font-mono uppercase tracking-wider text-slate-400">
+                คำค้นแนะนำ:
+              </span>
+              {SUGGESTED_SEARCH_TERMS.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => {
+                    setQuery(term);
+                    setActiveIndex(0);
+                    inputRef.current?.focus();
+                  }}
+                  className="font-medium text-navy-900 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-200 dark:hover:text-medical-300"
+                >
+                  {term}
+                </button>
+              ))}
             </div>
           )}
 
           {results.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-10 text-center dark:border-dark-border dark:bg-dark-elevated/50">
-              <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
+            <div className="py-10 text-center">
+              <p className="text-sm font-bold text-navy-900 dark:text-slate-100">
                 ไม่พบข้อมูลที่ตรงกับ “{query}”
               </p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
                 ลองเปลี่ยนคำค้นหาให้สั้นลง หรือเลือกคำค้นแนะนำ เช่น PDPA, HIS, เครือข่าย
               </p>
             </div>
           ) : (
-            <div className="space-y-1">
-              <p className="px-2 pb-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div>
+              <p className="pb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
                 {query.trim()
                   ? `พบผลลัพธ์ ${allMatchesForQuery.length} รายการ`
                   : "เนื้อหาแนะนำในเว็บไซต์"}
@@ -254,7 +228,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
               <ul
                 role="listbox"
                 aria-label="ผลลัพธ์การค้นหา"
-                className="space-y-1"
+                className="divide-y divide-slate-200/80 dark:divide-dark-border"
               >
                 {results.map(({ doc }, index) => {
                   const isActive = index === clampedActiveIndex;
@@ -264,31 +238,34 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                         href={doc.href}
                         onMouseEnter={() => setActiveIndex(index)}
                         onNavigate={handleClose}
-                        className={`flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                        className={`flex items-baseline justify-between gap-4 py-3.5 transition-colors ${
                           isActive
-                            ? "bg-medical-50/85 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:ring-medical-500/35"
-                            : "hover:bg-slate-50 dark:hover:bg-dark-elevated/70"
+                            ? "border-l-2 border-medical-600 pl-3 dark:border-medical-300"
+                            : ""
                         }`}
                       >
-                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-slate-200 dark:bg-dark-elevated dark:ring-dark-border">
-                          <TypeIcon type={doc.type} />
-                        </div>
-
                         <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                            <span className="rounded bg-navy-50 px-1.5 py-0.5 text-[10px] font-semibold text-navy-800 dark:bg-dark-elevated dark:text-medical-300">
+                          <div className="flex flex-wrap items-center gap-x-2 text-[11px]">
+                            <span className="font-bold text-medical-600 dark:text-medical-400">
                               {doc.type}
                             </span>
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                            <span className="text-slate-400">·</span>
+                            <span className="text-slate-500 dark:text-slate-400">
                               {doc.category}
                             </span>
                             {doc.meta && (
-                              <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">
+                              <span className="font-mono text-[10px] text-slate-400">
                                 · {doc.meta}
                               </span>
                             )}
                           </div>
-                          <p className="mt-1 truncate text-sm font-semibold text-navy-900 dark:text-slate-100">
+                          <p
+                            className={`mt-1 truncate text-sm font-bold ${
+                              isActive
+                                ? "text-medical-600 dark:text-medical-300"
+                                : "text-navy-900 dark:text-slate-100"
+                            }`}
+                          >
                             <HighlightedText text={doc.title} query={query} />
                           </p>
                           <p className="mt-0.5 line-clamp-1 text-xs text-slate-600 dark:text-slate-300">
@@ -300,9 +277,9 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                         </div>
 
                         <ArrowRightIcon
-                          className={`mt-2 h-4 w-4 shrink-0 transition-transform ${
+                          className={`h-4 w-4 shrink-0 transition-transform ${
                             isActive
-                              ? "translate-x-0.5 text-medical-700 dark:text-medical-400"
+                              ? "translate-x-0.5 text-medical-600 dark:text-medical-300"
                               : "text-slate-300 dark:text-slate-600"
                           }`}
                         />
@@ -316,34 +293,19 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
         </div>
 
         {/* แถบคำแนะนำคีย์ลัดและลิงก์ไปหน้าค้นหาแบบเต็ม */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3 text-xs text-slate-500 sm:px-5 dark:border-dark-border dark:bg-dark-elevated/70 dark:text-slate-400">
-          <div className="hidden items-center gap-3 sm:flex">
-            <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] dark:border-dark-border dark:bg-dark-surface">
-                ↑↓
-              </kbd>
-              เลือก
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] dark:border-dark-border dark:bg-dark-surface">
-                Enter
-              </kbd>
-              เปิดดู
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] dark:border-dark-border dark:bg-dark-surface">
-                Esc
-              </kbd>
-              ปิด
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3.5 text-xs text-slate-500 sm:px-6 dark:border-dark-border dark:text-slate-400">
+          <div className="hidden items-center gap-4 font-mono text-[11px] sm:flex">
+            <span>↑↓ เลือก</span>
+            <span>Enter เปิดดู</span>
+            <span>Esc ปิด</span>
           </div>
 
           <Link
             href={fullSearchHref}
             onNavigate={handleClose}
-            className="inline-flex items-center gap-1 font-semibold text-medical-700 hover:text-navy-900 dark:text-medical-400 dark:hover:text-medical-300"
+            className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 font-bold text-medical-600 transition-colors hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:text-white"
           >
-            ดูหน้าค้นหาแบบเต็ม
+            <span>ดูหน้าค้นหาแบบเต็ม</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />
           </Link>
         </div>

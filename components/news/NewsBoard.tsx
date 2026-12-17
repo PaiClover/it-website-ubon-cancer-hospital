@@ -12,13 +12,8 @@ import { countEmbeddedImages } from "@/data/media";
 import { CoverArtwork } from "@/components/ui/CoverArtwork";
 import {
   ArrowRightIcon,
-  CalendarIcon,
-  CheckCircleIcon,
-  ClockIcon,
   CloseIcon,
   EyeIcon,
-  ImageIcon,
-  TagIcon,
 } from "@/components/ui/Icons";
 
 interface NewsBoardProps {
@@ -62,12 +57,12 @@ export function NewsBoard({ items, showFilters = false }: NewsBoardProps) {
 
   return (
     <div>
-      {/* แถบตัวกรองหมวดหมู่ข่าว */}
+      {/* แถบตัวกรองหมวดหมู่ข่าวแบบเส้นคั่นแนวนอน (ไม่มีกล่องแคปซูล) */}
       {showFilters && (
         <div
           role="tablist"
           aria-label="กรองข่าวตามหมวดหมู่"
-          className="mb-8 flex flex-wrap items-center gap-2"
+          className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200 dark:border-dark-border"
         >
           {(["ทั้งหมด", ...NEWS_CATEGORIES] as const).map((category) => {
             const count =
@@ -83,21 +78,15 @@ export function NewsBoard({ items, showFilters = false }: NewsBoardProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`relative -mb-px inline-flex items-baseline gap-1.5 border-b-2 pb-3 text-sm transition-colors ${
                   active
-                    ? "bg-navy-900 text-white shadow-xs dark:bg-medical-600"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-medical-500/50 hover:text-navy-900 dark:border-dark-border dark:bg-dark-surface dark:text-slate-300 dark:hover:border-medical-400/50 dark:hover:text-white"
+                    ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
+                    : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-slate-100"
                 }`}
               >
                 <span>{category}</span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] ${
-                    active
-                      ? "bg-white/15 text-medical-200 dark:text-white"
-                      : "bg-slate-100 text-slate-500 dark:bg-dark-elevated dark:text-slate-400"
-                  }`}
-                >
-                  {count}
+                <span className="font-mono text-[11px] opacity-75">
+                  ({count})
                 </span>
               </button>
             );
@@ -105,89 +94,91 @@ export function NewsBoard({ items, showFilters = false }: NewsBoardProps) {
         </div>
       )}
 
-      {/* ตารางการ์ดข่าวสาร */}
+      {/* รายการข่าวสารสไตล์คอลัมน์นิตยสาร (ไร้การ์ด ไร้เงา แบ่งด้วยพื้นที่ว่างและเส้นคั่นบาง) */}
       {filteredItems.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500 dark:border-dark-border dark:bg-dark-surface dark:text-slate-400">
+        <p className="border-y border-slate-200 py-14 text-center text-sm text-slate-500 dark:border-dark-border dark:text-slate-400">
           ยังไม่มีข่าวสารในหมวดหมู่นี้
-        </div>
+        </p>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
           {filteredItems.map((item) => {
             const imageCount = countEmbeddedImages(item.content, item.gallery);
             return (
-            <article
-              key={item.slug}
-              className="card-lift group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs hover:border-medical-500/50 hover:shadow-md dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50"
-            >
-              <Link href={`/news/${item.slug}`} className="block">
-                <CoverArtwork
-                  src={item.coverImage}
-                  alt={item.title}
-                  badge={item.category}
-                  code={item.isUrgent ? "ALERT" : undefined}
-                  theme={item.accentTheme}
-                />
-              </Link>
+              <article
+                key={item.slug}
+                className="group flex flex-col border-b border-slate-200 pb-8 dark:border-dark-border"
+              >
+                <Link href={`/news/${item.slug}`} className="block">
+                  <CoverArtwork
+                    src={item.coverImage}
+                    alt={item.title}
+                    badge={item.category}
+                    code={item.isUrgent ? "ALERT" : undefined}
+                    theme={item.accentTheme}
+                  />
+                </Link>
 
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="inline-flex items-center gap-1">
-                    <CalendarIcon className="h-3.5 w-3.5 text-medical-600 dark:text-medical-400" />
+                <div className="mt-5 flex flex-1 flex-col">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-semibold text-medical-600 dark:text-medical-400">
+                      {item.category}
+                    </span>
+                    <span aria-hidden="true">·</span>
                     <time dateTime={item.publishedAt}>
                       {item.publishedAtLabel}
                     </time>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <ClockIcon className="h-3.5 w-3.5 text-slate-400" />
+                    <span aria-hidden="true">·</span>
                     <span>{item.readTime}</span>
-                  </span>
-                  {imageCount > 0 && (
-                    <span className="inline-flex items-center gap-1 text-medical-700 dark:text-medical-400">
-                      <ImageIcon className="h-3.5 w-3.5" />
-                      <span>{imageCount} ภาพ</span>
-                    </span>
-                  )}
-                  {item.isUrgent && (
-                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/35">
-                      สำคัญ
-                    </span>
-                  )}
+                    {imageCount > 0 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{imageCount} ภาพ</span>
+                      </>
+                    )}
+                    {item.isUrgent && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-bold text-medical-600 dark:text-medical-300">
+                          สำคัญ
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                    <Link href={`/news/${item.slug}`}>{item.title}</Link>
+                  </h3>
+
+                  <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {item.excerpt}
+                  </p>
+
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-4 dark:border-dark-border">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewItem(item)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
+                    >
+                      <EyeIcon className="h-3.5 w-3.5" />
+                      <span>พรีวิวข่าว</span>
+                    </button>
+
+                    <Link
+                      href={`/news/${item.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
+                    >
+                      <span>อ่านข่าวเต็ม</span>
+                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
                 </div>
-
-                <h3 className="mt-3 line-clamp-2 text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-700 dark:text-slate-100 dark:group-hover:text-medical-300">
-                  <Link href={`/news/${item.slug}`}>{item.title}</Link>
-                </h3>
-
-                <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {item.excerpt}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-dark-border">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewItem(item)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-medical-500/35 bg-medical-50/75 px-3 py-1.5 text-xs font-semibold text-medical-700 transition-colors hover:bg-medical-100/80 hover:text-navy-900 dark:border-medical-500/35 dark:bg-medical-600/15 dark:text-medical-300 dark:hover:bg-medical-600/25 dark:hover:text-white"
-                  >
-                    <EyeIcon className="h-3.5 w-3.5" />
-                    <span>พรีวิวข่าว</span>
-                  </button>
-
-                  <Link
-                    href={`/news/${item.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 transition-colors hover:text-medical-700 dark:text-slate-200 dark:hover:text-medical-300"
-                  >
-                    อ่านข่าวเต็ม
-                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              </div>
-            </article>
+              </article>
             );
           })}
         </div>
       )}
 
-      {/* หน้าต่างพรีวิวข่าวสารแบบรวดเร็ว (เรนเดอร์ผ่าน Portal บน document.body เพื่อกึ่งกลางหน้าจอเสมอ) */}
+      {/* หน้าต่างพรีวิวข่าวสารแบบแผ่นนิตยสารเรียบ (ไร้เงา ไร้กรอบมน แบ่งด้วยเส้นคั่นบาง) */}
       {previewItem &&
         typeof document !== "undefined" &&
         createPortal(
@@ -195,16 +186,31 @@ export function NewsBoard({ items, showFilters = false }: NewsBoardProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="news-preview-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
           >
             <div
               aria-hidden="true"
               onClick={() => setPreviewItem(null)}
-              className="animate-backdrop fixed inset-0 bg-navy-950/70 backdrop-blur-xs"
+              className="animate-backdrop fixed inset-0 bg-navy-950/75"
             />
 
-            <div className="animate-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-dark-border dark:bg-dark-surface">
-              <div className="relative">
+            <div className="animate-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
+              <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4 sm:px-8 dark:border-dark-border">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+                  Quick Preview · {previewItem.category}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPreviewItem(null)}
+                  aria-label="ปิดหน้าต่างพรีวิวข่าว"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
+                >
+                  <span>ปิด</span>
+                  <CloseIcon className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
                 <CoverArtwork
                   src={previewItem.coverImage}
                   alt={previewItem.title}
@@ -213,87 +219,69 @@ export function NewsBoard({ items, showFilters = false }: NewsBoardProps) {
                   theme={previewItem.accentTheme}
                   aspectClassName="aspect-[21/9]"
                 />
-                <button
-                  type="button"
-                  onClick={() => setPreviewItem(null)}
-                  aria-label="ปิดหน้าต่างพรีวิวข่าว"
-                  className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-950/70 text-white backdrop-blur-xs transition-colors hover:bg-navy-900"
-                >
-                  <CloseIcon className="h-4 w-4" />
-                </button>
-              </div>
 
-              <div className="overflow-y-auto p-6">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="inline-flex items-center gap-1">
-                    <CalendarIcon className="h-3.5 w-3.5 text-medical-600 dark:text-medical-400" />
-                    <time dateTime={previewItem.publishedAt}>
-                      {previewItem.publishedAtLabel}
-                    </time>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <ClockIcon className="h-3.5 w-3.5 text-slate-400" />
-                    <span>เวลาอ่าน {previewItem.readTime}</span>
-                  </span>
+                <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                  <time dateTime={previewItem.publishedAt}>
+                    {previewItem.publishedAtLabel}
+                  </time>
+                  <span aria-hidden="true">·</span>
+                  <span>เวลาอ่าน {previewItem.readTime}</span>
+                  <span aria-hidden="true">·</span>
                   <span>โดย {previewItem.author}</span>
                 </div>
 
                 <h3
                   id="news-preview-title"
-                  className="mt-3 text-xl font-bold leading-snug text-navy-900 dark:text-slate-100"
+                  className="mt-3 text-2xl font-bold leading-snug tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100"
                 >
                   {previewItem.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
                   {previewItem.excerpt}
                 </p>
 
-                <div className="mt-5 rounded-xl border border-medical-200/80 bg-medical-50/60 p-4 dark:border-medical-500/30 dark:bg-medical-600/12">
-                  <p className="text-xs font-semibold text-navy-900 dark:text-medical-300">
-                    สรุปประเด็นสำคัญ
+                <div className="mt-7 border-y border-slate-200 py-5 dark:border-dark-border">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+                    Key Highlights — สรุปประเด็นสำคัญ
                   </p>
-                  <ul className="mt-2.5 space-y-2">
-                    {previewItem.previewHighlights.map((highlight) => (
+                  <ul className="mt-3.5 space-y-2.5">
+                    {previewItem.previewHighlights.map((highlight, idx) => (
                       <li
                         key={highlight}
-                        className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200"
+                        className="flex items-baseline gap-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200"
                       >
-                        <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-medical-600 dark:text-medical-400" />
+                        <span className="font-mono text-xs font-semibold text-medical-600 dark:text-medical-400">
+                          0{idx + 1}
+                        </span>
                         <span>{highlight}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-1.5">
-                  <TagIcon className="mr-1 h-3.5 w-3.5 text-slate-400" />
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-slate-500 dark:text-slate-400">
                   {previewItem.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-600 dark:bg-dark-elevated dark:text-slate-300"
-                    >
-                      #{tag}
-                    </span>
+                    <span key={tag}>#{tag}</span>
                   ))}
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/80 px-6 py-4 dark:border-dark-border dark:bg-dark-elevated/70">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-6 py-4 sm:px-8 dark:border-dark-border">
                 <button
                   type="button"
                   onClick={() => setPreviewItem(null)}
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-dark-border dark:bg-dark-surface dark:text-slate-300 dark:hover:bg-navy-800"
+                  className="text-xs font-semibold text-slate-500 transition-colors hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
                 >
                   ปิดหน้าต่าง
                 </button>
                 <Link
                   href={`/news/${previewItem.slug}`}
                   onNavigate={() => setPreviewItem(null)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800 dark:bg-medical-600 dark:hover:bg-medical-500"
+                  className="group inline-flex items-center gap-2 border-b-2 border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                 >
-                  เปิดอ่านข่าวฉบับเต็ม
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                  <span>เปิดอ่านข่าวฉบับเต็ม</span>
+                  <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>

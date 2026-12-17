@@ -3,17 +3,8 @@ import Link from "next/link";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { getAllNews } from "@/data/news";
 import { getAllPortfolio } from "@/data/portfolio";
-import { PageHeaderAura } from "@/components/motion/PageHeaderAura";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import {
-  ArrowRightIcon,
-  ChevronRightIcon,
-  CpuIcon,
-  GlobeIcon,
-  LayersIcon,
-  NewspaperIcon,
-  SearchIcon,
-} from "@/components/ui/Icons";
+import { ArrowRightIcon, ChevronRightIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "แผนผังเว็บไซต์ (Sitemap)",
@@ -29,80 +20,76 @@ export default function SitemapPage() {
 
   return (
     <div className="flex flex-col">
-      {/* แบนเนอร์ส่วนหัว */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#2c0b0b]">
-        <PageHeaderAura />
-        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <nav
-            aria-label="ตำแหน่งหน้าปัจจุบัน"
-            className="flex items-center gap-1.5 text-xs text-slate-300"
+      {/* ส่วนหัวหน้าสไตล์หัวเรื่องนิตยสาร */}
+      <section className="mx-auto w-full max-w-7xl px-4 pb-10 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-14 lg:pt-16">
+        <nav
+          aria-label="ตำแหน่งหน้าปัจจุบัน"
+          className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
+        >
+          <Link
+            href="/"
+            className="transition-colors hover:text-navy-900 dark:hover:text-white"
           >
-            <Link href="/" className="transition-colors hover:text-medical-200">
-              หน้าแรก
-            </Link>
-            <ChevronRightIcon className="h-3.5 w-3.5 text-slate-500" />
-            <span className="font-medium text-medical-200">แผนผังเว็บไซต์</span>
-          </nav>
+            หน้าแรก
+          </Link>
+          <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
+          <span className="font-semibold text-medical-600 dark:text-medical-300">
+            แผนผังเว็บไซต์
+          </span>
+        </nav>
 
-          <div className="animate-hero-in mt-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-medical-500/40 bg-medical-600/20 px-3 py-1 font-mono text-xs text-medical-200">
-                <LayersIcon className="h-3.5 w-3.5" />
-                <span>SITE ARCHITECTURE &amp; SITEMAP</span>
-              </div>
-              <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-                แผนผังเว็บไซต์ (Sitemap)
-              </h1>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                รวมลิงก์ทุกหน้าของเว็บไซต์งานเทคโนโลยีสารสนเทศ
-              </p>
-            </div>
-
-            <div className="self-start rounded-xl border border-white/15 bg-white/8 px-4 py-2.5 text-xs backdrop-blur-xs lg:self-auto">
-              <span className="text-slate-300">หน้าเว็บทั้งหมด</span>
-              <span className="ml-2 font-mono text-base font-bold text-medical-200">
-                {totalUrls}
-              </span>
-              <span className="ml-1 text-slate-300">หน้า</span>
-            </div>
+        <div className="animate-hero-in mt-6 flex flex-col gap-5 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
+          <div className="max-w-3xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+              Site Architecture &amp; Sitemap
+            </p>
+            <h1 className="mt-2.5 text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+              แผนผังเว็บไซต์ (Sitemap)
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+              รวมลิงก์ทุกหน้าของเว็บไซต์งานเทคโนโลยีสารสนเทศ
+            </p>
           </div>
+
+          <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+            หน้าเว็บทั้งหมด{" "}
+            <span className="text-lg font-bold text-medical-600 dark:text-medical-300">
+              {totalUrls}
+            </span>{" "}
+            หน้า
+          </p>
         </div>
       </section>
 
-      {/* โครงสร้างแผนผังเว็บไซต์ */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* 1. หน้าหลักและเครื่องมือ */}
+      {/* โครงสร้างแผนผังเว็บไซต์แบบดัชนีคั่นเส้นแนวนอนบาง */}
+      <section className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-24">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* 01 · หน้าหลักและเครื่องมือ */}
           <ScrollReveal className="lg:col-span-5">
-            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-dark-border dark:bg-dark-surface">
-              <div className="flex items-center gap-2.5 text-navy-900 dark:text-slate-100">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-50 text-medical-700 ring-1 ring-navy-100 dark:bg-dark-elevated dark:text-medical-400 dark:ring-dark-border">
-                  <LayersIcon className="h-4 w-4" />
-                </div>
-                <div>
-                  <h2 className="text-base font-bold">หน้าหลักและเมนูนำทาง</h2>
-                  <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                    Core Pages
-                  </p>
-                </div>
-              </div>
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+                01 — Core Pages
+              </p>
+              <h2 className="mt-1.5 text-2xl font-bold text-navy-900 dark:text-slate-100">
+                หน้าหลักและเมนูนำทาง
+              </h2>
 
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
                 {PRIMARY_NAV_ITEMS.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-medical-500/50 hover:bg-medical-50/50 dark:border-dark-border dark:bg-dark-elevated/70 dark:hover:border-medical-400/50 dark:hover:bg-medical-600/12"
+                      className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                     >
                       <div>
-                        <p className="text-sm font-semibold text-navy-900 group-hover:text-medical-700 dark:text-slate-100 dark:group-hover:text-medical-300">
+                        <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
                           {item.label}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                           {item.description}
                         </p>
                       </div>
-                      <span className="font-mono text-xs text-slate-400">
+                      <span className="shrink-0 font-mono text-xs text-slate-400">
                         {item.href}
                       </span>
                     </Link>
@@ -111,46 +98,40 @@ export default function SitemapPage() {
                 <li>
                   <Link
                     href="/search"
-                    className="group flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-medical-500/50 hover:bg-medical-50/50 dark:border-dark-border dark:bg-dark-elevated/70 dark:hover:border-medical-400/50 dark:hover:bg-medical-600/12"
+                    className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <SearchIcon className="h-4 w-4 text-medical-600 dark:text-medical-400" />
-                      <div>
-                        <p className="text-sm font-semibold text-navy-900 group-hover:text-medical-700 dark:text-slate-100 dark:group-hover:text-medical-300">
-                          ค้นหาข้อมูลในเว็บไซต์
-                        </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          ค้นหาข่าวสาร ผลงาน เอกสาร และคู่มือ
-                        </p>
-                      </div>
+                    <div>
+                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                        ค้นหาข้อมูลในเว็บไซต์
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        ค้นหาข่าวสาร ผลงาน เอกสาร และคู่มือ
+                      </p>
                     </div>
-                    <span className="font-mono text-xs text-slate-400">
+                    <span className="shrink-0 font-mono text-xs text-slate-400">
                       /search
                     </span>
                   </Link>
                 </li>
               </ul>
 
-              <div className="mt-6 rounded-xl border border-slate-200/80 bg-canvas p-4 dark:border-dark-border dark:bg-dark-elevated/60">
-                <div className="flex items-center gap-2 text-navy-900 dark:text-slate-100">
-                  <GlobeIcon className="h-4 w-4 text-medical-600 dark:text-medical-400" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider">
-                    ไฟล์แผนผังสำหรับ Search Engine (SEO)
-                  </h3>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-8">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+                  Search Engine Index (SEO)
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-6">
                   <a
                     href="/sitemap.xml"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-navy-900 transition-colors hover:border-medical-500/50 hover:text-medical-700 dark:border-dark-border dark:bg-dark-surface dark:text-slate-200 dark:hover:border-medical-400/50 dark:hover:text-medical-300"
+                    className="inline-flex items-center gap-1.5 border-b border-navy-900/50 pb-0.5 font-mono text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
                   >
-                    /sitemap.xml
+                    <span>/sitemap.xml</span>
                     <ArrowRightIcon className="h-3 w-3" />
                   </a>
                   <a
                     href="/robots.txt"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-navy-900 transition-colors hover:border-medical-500/50 hover:text-medical-700 dark:border-dark-border dark:bg-dark-surface dark:text-slate-200 dark:hover:border-medical-400/50 dark:hover:text-medical-300"
+                    className="inline-flex items-center gap-1.5 border-b border-navy-900/50 pb-0.5 font-mono text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
                   >
-                    /robots.txt
+                    <span>/robots.txt</span>
                     <ArrowRightIcon className="h-3 w-3" />
                   </a>
                 </div>
@@ -158,43 +139,38 @@ export default function SitemapPage() {
             </div>
           </ScrollReveal>
 
-          {/* 2. ข่าวสารและบอร์ดผลงานทั้งหมด */}
-          <div className="space-y-6 lg:col-span-7">
-            <ScrollReveal delayMs={80}>
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-dark-border dark:bg-dark-surface">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5 text-navy-900 dark:text-slate-100">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-medical-50 text-medical-700 ring-1 ring-medical-200 dark:bg-medical-600/15 dark:text-medical-400 dark:ring-medical-500/35">
-                      <NewspaperIcon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <h2 className="text-base font-bold">
-                        ข่าวสารและประกาศทั้งหมด ({newsItems.length})
-                      </h2>
-                      <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        /news/[slug]
-                      </p>
-                    </div>
+          {/* 02 & 03 · ข่าวสารและบอร์ดผลงานทั้งหมด */}
+          <div className="space-y-14 lg:col-span-7">
+            <ScrollReveal delayMs={70}>
+              <div>
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+                      02 — /news/[slug]
+                    </p>
+                    <h2 className="mt-1.5 text-2xl font-bold text-navy-900 dark:text-slate-100">
+                      ข่าวสารและประกาศทั้งหมด ({newsItems.length})
+                    </h2>
                   </div>
                   <Link
                     href="/news"
-                    className="text-xs font-semibold text-medical-700 hover:text-navy-900 dark:text-medical-400 dark:hover:text-medical-300"
+                    className="border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                   >
                     ไปหน้ารวมข่าว →
                   </Link>
                 </div>
 
-                <ul className="mt-4 divide-y divide-slate-100 dark:divide-dark-border">
+                <ul className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
                   {newsItems.map((item) => (
-                    <li key={item.slug} className="py-2.5">
+                    <li key={item.slug} className="py-3.5">
                       <Link
                         href={`/news/${item.slug}`}
-                        className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-center"
+                        className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
                       >
-                        <span className="text-sm font-medium text-navy-900 transition-colors group-hover:text-medical-700 dark:text-slate-200 dark:group-hover:text-medical-300">
+                        <span className="text-sm font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-200 dark:group-hover:text-medical-300">
                           {item.title}
                         </span>
-                        <span className="shrink-0 text-xs text-slate-400">
+                        <span className="shrink-0 font-mono text-xs text-slate-400">
                           {item.publishedAtLabel}
                         </span>
                       </Link>
@@ -204,39 +180,34 @@ export default function SitemapPage() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delayMs={140}>
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-dark-border dark:bg-dark-surface">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5 text-navy-900 dark:text-slate-100">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-50 text-cyber-600 ring-1 ring-navy-100 dark:bg-dark-elevated dark:text-cyber-400 dark:ring-dark-border">
-                      <CpuIcon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <h2 className="text-base font-bold">
-                        บอร์ดแสดงผลงาน IT ทั้งหมด ({portfolioItems.length})
-                      </h2>
-                      <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        /portfolio/[slug]
-                      </p>
-                    </div>
+            <ScrollReveal delayMs={120}>
+              <div>
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+                      03 — /portfolio/[slug]
+                    </p>
+                    <h2 className="mt-1.5 text-2xl font-bold text-navy-900 dark:text-slate-100">
+                      บอร์ดแสดงผลงาน IT ทั้งหมด ({portfolioItems.length})
+                    </h2>
                   </div>
                   <Link
                     href="/portfolio"
-                    className="text-xs font-semibold text-medical-700 hover:text-navy-900 dark:text-medical-400 dark:hover:text-medical-300"
+                    className="border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                   >
                     ไปบอร์ดผลงาน →
                   </Link>
                 </div>
 
-                <ul className="mt-4 divide-y divide-slate-100 dark:divide-dark-border">
+                <ul className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
                   {portfolioItems.map((project) => (
-                    <li key={project.slug} className="py-2.5">
+                    <li key={project.slug} className="py-3.5">
                       <Link
                         href={`/portfolio/${project.slug}`}
-                        className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-center"
+                        className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
                       >
-                        <span className="text-sm font-medium text-navy-900 transition-colors group-hover:text-medical-700 dark:text-slate-200 dark:group-hover:text-medical-300">
-                          <span className="mr-2 font-mono text-xs text-medical-700 dark:text-medical-400">
+                        <span className="text-sm font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-200 dark:group-hover:text-medical-300">
+                          <span className="mr-2.5 font-mono text-xs font-bold text-medical-600 dark:text-medical-400">
                             {project.code}
                           </span>
                           {project.title}

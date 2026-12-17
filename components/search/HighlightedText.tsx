@@ -14,7 +14,7 @@ export function HighlightedText({ text, query }: HighlightedTextProps) {
         segment.match ? (
           <mark
             key={`${index}-${segment.text}`}
-            className="rounded-xs bg-medical-100 px-0.5 text-navy-900 dark:bg-medical-600/35 dark:text-medical-200"
+            className="bg-medical-100 px-0.5 text-navy-900 dark:bg-medical-600/35 dark:text-medical-300"
           >
             {segment.text}
           </mark>

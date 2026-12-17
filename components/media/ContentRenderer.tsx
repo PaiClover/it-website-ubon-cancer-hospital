@@ -17,11 +17,11 @@ interface ContentRendererProps {
 
 /**
  * แสดงผลเนื้อหาที่รองรับทั้งย่อหน้าข้อความและรูปภาพแทรกระหว่างย่อหน้า (Inline Images)
- * คลิกที่รูปภาพเพื่อขยายดูขนาดใหญ่ผ่าน Lightbox ได้ทันที
+ * สไตล์นิตยสารมินิมอลไร้กรอบกล่อง คลิกที่รูปภาพเพื่อขยายดูขนาดใหญ่ผ่าน Lightbox ได้ทันที
  */
 export function ContentRenderer({
   blocks,
-  className = "space-y-5 text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300",
+  className = "space-y-6 text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300",
 }: ContentRendererProps) {
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
 
@@ -65,7 +65,7 @@ export function ContentRenderer({
           return (
             <figure
               key={`img-${block.src}-${index}`}
-              className="my-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-xs dark:border-dark-border dark:bg-dark-elevated/70"
+              className="my-8 border-b border-slate-200 pb-4 dark:border-dark-border"
             >
               <button
                 type="button"
@@ -79,16 +79,16 @@ export function ContentRenderer({
                   fill
                   sizes="(max-width: 768px) 100vw, 1180px"
                   unoptimized={isSvg}
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-navy-950/75 px-3 py-1.5 text-xs font-medium text-white opacity-90 backdrop-blur-xs transition-all group-hover:bg-medical-600 group-hover:opacity-100">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-navy-950/75 px-3 py-1 font-mono text-[11px] font-medium text-white transition-colors group-hover:bg-medical-600">
                   <ZoomInIcon className="h-3.5 w-3.5" />
-                  คลิกขยายภาพ
+                  <span>ขยายภาพ</span>
                 </span>
               </button>
 
               {block.caption && (
-                <figcaption className="border-t border-slate-200/80 px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-dark-border dark:text-slate-300">
+                <figcaption className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   {block.caption}
                 </figcaption>
               )}

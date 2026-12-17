@@ -10,11 +10,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
-  CalendarIcon,
-  CheckCircleIcon,
   ChevronRightIcon,
-  ClockIcon,
-  TagIcon,
 } from "@/components/ui/Icons";
 
 export function generateStaticParams() {
@@ -49,23 +45,16 @@ export async function generateMetadata({
 
 function NewsDetailSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-dark-border dark:bg-dark-surface">
-        <div className="aspect-[21/8] w-full animate-pulse bg-navy-900/15 dark:bg-dark-elevated" />
-        <div className="space-y-4 p-5 sm:p-8 lg:p-12">
-          <div className="flex gap-3">
-            <div className="h-6 w-28 animate-pulse rounded-full bg-slate-200 dark:bg-dark-elevated" />
-            <div className="h-6 w-32 animate-pulse rounded-full bg-slate-100 dark:bg-dark-elevated/70" />
-          </div>
-          <div className="h-8 w-4/5 animate-pulse rounded-lg bg-slate-200 dark:bg-dark-elevated" />
-          <div className="h-4 w-full animate-pulse rounded bg-slate-100 dark:bg-dark-elevated/70" />
-          <div className="h-4 w-5/6 animate-pulse rounded bg-slate-100 dark:bg-dark-elevated/70" />
-          <div className="mt-6 h-32 animate-pulse rounded-xl bg-medical-50/70 dark:bg-medical-600/15" />
-          <div className="space-y-3 pt-2">
-            <div className="h-4 w-full animate-pulse rounded bg-slate-100 dark:bg-dark-elevated/70" />
-            <div className="h-4 w-full animate-pulse rounded bg-slate-100 dark:bg-dark-elevated/70" />
-            <div className="h-4 w-2/3 animate-pulse rounded bg-slate-100 dark:bg-dark-elevated/70" />
-          </div>
+    <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="space-y-6">
+        <div className="h-4 w-48 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
+        <div className="h-10 w-4/5 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
+        <div className="h-5 w-3/4 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
+        <div className="aspect-[21/8] w-full animate-pulse bg-slate-200 dark:bg-dark-elevated" />
+        <div className="space-y-3 pt-4">
+          <div className="h-4 w-full animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
+          <div className="h-4 w-full animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
+          <div className="h-4 w-2/3 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
         </div>
       </div>
     </div>
@@ -82,7 +71,7 @@ async function NewsBreadcrumbTitle({
   if (!article) return null;
 
   return (
-    <span className="line-clamp-1 font-medium text-medical-700 dark:text-medical-400">
+    <span className="line-clamp-1 font-semibold text-medical-600 dark:text-medical-300">
       {article.title}
     </span>
   );
@@ -105,138 +94,148 @@ async function NewsDetailContent({
     .slice(0, 3);
 
   return (
-    <article className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="animate-hero-in overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-dark-border dark:bg-dark-surface">
-        <CoverArtwork
-          src={article.coverImage}
-          alt={article.title}
-          badge={article.category}
-          code={article.isUrgent ? "IMPORTANT NOTICE" : "IT NEWS"}
-          theme={article.accentTheme}
-          aspectClassName="aspect-[21/8]"
-        />
-
-        <div className="p-5 sm:p-8 lg:p-12">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-            <span className="rounded-full bg-navy-50 px-3 py-1 font-semibold text-navy-900 dark:bg-dark-elevated dark:text-slate-100">
+    <article className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+      <div className="animate-hero-in">
+        {/* ส่วนหัวบทความสไตล์นิตยสาร */}
+        <header className="max-w-4xl">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+            <span className="font-mono font-semibold uppercase tracking-[0.14em] text-medical-600 dark:text-medical-400">
               {article.category}
             </span>
             {article.isUrgent && (
-              <span className="rounded-full bg-amber-50 px-2.5 py-1 font-semibold text-amber-700 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/35">
-                แจ้งเตือนสำคัญ
-              </span>
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-bold text-medical-600 dark:text-medical-300">
+                  แจ้งเตือนสำคัญ
+                </span>
+              </>
             )}
-            <span className="inline-flex items-center gap-1">
-              <CalendarIcon className="h-3.5 w-3.5 text-medical-600 dark:text-medical-400" />
-              <time dateTime={article.publishedAt}>
-                {article.publishedAtLabel}
-              </time>
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <ClockIcon className="h-3.5 w-3.5 text-slate-400" />
-              <span>ใช้เวลาอ่าน {article.readTime}</span>
-            </span>
-            <span>เผยแพร่โดย {article.author}</span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={article.publishedAt}>
+              {article.publishedAtLabel}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span>ใช้เวลาอ่าน {article.readTime}</span>
+            <span aria-hidden="true">·</span>
+            <span>โดย {article.author}</span>
           </div>
 
-          <h1 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
+          <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-navy-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
             {article.title}
           </h1>
 
-          <p className="mt-4 text-base font-medium leading-relaxed text-slate-700 dark:text-slate-200">
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-xl dark:text-slate-300">
             {article.excerpt}
           </p>
+        </header>
 
-          <div className="mt-6 rounded-xl border border-medical-200 bg-medical-50/60 p-5 dark:border-medical-500/30 dark:bg-medical-600/12">
-            <h2 className="text-sm font-bold text-navy-900 dark:text-medical-300">
-              สรุปประเด็นสำคัญ
-            </h2>
-            <ul className="mt-3 space-y-2.5">
-              {article.previewHighlights.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200"
-                >
-                  <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-medical-600 dark:text-medical-400" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* ภาพปกบทความคมชัดแบบไร้กรอบ */}
+        <div className="mt-8 sm:mt-10">
+          <CoverArtwork
+            src={article.coverImage}
+            alt={article.title}
+            badge={article.category}
+            code={article.isUrgent ? "IMPORTANT NOTICE" : "IT NEWS"}
+            theme={article.accentTheme}
+            aspectClassName="aspect-[21/8]"
+          />
+        </div>
 
-          {/* เนื้อหาข่าวแต่ละย่อหน้าพร้อมรองรับรูปภาพแทรกระหว่างย่อหน้า */}
-          <div className="mt-8">
-            <ContentRenderer blocks={article.content} />
-          </div>
-
-          {/* แกลเลอรีภาพประกอบเพิ่มเติมพร้อม Lightbox */}
-          {article.gallery && article.gallery.length > 0 && (
-            <ImageGallery
-              images={article.gallery}
-              title="แกลเลอรีภาพประกอบข่าว"
-              subtitle="คลิกที่ภาพเพื่อขยายขนาดใหญ่"
-            />
-          )}
-
-          <div className="mt-8 flex flex-col gap-4 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-dark-border">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <TagIcon className="mr-1 h-4 w-4 text-slate-400" />
-              {article.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-medium text-slate-600 dark:bg-dark-elevated dark:text-slate-300"
-                >
-                  #{tag}
+        {/* สรุปประเด็นสำคัญคั่นด้วยเส้นแนวนอนบาง */}
+        <section className="mt-10 border-y border-slate-200 py-7 dark:border-dark-border">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+            Key Highlights — สรุปประเด็นสำคัญ
+          </h2>
+          <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
+            {article.previewHighlights.map((point, idx) => (
+              <li
+                key={point}
+                className="flex items-baseline gap-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-200"
+              >
+                <span className="font-mono text-xs font-bold text-medical-600 dark:text-medical-400">
+                  0{idx + 1}
                 </span>
-              ))}
-            </div>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-            <Link
-              href="/news"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-medical-700 hover:text-navy-900 dark:text-medical-400 dark:hover:text-medical-300"
-            >
-              <ArrowLeftIcon className="h-4 w-4" />
-              กลับหน้ารวมข่าวสาร
-            </Link>
+        {/* เนื้อหาข่าวแต่ละย่อหน้าพร้อมรูปภาพแทรกระหว่างย่อหน้า */}
+        <div className="mt-10">
+          <ContentRenderer blocks={article.content} />
+        </div>
+
+        {/* แกลเลอรีภาพประกอบเพิ่มเติมพร้อม Lightbox */}
+        {article.gallery && article.gallery.length > 0 && (
+          <ImageGallery
+            images={article.gallery}
+            title="แกลเลอรีภาพประกอบข่าว"
+            subtitle="คลิกที่ภาพเพื่อขยายขนาดใหญ่"
+          />
+        )}
+
+        {/* แท็กและลิงก์กลับหน้ารวมข่าวสาร */}
+        <div className="mt-12 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-dark-border">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-slate-500 dark:text-slate-400">
+            {article.tags.map((tag) => (
+              <span key={tag}>#{tag}</span>
+            ))}
           </div>
+
+          <Link
+            href="/news"
+            className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+          >
+            <ArrowLeftIcon className="h-4 w-4" />
+            <span>กลับหน้ารวมข่าวสาร</span>
+          </Link>
         </div>
       </div>
 
       {/* ข่าวสารอื่นที่น่าสนใจ */}
       <ScrollReveal>
-        <section aria-labelledby="related-news-heading" className="mt-12">
-          <div className="flex items-center justify-between">
-            <h2
-              id="related-news-heading"
-              className="text-lg font-bold text-navy-900 dark:text-slate-100"
-            >
-              ข่าวสารอื่นจากงานเทคโนโลยีสารสนเทศ
-            </h2>
+        <section
+          aria-labelledby="related-news-heading"
+          className="mt-16 border-t border-slate-200 pt-12 dark:border-dark-border"
+        >
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+                Continue Reading
+              </p>
+              <h2
+                id="related-news-heading"
+                className="mt-1.5 text-2xl font-bold text-navy-900 dark:text-slate-100"
+              >
+                ข่าวสารอื่นจากงานเทคโนโลยีสารสนเทศ
+              </h2>
+            </div>
             <Link
               href="/news"
-              className="group inline-flex items-center gap-1 text-xs font-semibold text-medical-700 hover:text-navy-900 dark:text-medical-400 dark:hover:text-medical-300"
+              className="group inline-flex items-center gap-1.5 border-b border-navy-900 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
             >
-              ดูทั้งหมด
+              <span>ดูทั้งหมด</span>
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 border-t border-slate-200 pt-8 sm:grid-cols-3 dark:border-dark-border">
             {relatedNews.map((item) => (
               <Link
                 key={item.slug}
                 href={`/news/${item.slug}`}
-                className="card-lift group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-medical-500/50 hover:shadow-md dark:border-dark-border dark:bg-dark-surface dark:hover:border-medical-400/50"
+                className="group flex flex-col justify-between border-b border-slate-200/80 pb-6 dark:border-dark-border"
               >
                 <div>
-                  <span className="text-[11px] font-semibold text-medical-700 dark:text-medical-400">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
                     {item.category}
                   </span>
-                  <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-navy-900 group-hover:text-medical-700 dark:text-slate-100 dark:group-hover:text-medical-300">
+                  <h3 className="mt-2 line-clamp-2 text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
                     {item.title}
                   </h3>
                 </div>
-                <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
                   {item.publishedAtLabel}
                 </p>
               </Link>
@@ -255,23 +254,29 @@ export default function NewsDetailPage({
 }) {
   return (
     <div className="flex flex-col">
-      <div className="border-b border-slate-200 bg-white dark:border-dark-border dark:bg-dark-surface">
+      <div className="border-b border-slate-200 dark:border-dark-border">
         <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
           <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
           >
-            <Link href="/" className="hover:text-navy-900 dark:hover:text-white">
+            <Link
+              href="/"
+              className="hover:text-navy-900 dark:hover:text-white"
+            >
               หน้าแรก
             </Link>
-            <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
-            <Link href="/news" className="hover:text-navy-900 dark:hover:text-white">
+            <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
+            <Link
+              href="/news"
+              className="hover:text-navy-900 dark:hover:text-white"
+            >
               ข่าวสาร
             </Link>
-            <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+            <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
             <Suspense
               fallback={
-                <span className="inline-block h-3.5 w-44 animate-pulse rounded bg-slate-200 dark:bg-dark-elevated" />
+                <span className="inline-block h-3.5 w-44 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
               }
             >
               <NewsBreadcrumbTitle params={params} />
