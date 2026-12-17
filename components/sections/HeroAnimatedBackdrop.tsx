@@ -28,7 +28,7 @@ export function HeroAnimatedBackdrop({
         <g transform="translate(720 385)">
           <circle
             r="260"
-            stroke="#FFE6A7"
+            stroke="#CBF3F0"
             strokeOpacity="0.16"
             strokeWidth="1.2"
             strokeDasharray="6 10"
@@ -36,7 +36,7 @@ export function HeroAnimatedBackdrop({
           />
           <circle
             r="205"
-            stroke="#BB9457"
+            stroke="#2EC4B6"
             strokeOpacity="0.22"
             strokeWidth="1.4"
             strokeDasharray="24 14 4 14"
@@ -44,22 +44,22 @@ export function HeroAnimatedBackdrop({
           />
           <circle
             r="142"
-            stroke="#D6976A"
-            strokeOpacity="0.18"
+            stroke="#FFBF69"
+            strokeOpacity="0.2"
             strokeWidth="1"
           />
           {/* สัญลักษณ์กากบาทการแพทย์ดิจิทัลบางๆ ตรงศูนย์กลาง */}
           <path
             d="M0 -34V34M-34 0H34"
-            stroke="#FFE6A7"
-            strokeOpacity="0.2"
+            stroke="#CBF3F0"
+            strokeOpacity="0.22"
             strokeWidth="3"
             strokeLinecap="round"
           />
         </g>
 
         {/* เส้นใยนำแสงโครงข่ายหลัก (ฐานคงที่) */}
-        <g stroke="#BB9457" strokeOpacity="0.26" strokeWidth="1.2">
+        <g stroke="#2EC4B6" strokeOpacity="0.26" strokeWidth="1.2">
           <path d="M-40 180 H230 L310 260 H620 L710 190 H980 L1060 270" />
           <path d="M-40 520 H190 L270 440 H540 L630 530 H920 L1060 390" />
           <path d="M1480 150 H1220 L1140 230 H1060" />
@@ -69,21 +69,21 @@ export function HeroAnimatedBackdrop({
         {/* แสงสัญญาณข้อมูลไหลตามเส้นใยนำแสง */}
         <path
           d="M-40 180 H230 L310 260 H620 L710 190 H980 L1060 270"
-          stroke="#FFE6A7"
+          stroke="#2EC4B6"
           strokeWidth="2.2"
           strokeLinecap="round"
           className="hero-stream-line"
         />
         <path
           d="M-40 520 H190 L270 440 H540 L630 530 H920 L1060 390"
-          stroke="#D6976A"
+          stroke="#FF9F1C"
           strokeWidth="2"
           strokeLinecap="round"
           className="hero-stream-line-slow"
         />
         <path
           d="M1480 610 H1190 L1110 530 H880 L810 600 H460 L380 520"
-          stroke="#BB9457"
+          stroke="#FFBF69"
           strokeWidth="1.8"
           strokeLinecap="round"
           className="hero-stream-line"
@@ -92,7 +92,7 @@ export function HeroAnimatedBackdrop({
         {/* เส้นสัญญาณชีพดิจิทัลการแพทย์ (Digital Health Pulse Horizon) */}
         <path
           d="M0 688 H420 L446 688 L462 652 L480 718 L500 622 L520 704 L538 688 H890 L912 688 L926 664 L942 708 L958 648 L974 688 H1440"
-          stroke="#BB9457"
+          stroke="#2EC4B6"
           strokeOpacity="0.34"
           strokeWidth="1.6"
           strokeLinejoin="round"
@@ -100,7 +100,7 @@ export function HeroAnimatedBackdrop({
         />
         <path
           d="M0 688 H420 L446 688 L462 652 L480 718 L500 622 L520 704 L538 688 H890 L912 688 L926 664 L942 708 L958 648 L974 688 H1440"
-          stroke="#FFE6A7"
+          stroke="#FFBF69"
           strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -109,18 +109,18 @@ export function HeroAnimatedBackdrop({
 
         {/* โหนดเชื่อมต่อโครงข่ายเรืองแสงเป็นจังหวะนุ่มนวล */}
         <g>
-          <circle cx="230" cy="180" r="4" fill="#FFE6A7" className="hero-node-glow" />
-          <circle cx="310" cy="260" r="5" fill="#BB9457" className="hero-node-glow" style={{ animationDelay: "0.9s" }} />
-          <circle cx="620" cy="260" r="4.5" fill="#D6976A" className="hero-node-glow" style={{ animationDelay: "1.6s" }} />
-          <circle cx="710" cy="190" r="4" fill="#FFEBBA" className="hero-node-glow" style={{ animationDelay: "2.3s" }} />
-          <circle cx="270" cy="440" r="4.5" fill="#D6976A" className="hero-node-glow" style={{ animationDelay: "0.5s" }} />
-          <circle cx="630" cy="530" r="5" fill="#BB9457" className="hero-node-glow" style={{ animationDelay: "1.9s" }} />
-          <circle cx="880" cy="530" r="4" fill="#FFE6A7" className="hero-node-glow" style={{ animationDelay: "2.8s" }} />
-          <circle cx="1140" cy="230" r="4.5" fill="#D6976A" className="hero-node-glow" style={{ animationDelay: "1.2s" }} />
+          <circle cx="230" cy="180" r="4" fill="#2EC4B6" className="hero-node-glow" />
+          <circle cx="310" cy="260" r="5" fill="#FF9F1C" className="hero-node-glow" style={{ animationDelay: "0.9s" }} />
+          <circle cx="620" cy="260" r="4.5" fill="#CBF3F0" className="hero-node-glow" style={{ animationDelay: "1.6s" }} />
+          <circle cx="710" cy="190" r="4" fill="#FFBF69" className="hero-node-glow" style={{ animationDelay: "2.3s" }} />
+          <circle cx="270" cy="440" r="4.5" fill="#FF9F1C" className="hero-node-glow" style={{ animationDelay: "0.5s" }} />
+          <circle cx="630" cy="530" r="5" fill="#2EC4B6" className="hero-node-glow" style={{ animationDelay: "1.9s" }} />
+          <circle cx="880" cy="530" r="4" fill="#FFBF69" className="hero-node-glow" style={{ animationDelay: "2.8s" }} />
+          <circle cx="1140" cy="230" r="4.5" fill="#CBF3F0" className="hero-node-glow" style={{ animationDelay: "1.2s" }} />
         </g>
 
         {/* กรอบเรขาคณิตตกแต่งมุมซ้ายบน */}
-        <g stroke="#E4D5BC" strokeOpacity="0.24" strokeWidth="1">
+        <g stroke="#CBF3F0" strokeOpacity="0.24" strokeWidth="1">
           <rect x="62" y="76" width="84" height="84" rx="16" />
           <rect x="78" y="92" width="52" height="52" rx="10" />
         </g>

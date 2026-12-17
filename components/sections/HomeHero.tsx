@@ -23,18 +23,18 @@ export function HomeHero() {
       {/* หน้าปกนิตยสาร: เนื้อหาหลักจัดกึ่งกลางด้วยพื้นที่ว่าง ลำดับตัวอักษรชัดเจน และเส้นคั่นบาง */}
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <p className="animate-hero-in font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-medical-300 sm:text-xs">
+          <p className="animate-hero-in font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-frozen-water-500 sm:text-xs">
             {SITE_CONFIG.groupName} · {SITE_CONFIG.missionName}
           </p>
 
           <span
             aria-hidden="true"
-            className="animate-hero-in mt-5 h-px w-16 bg-medical-300/60"
+            className="animate-hero-in mt-5 h-[2px] w-16 bg-amber-glow-500"
           />
 
           <h1 className="animate-hero-in animate-delay-100 mt-6 text-3xl font-bold leading-[1.3] tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.26]">
             {SITE_CONFIG.shortName}
-            <span className="mt-1.5 block px-1 py-1 text-medical-300">
+            <span className="mt-1.5 block px-1 py-1 text-amber-glow-500">
               {SITE_CONFIG.hospitalName}
             </span>
           </h1>
@@ -47,7 +47,7 @@ export function HomeHero() {
           <div className="animate-hero-in animate-delay-300 mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             <Link
               href="/about"
-              className="group inline-flex items-center gap-2 border-b-2 border-medical-300 pb-1.5 text-sm font-bold tracking-wide text-white transition-colors hover:border-white hover:text-medical-300"
+              className="group inline-flex items-center gap-2 border-b-2 border-amber-glow-500 pb-1.5 text-sm font-bold tracking-wide text-white transition-colors hover:border-frozen-water-500 hover:text-honey-bronze-500"
             >
               <span>แนะนำหน่วยงาน</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

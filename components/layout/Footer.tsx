@@ -7,7 +7,7 @@ import { CookieSettingsButton } from "@/components/privacy/CookieSettingsButton"
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t-2 border-navy-900 bg-canvas text-slate-600 dark:border-medical-400/50 dark:bg-dark-canvas dark:text-slate-300">
+    <footer className="mt-auto border-t-2 border-light-sea-green-500 bg-canvas text-slate-600 dark:border-amber-glow-500 dark:bg-dark-canvas dark:text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           {/* คอลัมน์ที่ 1: หัวเรื่องหน่วยงานและที่ตั้ง */}

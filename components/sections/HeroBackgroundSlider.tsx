@@ -67,7 +67,7 @@ export function HeroBackgroundSlider({
   return (
     <section
       aria-label="ส่วนเปิดตัวเว็บไซต์งานเทคโนโลยีสารสนเทศ"
-      className="relative flex min-h-[calc(100svh-65px)] flex-col justify-between overflow-hidden border-b border-slate-200 bg-navy-900 text-white sm:min-h-[calc(100svh-73px)] dark:border-dark-border dark:bg-[#2c0b0b]"
+      className="relative flex min-h-[calc(100svh-65px)] flex-col justify-between overflow-hidden border-b border-slate-200 bg-navy-900 text-white sm:min-h-[calc(100svh-73px)] dark:border-dark-border dark:bg-black"
     >
       {/* 1. เลเยอร์ภาพสไลด์เต็มหน้าจอแบบ Crossfade นุ่มนวล */}
       {slideCount > 0 && (
@@ -159,7 +159,7 @@ export function HeroBackgroundSlider({
                         aria-current={isActive ? "true" : undefined}
                         className={`h-[2px] transition-all duration-300 ${
                           isActive
-                            ? "w-7 bg-medical-300"
+                            ? "w-7 bg-amber-glow-500"
                             : "w-3 bg-white/35 hover:bg-white/75"
                         }`}
                       />

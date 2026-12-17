@@ -28,11 +28,11 @@ function ServiceFormIcon({ icon }: { icon: ServiceFormIconKey }) {
 }
 
 const ICON_COLOR_MAP: Record<ServiceFormIconKey, string> = {
-  mail: "text-dark-coffee-500 dark:text-light-apricot-500",
-  workspace: "text-dark-wine-500 dark:text-dark-wine-800",
-  wifi: "text-chocolate-brown-500 dark:text-chocolate-brown-700",
-  nas: "text-camel-300 dark:text-camel-600",
-  cloud: "text-light-apricot-100 dark:text-light-apricot-500",
+  mail: "text-light-sea-green-300 dark:text-light-sea-green-500",
+  workspace: "text-amber-glow-300 dark:text-amber-glow-500",
+  wifi: "text-light-sea-green-400 dark:text-frozen-water-400",
+  nas: "text-honey-bronze-300 dark:text-honey-bronze-500",
+  cloud: "text-frozen-water-200 dark:text-frozen-water-500",
 };
 
 export function ServiceFormsSection() {
@@ -84,7 +84,7 @@ export function ServiceFormsSection() {
             >
               {/* ลำดับและไอคอนไร้กรอบ */}
               <div className="flex items-center gap-4 lg:col-span-2">
-                <span className="font-mono text-sm font-bold text-medical-600 dark:text-medical-400">
+                <span className="font-mono text-sm font-bold text-amber-glow-300 dark:text-amber-glow-500">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className={ICON_COLOR_MAP[form.icon]}>

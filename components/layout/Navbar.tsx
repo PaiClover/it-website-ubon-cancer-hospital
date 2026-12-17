@@ -79,7 +79,7 @@ export function NavbarClient() {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-medical-600 dark:bg-medical-300"
+                      className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-amber-glow-500"
                     />
                   )}
                 </Link>

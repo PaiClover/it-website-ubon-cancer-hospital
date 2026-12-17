@@ -21,24 +21,24 @@ const THEME_STYLES: Record<
   }
 > = {
   navy: {
-    bg: "bg-dark-coffee-500",
-    accentText: "text-light-apricot-500",
-    lineStroke: "rgba(255, 230, 167, 0.2)",
+    bg: "bg-light-sea-green-200",
+    accentText: "text-frozen-water-500",
+    lineStroke: "rgba(203, 243, 240, 0.24)",
   },
   teal: {
-    bg: "bg-dark-wine-500",
-    accentText: "text-light-apricot-600",
-    lineStroke: "rgba(255, 230, 167, 0.22)",
+    bg: "bg-light-sea-green-300",
+    accentText: "text-honey-bronze-500",
+    lineStroke: "rgba(255, 191, 105, 0.24)",
   },
   cyan: {
-    bg: "bg-chocolate-brown-500",
-    accentText: "text-light-apricot-600",
-    lineStroke: "rgba(255, 230, 167, 0.24)",
+    bg: "bg-amber-glow-300",
+    accentText: "text-amber-glow-900",
+    lineStroke: "rgba(255, 236, 209, 0.26)",
   },
   slate: {
-    bg: "bg-dark-coffee-300",
-    accentText: "text-camel-800",
-    lineStroke: "rgba(214, 192, 155, 0.2)",
+    bg: "bg-light-sea-green-100",
+    accentText: "text-light-sea-green-600",
+    lineStroke: "rgba(46, 196, 182, 0.24)",
   },
 };
 
@@ -95,8 +95,8 @@ export function CoverArtwork({
           strokeDasharray="4 4"
           className="circuit-dash-flow"
         />
-        <circle cx="150" cy="130" r="3" fill="#FFE6A7" fillOpacity="0.65" />
-        <circle cx="290" cy="95" r="3" fill="#BB9457" fillOpacity="0.75" />
+        <circle cx="150" cy="130" r="3" fill="#CBF3F0" fillOpacity="0.7" />
+        <circle cx="290" cy="95" r="3" fill="#FF9F1C" fillOpacity="0.85" />
       </svg>
 
       {/* ตัวอักษรกำกับมุมภาพสไตล์เพลตนิตยสาร */}

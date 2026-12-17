@@ -2,131 +2,119 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fffaee;
-  --foreground: #28180f;
+  --background: #ffffff;
+  --foreground: #171717;
   --surface: #ffffff;
-  --border-subtle: #e4d5bc;
+  --border-subtle: #e5e5e5;
   color-scheme: light;
 }
 
 html.dark {
-  --background: #1b100a;
-  --foreground: #f1eade;
-  --surface: #28180f;
-  --border-subtle: #4e3c20;
+  --background: #000000;
+  --foreground: #f5f5f5;
+  --surface: #0a0a0a;
+  --border-subtle: #262626;
   color-scheme: dark;
 }
 
 @theme inline {
-  /* Core surfaces (Warm Heritage Wine & Coffee) */
+  /* Core surfaces (Tropical Sunrise: Pure White Light Mode / Pure Black Dark Mode) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
-  --color-canvas: #fffaee;
+  --color-canvas: #ffffff;
 
-  /* Dark Coffee Dark Mode surfaces */
-  --color-dark-canvas: #1b100a;
-  --color-dark-surface: #28180f;
-  --color-dark-elevated: #362013;
-  --color-dark-border: #4e3c20;
+  /* Pure Black Dark Mode surfaces */
+  --color-dark-canvas: #000000;
+  --color-dark-surface: #0a0a0a;
+  --color-dark-elevated: #161616;
+  --color-dark-border: #262626;
 
-  /* Custom User Palette: Dark Wine (#6f1d1b) */
-  --color-dark-wine: #6f1d1b;
-  --color-dark-wine-100: #160605;
-  --color-dark-wine-200: #2c0b0b;
-  --color-dark-wine-300: #431110;
-  --color-dark-wine-400: #591715;
-  --color-dark-wine-500: #6f1d1b;
-  --color-dark-wine-600: #ab2c29;
-  --color-dark-wine-700: #d34d4b;
-  --color-dark-wine-800: #e28987;
-  --color-dark-wine-900: #f0c4c3;
+  /* Tropical Sunrise Palette: Amber Glow (#ff9f1c) */
+  --color-amber-glow: #ff9f1c;
+  --color-amber-glow-100: #382100;
+  --color-amber-glow-200: #704100;
+  --color-amber-glow-300: #a86200;
+  --color-amber-glow-400: #e08300;
+  --color-amber-glow-500: #ff9f1c;
+  --color-amber-glow-600: #ffb347;
+  --color-amber-glow-700: #ffc675;
+  --color-amber-glow-800: #ffd9a3;
+  --color-amber-glow-900: #ffecd1;
 
-  /* Custom User Palette: Camel (#bb9457) */
-  --color-camel: #bb9457;
-  --color-camel-100: #271e10;
-  --color-camel-200: #4e3c20;
-  --color-camel-300: #755b30;
-  --color-camel-400: #9c7940;
-  --color-camel-500: #bb9457;
-  --color-camel-600: #c9aa7a;
-  --color-camel-700: #d6c09b;
-  --color-camel-800: #e4d5bc;
-  --color-camel-900: #f1eade;
+  /* Tropical Sunrise Palette: Honey Bronze (#ffbf69) */
+  --color-honey-bronze: #ffbf69;
+  --color-honey-bronze-100: #482900;
+  --color-honey-bronze-200: #915200;
+  --color-honey-bronze-300: #d97b00;
+  --color-honey-bronze-400: #ffa023;
+  --color-honey-bronze-500: #ffbf69;
+  --color-honey-bronze-600: #ffcc89;
+  --color-honey-bronze-700: #ffd9a6;
+  --color-honey-bronze-800: #ffe5c4;
+  --color-honey-bronze-900: #fff2e1;
 
-  /* Custom User Palette: Dark Coffee (#432818) */
-  --color-dark-coffee: #432818;
-  --color-dark-coffee-100: #0d0805;
-  --color-dark-coffee-200: #1b100a;
-  --color-dark-coffee-300: #28180f;
-  --color-dark-coffee-400: #362013;
-  --color-dark-coffee-500: #432818;
-  --color-dark-coffee-600: #814d2e;
-  --color-dark-coffee-700: #bd7247;
-  --color-dark-coffee-800: #d3a184;
-  --color-dark-coffee-900: #e9d0c2;
+  /* Tropical Sunrise Palette: Frozen Water (#cbf3f0) */
+  --color-frozen-water: #cbf3f0;
+  --color-frozen-water-100: #114844;
+  --color-frozen-water-200: #229088;
+  --color-frozen-water-300: #3ad1c7;
+  --color-frozen-water-400: #81e2db;
+  --color-frozen-water-500: #cbf3f0;
+  --color-frozen-water-600: #d4f5f3;
+  --color-frozen-water-700: #dff7f6;
+  --color-frozen-water-800: #eafaf9;
+  --color-frozen-water-900: #f4fcfc;
 
-  /* Custom User Palette: Chocolate Brown (#99582a) */
-  --color-chocolate-brown: #99582a;
-  --color-chocolate-brown-100: #1e1208;
-  --color-chocolate-brown-200: #3d2311;
-  --color-chocolate-brown-300: #5b3519;
-  --color-chocolate-brown-400: #7a4621;
-  --color-chocolate-brown-500: #99582a;
-  --color-chocolate-brown-600: #c97538;
-  --color-chocolate-brown-700: #d6976a;
-  --color-chocolate-brown-800: #e4ba9c;
-  --color-chocolate-brown-900: #f1dccd;
+  /* Tropical Sunrise Palette: Light Sea Green (#2ec4b6) */
+  --color-light-sea-green: #2ec4b6;
+  --color-light-sea-green-100: #092724;
+  --color-light-sea-green-200: #124e48;
+  --color-light-sea-green-300: #1b746c;
+  --color-light-sea-green-400: #249b8f;
+  --color-light-sea-green-500: #2ec4b6;
+  --color-light-sea-green-600: #50d6c9;
+  --color-light-sea-green-700: #7ce0d6;
+  --color-light-sea-green-800: #a7eae4;
+  --color-light-sea-green-900: #d3f5f1;
 
-  /* Custom User Palette: Light Apricot (#ffe6a7) */
-  --color-light-apricot: #ffe6a7;
-  --color-light-apricot-100: #553d00;
-  --color-light-apricot-200: #a97900;
-  --color-light-apricot-300: #feb600;
-  --color-light-apricot-400: #ffce54;
-  --color-light-apricot-500: #ffe6a7;
-  --color-light-apricot-600: #ffebba;
-  --color-light-apricot-700: #fff0cb;
-  --color-light-apricot-800: #fff5dc;
-  --color-light-apricot-900: #fffaee;
+  /* Structural Primary Ink (Pure Editorial Black & Deep Sea Green) */
+  --color-navy-950: #000000;
+  --color-navy-900: #111111;
+  --color-navy-800: #1f1f1f;
+  --color-navy-700: #124e48;
+  --color-navy-600: #1b746c;
+  --color-navy-100: #cbf3f0;
+  --color-navy-50: #f4fcfc;
 
-  /* Structural Primary Scale (Dark Coffee & Deep Chocolate) */
-  --color-navy-950: #28180f;
-  --color-navy-900: #432818;
-  --color-navy-800: #5b3519;
-  --color-navy-700: #6f1d1b;
-  --color-navy-600: #814d2e;
-  --color-navy-100: #e9d0c2;
-  --color-navy-50: #f1eade;
+  /* Brand Accent Scale (Light Sea Green + Honey Bronze + Frozen Water) */
+  --color-medical-700: #124e48;
+  --color-medical-600: #1b746c;
+  --color-medical-500: #2ec4b6;
+  --color-medical-400: #2ec4b6;
+  --color-medical-300: #ffbf69;
+  --color-medical-200: #cbf3f0;
+  --color-medical-100: #cbf3f0;
+  --color-medical-50: #f4fcfc;
 
-  /* Brand Accent Scale (Dark Wine -> Chocolate Brown -> Camel -> Light Apricot) */
-  --color-medical-700: #591715;
-  --color-medical-600: #6f1d1b;
-  --color-medical-500: #99582a;
-  --color-medical-400: #bb9457;
-  --color-medical-300: #ffe6a7;
-  --color-medical-200: #e4d5bc;
-  --color-medical-100: #ffebba;
-  --color-medical-50: #fff5dc;
+  /* Secondary Sunrise Highlight (Amber Glow & Honey Bronze) */
+  --color-cyber-600: #a86200;
+  --color-cyber-500: #ff9f1c;
+  --color-cyber-400: #ffbf69;
+  --color-cyber-50: #ffecd1;
 
-  /* Secondary Warm Highlight (Chocolate Brown & Camel) */
-  --color-cyber-600: #99582a;
-  --color-cyber-500: #bb9457;
-  --color-cyber-400: #d6976a;
-  --color-cyber-50: #f1dccd;
-
-  /* Warm Harmonized Neutrals (replaces cool blue-gray slate across Light & Dark Mode) */
-  --color-slate-50: #faf5ea;
-  --color-slate-100: #f1eade;
-  --color-slate-200: #e4d5bc;
-  --color-slate-300: #d6c09b;
-  --color-slate-400: #a68c72;
-  --color-slate-500: #7c624e;
-  --color-slate-600: #5c4333;
-  --color-slate-700: #432818;
-  --color-slate-800: #28180f;
-  --color-slate-900: #1b100a;
-  --color-slate-950: #0d0805;
+  /* Pure Neutral Editorial Ink & Hairline Grays (derived from White 100–400) */
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f2f2f2;
+  --color-slate-200: #e5e5e5;
+  --color-slate-300: #cccccc;
+  --color-slate-400: #8c8c8c;
+  --color-slate-500: #666666;
+  --color-slate-600: #4d4d4d;
+  --color-slate-700: #333333;
+  --color-slate-800: #1f1f1f;
+  --color-slate-900: #111111;
+  --color-slate-950: #000000;
 
   /* Typography */
   --font-sans: var(--font-anuphan), ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -149,21 +137,21 @@ body {
 /* Subtle tech grid pattern for hero & IT accent sections */
 .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(67, 40, 24, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(67, 40, 24, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 html.dark .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(187, 148, 87, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(187, 148, 87, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(46, 196, 182, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46, 196, 182, 0.08) 1px, transparent 1px);
 }
 
 .bg-tech-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(255, 230, 167, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 230, 167, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(203, 243, 240, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 243, 240, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -412,12 +400,12 @@ html.dark .bg-tech-grid {
 
 /* Accessible focus ring across all interactive elements */
 :focus-visible {
-  outline: 2px solid #6f1d1b;
+  outline: 2px solid #1b746c;
   outline-offset: 2px;
 }
 
 html.dark :focus-visible {
-  outline-color: #bb9457;
+  outline-color: #ff9f1c;
 }
 
 /* เคารพการตั้งค่าลดการเคลื่อนไหวของผู้ใช้งาน (Accessibility) */

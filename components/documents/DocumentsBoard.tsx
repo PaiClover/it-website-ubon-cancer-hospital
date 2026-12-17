@@ -125,7 +125,7 @@ export function DocumentsBoard({
               >
                 {/* ลำดับและข้อมูลชนิดไฟล์ */}
                 <div className="flex items-baseline gap-4 lg:col-span-2">
-                  <span className="font-mono text-sm font-bold text-medical-600 dark:text-medical-400">
+                  <span className="font-mono text-sm font-bold text-amber-glow-300 dark:text-amber-glow-500">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -261,7 +261,7 @@ export function DocumentsBoard({
               </div>
 
               {/* พื้นที่แสดงเนื้อหาเอกสาร (.pdf / รูปภาพ / .txt) */}
-              <div className="relative flex-1 bg-slate-100 dark:bg-[#160605]">
+              <div className="relative flex-1 bg-slate-100 dark:bg-black">
                 {previewFormat.previewMode === "image" ? (
                   <div className="relative h-[68vh] min-h-[340px] w-full p-4">
                     <Image

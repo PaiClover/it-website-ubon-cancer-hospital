@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="โลโก้งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี">
-  <!-- Shield / Rounded Tech Container -->
-  <rect x="3" y="3" width="58" height="58" rx="14" fill="#6F1D1B"/>
-  <rect x="4.5" y="4.5" width="55" height="55" rx="12.5" stroke="#FFE6A7" stroke-opacity="0.38" stroke-width="1.5"/>
+  <!-- Rounded Tech Container -->
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#1B746C"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="12.5" stroke="#CBF3F0" stroke-opacity="0.4" stroke-width="1.5"/>
   <!-- Subtle Circuit Nodes -->
-  <circle cx="15" cy="15" r="2" fill="#FFE6A7" fill-opacity="0.85"/>
-  <path d="M17 15H24L27 18" stroke="#FFE6A7" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="49" cy="49" r="2" fill="#BB9457" fill-opacity="0.9"/>
-  <path d="M47 49H40L37 46" stroke="#BB9457" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
-  <!-- Medical Plus + Digital Core -->
-  <path d="M44 13V19M41 16H47" stroke="#FFE6A7" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="15" cy="15" r="2" fill="#CBF3F0" fill-opacity="0.9"/>
+  <path d="M17 15H24L27 18" stroke="#CBF3F0" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="49" cy="49" r="2" fill="#FFBF69" fill-opacity="0.95"/>
+  <path d="M47 49H40L37 46" stroke="#FFBF69" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Medical Plus (Amber Glow) -->
+  <path d="M44 13V19M41 16H47" stroke="#FF9F1C" stroke-width="2.4" stroke-linecap="round"/>
   <!-- IT Monogram -->
   <text x="32" y="39" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="1.2">IT</text>
-  <text x="32" y="51" text-anchor="middle" fill="#FFE6A7" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1.4">UBCH</text>
+  <text x="32" y="51" text-anchor="middle" fill="#CBF3F0" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1.4">UBCH</text>
 </svg>

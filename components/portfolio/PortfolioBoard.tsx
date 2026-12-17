@@ -18,9 +18,9 @@ interface PortfolioBoardProps {
 }
 
 const STATUS_TEXT_CLASS: Record<PortfolioStatus, string> = {
-  โครงการเด่น: "text-medical-600 dark:text-medical-300",
-  เปิดใช้งานจริง: "text-emerald-700 dark:text-emerald-400",
-  พัฒนาต่อเนื่อง: "text-chocolate-brown-500 dark:text-chocolate-brown-700",
+  โครงการเด่น: "text-amber-glow-300 dark:text-amber-glow-500",
+  เปิดใช้งานจริง: "text-light-sea-green-300 dark:text-light-sea-green-500",
+  พัฒนาต่อเนื่อง: "text-honey-bronze-200 dark:text-honey-bronze-500",
 };
 
 export function PortfolioBoard({
