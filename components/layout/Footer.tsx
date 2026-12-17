@@ -7,7 +7,7 @@ import { CookieSettingsButton } from "@/components/privacy/CookieSettingsButton"
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t-2 border-light-sea-green-500 bg-canvas text-slate-600 dark:border-amber-glow-500 dark:bg-dark-canvas dark:text-slate-300">
+    <footer className="mt-auto bg-[#F1F4F7] text-slate-600 dark:bg-[#181818] dark:text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           {/* คอลัมน์ที่ 1: หัวเรื่องหน่วยงานและที่ตั้ง */}
@@ -89,13 +89,15 @@ export function Footer() {
             </ul>
           </div>
         </div>
+      </div>
 
-        {/* แถบ Colophon ลิขสิทธิ์ด้านล่าง */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center dark:border-dark-border dark:text-slate-400">
+      {/* แถบ Colophon ลิขสิทธิ์ด้านล่างสุดแยกพื้นหลัง */}
+      <div className="bg-[#E4EBF1] text-slate-600 dark:bg-[#111111] dark:text-slate-400">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-5 text-xs sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p>
             © {SITE_CONFIG.shortName} {SITE_CONFIG.hospitalName}
           </p>
-          <p className="font-mono text-[11px] tracking-wider text-slate-400">
+          <p className="font-mono text-[11px] tracking-wider text-slate-500 dark:text-slate-400">
             {SITE_CONFIG.shortCode} · {SITE_CONFIG.departmentName}
           </p>
         </div>
