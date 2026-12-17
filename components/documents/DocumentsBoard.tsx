@@ -128,13 +128,9 @@ export function DocumentsBoard({
                   <span className="font-mono text-sm font-bold text-amber-glow-300 dark:text-amber-glow-500">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    <span className="font-bold text-navy-900 dark:text-slate-200">
-                      {format.label}
-                    </span>
-                    <span className="mx-1.5">·</span>
-                    <span>{doc.fileSize}</span>
-                  </div>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-navy-900 dark:text-slate-200">
+                    {format.label}
+                  </span>
                 </div>
 
                 {/* ชื่อเรื่องและคำอธิบาย */}

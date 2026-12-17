@@ -23,8 +23,6 @@ export interface PublicDocument {
   category: DocumentCategory;
   /** พาธไฟล์ภายใน public/documents/ หรือลิงก์เอกสารภายนอก */
   fileUrl: string;
-  /** ขนาดไฟล์โดยประมาณสำหรับแสดงให้ผู้ใช้ทราบก่อนเปิดหรือดาวน์โหลด */
-  fileSize: string;
   /** วันที่เผยแพร่รูปแบบ ISO (YYYY-MM-DD) สำหรับเรียงลำดับ */
   publishedAt: string;
   /** วันที่เผยแพร่ภาษาไทยสำหรับแสดงผล */
@@ -49,7 +47,6 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
       "ขั้นตอนการแจ้งซ่อมคอมพิวเตอร์ เครือข่าย ระบบสารสนเทศ และการติดตามสถานะงาน",
     category: "คู่มือการใช้งาน",
     fileUrl: "/documents/it-service-desk-guide.pdf",
-    fileSize: "PDF ตัวอย่าง",
     publishedAt: "2026-12-08",
     publishedAtLabel: "8 ธ.ค. 2569",
     tags: ["IT Service Desk", "คู่มือ", "แจ้งซ่อม", "PDF"],
@@ -62,7 +59,6 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
       "แนวทางตั้งรหัสผ่าน ตรวจสอบฟิชชิง ปกป้องข้อมูลผู้ป่วย และแจ้งเหตุผิดปกติทางไซเบอร์",
     category: "นโยบายและมาตรฐาน",
     fileUrl: "/documents/cybersecurity-pdpa-guideline.pdf",
-    fileSize: "PDF ตัวอย่าง",
     publishedAt: "2026-11-24",
     publishedAtLabel: "24 พ.ย. 2569",
     tags: ["Cybersecurity", "PDPA", "ความปลอดภัยข้อมูล", "นโยบาย", "PDF"],
@@ -75,7 +71,6 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
       "แบบคำขอเปิดบัญชี ปรับสิทธิ์ระบบ HIS, Wi-Fi ภายใน และอีเมลหน่วยงาน",
     category: "แบบฟอร์ม",
     fileUrl: "/documents/his-access-request-form.pdf",
-    fileSize: "PDF ตัวอย่าง",
     publishedAt: "2026-10-18",
     publishedAtLabel: "18 ต.ค. 2569",
     tags: ["HIS", "แบบฟอร์ม", "ขอเปิดสิทธิ์", "เครือข่าย", "PDF"],
@@ -88,7 +83,6 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
       "ภาพรวมแผนยกระดับเครือข่าย 10 Gbps ระบบ Smart Cancer Service และความปลอดภัยไซเบอร์",
     category: "รายงานและแผนงาน",
     fileUrl: "/documents/digital-health-plan-2569.pdf",
-    fileSize: "PDF ตัวอย่าง",
     publishedAt: "2026-10-01",
     publishedAtLabel: "1 ต.ค. 2569",
     tags: ["แผนพัฒนา", "ดิจิทัลการแพทย์", "โครงสร้างพื้นฐาน", "2569", "PDF"],

@@ -408,6 +408,16 @@ html.dark :focus-visible {
   outline-color: #ff9f1c;
 }
 
+/* ซ่อน scrollbar สำหรับแถบสไลเดอร์แนวนอนแบบเรียบ */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* เคารพการตั้งค่าลดการเคลื่อนไหวของผู้ใช้งาน (Accessibility) */
 @media (prefers-reduced-motion: reduce) {
   html {

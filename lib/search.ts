@@ -214,7 +214,6 @@ function buildSearchIndex(): readonly SearchDocument[] {
           docItem.description,
           docItem.category,
           docItem.publishedAtLabel,
-          docItem.fileSize,
           "เอกสารเผยแพร่ ดาวน์โหลด คู่มือ PDF",
           ...docItem.tags,
         ].join(" ")

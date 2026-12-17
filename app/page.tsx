@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { getFeaturedNews } from "@/data/news";
-import { getFeaturedPortfolio } from "@/data/portfolio";
+import { getAllNews } from "@/data/news";
+import { getAllPortfolio } from "@/data/portfolio";
 import { getAllDocuments } from "@/data/documents";
 import { USER_MANUALS } from "@/data/manuals";
 import { SERVICE_REQUEST_FORMS } from "@/data/service-forms";
@@ -18,8 +18,8 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
 export default function HomePage() {
-  const featuredNews = getFeaturedNews(3);
-  const featuredPortfolio = getFeaturedPortfolio(3);
+  const allNews = getAllNews();
+  const allPortfolio = getAllPortfolio();
   const publicDocuments = getAllDocuments();
 
   const homeJumpItems: readonly SectionJumpItem[] = [
@@ -90,7 +90,7 @@ export default function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={80}>
-          <NewsBoard items={featuredNews} />
+          <NewsBoard items={allNews} layout="slider" />
         </ScrollReveal>
       </section>
 
@@ -128,7 +128,7 @@ export default function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={80}>
-          <PortfolioBoard items={featuredPortfolio} />
+          <PortfolioBoard items={allPortfolio} layout="slider" />
         </ScrollReveal>
       </section>
 
