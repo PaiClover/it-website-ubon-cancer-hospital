@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
@@ -15,10 +15,32 @@ function isActiveRoute(pathname: string | null, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function subscribeWindowScroll(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+}
+
+function getScrolledSnapshot(): boolean {
+  return window.scrollY > 36;
+}
+
+function getServerScrolledSnapshot(): boolean {
+  return false;
+}
+
 export function NavbarClient() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const isScrolled = useSyncExternalStore(
+    subscribeWindowScroll,
+    getScrolledSnapshot,
+    getServerScrolledSnapshot
+  );
+
+  const isHome = pathname === "/";
+  const isTransparent = isHome && !isScrolled && !mobileMenuOpen;
 
   // ปิดเมนูมือถือและหน้าต่างค้นหาอัตโนมัติเมื่อซ่อนหน้าภายใต้ Next.js 16 Activity
   useLayoutEffect(() => {
@@ -46,7 +68,15 @@ export function NavbarClient() {
 
   return (
     <>
-      <header className="sticky top-0 z-[42] w-full border-b border-slate-200 bg-canvas/95 backdrop-blur-sm transition-colors dark:border-dark-border dark:bg-dark-canvas/95">
+      <header
+        className={`${
+          isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
+        } z-[42] w-full border-b transition-colors duration-300 ${
+          isTransparent
+            ? "border-transparent bg-transparent"
+            : "border-slate-200 bg-canvas/95 backdrop-blur-sm dark:border-dark-border dark:bg-dark-canvas/95"
+        }`}
+      >
         {/* แถบเมนูนำทางหลักสไตล์หัวหนังสือนิตยสาร */}
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:px-8">
           <Link
@@ -54,7 +84,7 @@ export function NavbarClient() {
             className="group min-w-0 shrink lg:shrink-0"
             onNavigate={() => setMobileMenuOpen(false)}
           >
-            <ItLogo size="md" priority compactOnMobile />
+            <ItLogo size="md" priority compactOnMobile inverted={isTransparent} />
           </Link>
 
           {/* เมนูหลักบน Desktop */}
@@ -70,9 +100,13 @@ export function NavbarClient() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`relative whitespace-nowrap py-2 text-sm tracking-wide transition-colors ${
-                    active
-                      ? "font-bold text-medical-600 dark:text-medical-300"
-                      : "font-medium text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
+                    isTransparent
+                      ? active
+                        ? "font-bold text-white"
+                        : "font-medium text-white/85 hover:text-white"
+                      : active
+                        ? "font-bold text-medical-600 dark:text-medical-300"
+                        : "font-medium text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -97,16 +131,30 @@ export function NavbarClient() {
               }}
               title="ค้นหาข้อมูลในเว็บไซต์ (Ctrl+K)"
               aria-label="เปิดหน้าต่างค้นหาข้อมูลในเว็บไซต์ (Ctrl+K)"
-              className="inline-flex h-9 items-center gap-2 border-b border-transparent py-1 text-sm text-slate-600 transition-colors hover:border-medical-600 hover:text-navy-900 sm:h-10 sm:border-slate-300 dark:text-slate-300 dark:sm:border-dark-border dark:hover:border-medical-300 dark:hover:text-white"
+              className={`inline-flex h-9 items-center gap-2 border-b border-transparent py-1 text-sm transition-colors sm:h-10 ${
+                isTransparent
+                  ? "text-white/90 hover:border-amber-glow-500 hover:text-white sm:border-white/35"
+                  : "text-slate-600 hover:border-medical-600 hover:text-navy-900 sm:border-slate-300 dark:text-slate-300 dark:sm:border-dark-border dark:hover:border-medical-300 dark:hover:text-white"
+              }`}
             >
-              <SearchIcon className="h-4 w-4 shrink-0 text-medical-600 dark:text-medical-400" />
+              <SearchIcon
+                className={`h-4 w-4 shrink-0 ${
+                  isTransparent
+                    ? "text-amber-glow-500"
+                    : "text-medical-600 dark:text-medical-400"
+                }`}
+              />
               <span className="hidden whitespace-nowrap sm:inline">ค้นหา</span>
-              <span className="hidden font-mono text-[11px] text-slate-400 md:inline">
+              <span
+                className={`hidden font-mono text-[11px] md:inline ${
+                  isTransparent ? "text-white/65" : "text-slate-400"
+                }`}
+              >
                 ⌘K
               </span>
             </button>
 
-            <ThemeToggle />
+            <ThemeToggle inverted={isTransparent} />
 
             <button
               type="button"
@@ -114,7 +162,11 @@ export function NavbarClient() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? "ปิดเมนูนำทาง" : "เปิดเมนูนำทาง"}
-              className="inline-flex h-9 w-9 items-center justify-center text-navy-900 transition-colors hover:text-medical-600 sm:h-10 sm:w-10 lg:hidden dark:text-slate-200 dark:hover:text-medical-300"
+              className={`inline-flex h-9 w-9 items-center justify-center transition-colors sm:h-10 sm:w-10 lg:hidden ${
+                isTransparent
+                  ? "text-white hover:text-amber-glow-500"
+                  : "text-navy-900 hover:text-medical-600 dark:text-slate-200 dark:hover:text-medical-300"
+              }`}
             >
               {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
             </button>

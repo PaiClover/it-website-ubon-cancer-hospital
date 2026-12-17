@@ -38,9 +38,14 @@ function getServerThemeSnapshot(): undefined {
 interface ThemeToggleProps {
   /** แสดงข้อความกำกับข้างไอคอน (ใช้ในเมนูมือถือ) */
   showLabel?: boolean;
+  /** ใช้สีขาวเมื่ออยู่บน Navbar โปร่งใสเหนือภาพ Hero */
+  inverted?: boolean;
 }
 
-export function ThemeToggle({ showLabel = false }: ThemeToggleProps) {
+export function ThemeToggle({
+  showLabel = false,
+  inverted = false,
+}: ThemeToggleProps) {
   const theme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
@@ -83,14 +88,22 @@ export function ThemeToggle({ showLabel = false }: ThemeToggleProps) {
       aria-label={label}
       aria-pressed={isDark}
       title={label}
-      className="group inline-flex h-9 w-9 shrink-0 items-center justify-center text-slate-600 transition-colors hover:text-medical-600 sm:h-10 sm:w-10 dark:text-slate-300 dark:hover:text-medical-300"
+      className={`group inline-flex h-9 w-9 shrink-0 items-center justify-center transition-colors sm:h-10 sm:w-10 ${
+        inverted
+          ? "text-white/90 hover:text-amber-glow-500"
+          : "text-slate-600 hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
+      }`}
     >
       {theme === undefined ? (
         <MoonIcon className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
       ) : isDark ? (
         <SunIcon className="h-4 w-4 text-amber-400 transition-transform duration-300 group-hover:rotate-45" />
       ) : (
-        <MoonIcon className="h-4 w-4 text-navy-900 transition-transform duration-300 group-hover:-rotate-12" />
+        <MoonIcon
+          className={`h-4 w-4 transition-transform duration-300 group-hover:-rotate-12 ${
+            inverted ? "text-white" : "text-navy-900"
+          }`}
+        />
       )}
     </button>
   );

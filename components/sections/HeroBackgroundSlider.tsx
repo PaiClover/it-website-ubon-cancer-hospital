@@ -67,7 +67,7 @@ export function HeroBackgroundSlider({
   return (
     <section
       aria-label="ส่วนเปิดตัวเว็บไซต์งานเทคโนโลยีสารสนเทศ"
-      className="relative flex min-h-[calc(100svh-65px)] flex-col justify-between overflow-hidden border-b border-slate-200 bg-navy-900 text-white sm:min-h-[calc(100svh-73px)] dark:border-dark-border dark:bg-black"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-slate-200 bg-navy-900 pt-16 text-white sm:pt-[72px] dark:border-dark-border dark:bg-black"
     >
       {/* 1. เลเยอร์ภาพสไลด์เต็มหน้าจอแบบ Crossfade นุ่มนวล */}
       {slideCount > 0 && (
