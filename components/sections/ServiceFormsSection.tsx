@@ -3,6 +3,7 @@ import {
   type ServiceFormIconKey,
 } from "@/data/service-forms";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { EditorialSlider } from "@/components/ui/EditorialSlider";
 import {
   CloudIcon,
   ExternalLinkIcon,
@@ -70,9 +71,9 @@ export function ServiceFormsSection() {
         </div>
       </ScrollReveal>
 
-      {/* สารบัญแบบฟอร์มทั้ง 5 รายการ คั่นด้วยเส้นแนวนอนบาง */}
+      {/* สไลเดอร์แบบฟอร์มทั้ง 5 รายการ แบบเรียบ ไร้การ์ด คั่นด้วยเส้นแนวนอนบาง */}
       <ScrollReveal delayMs={70}>
-        <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
+        <EditorialSlider ariaLabel="สไลเดอร์แบบฟอร์มขอใช้บริการระบบสารสนเทศ">
           {SERVICE_REQUEST_FORMS.map((form, index) => (
             <a
               key={form.id}
@@ -80,34 +81,37 @@ export function ServiceFormsSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`เปิดแบบฟอร์มขอใช้บริการ ${form.title} (เปิดในแท็บใหม่)`}
-              className="group grid grid-cols-1 gap-3 py-6 transition-colors lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-7"
+              className="group flex h-full flex-col justify-between border-y border-slate-200 py-6 transition-colors dark:border-dark-border"
             >
-              {/* ลำดับและไอคอนไร้กรอบ */}
-              <div className="flex items-center gap-4 lg:col-span-2">
-                <span className="font-mono text-sm font-bold text-amber-glow-300 dark:text-amber-glow-500">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className={ICON_COLOR_MAP[form.icon]}>
-                  <ServiceFormIcon icon={form.icon} />
-                </span>
-                <span className="font-mono text-[11px] tracking-wider text-slate-400">
-                  {form.code}
-                </span>
-              </div>
+              <div>
+                {/* ลำดับ ไอคอนไร้กรอบ และรหัสแบบฟอร์ม */}
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-sm font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className={ICON_COLOR_MAP[form.icon]}>
+                      <ServiceFormIcon icon={form.icon} />
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] tracking-wider text-slate-400">
+                    {form.code}
+                  </span>
+                </div>
 
-              {/* ชื่อบริการและคำอธิบาย */}
-              <div className="min-w-0 lg:col-span-7">
-                <h3 className="text-lg font-bold tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                {/* ชื่อบริการและคำอธิบาย */}
+                <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
                   {form.title}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {form.description}
                 </p>
               </div>
 
-              {/* ลิงก์เปิดแบบฟอร์ม */}
-              <div className="flex items-center justify-between gap-4 lg:col-span-3 lg:justify-end">
-                <span className="font-mono text-[11px] text-slate-400 lg:hidden">
+              {/* แถบลิงก์เปิดแบบฟอร์มด้านล่าง */}
+              <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-4 dark:border-dark-border">
+                <span className="font-mono text-[11px] text-slate-400">
                   Google Forms
                 </span>
                 <span className="inline-flex items-center gap-1.5 border-b border-navy-900/40 pb-0.5 text-xs font-bold text-navy-900 transition-colors group-hover:border-medical-600 group-hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-100 dark:group-hover:border-medical-300 dark:group-hover:text-medical-300">
@@ -117,7 +121,7 @@ export function ServiceFormsSection() {
               </div>
             </a>
           ))}
-        </div>
+        </EditorialSlider>
       </ScrollReveal>
     </section>
   );

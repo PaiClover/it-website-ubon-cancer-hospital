@@ -6,6 +6,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/Icons";
@@ -15,9 +16,13 @@ interface EditorialSliderProps {
   ariaLabel: string;
 }
 
+const DRAG_THRESHOLD_PX = 5;
+const QUICK_SWIPE_PX = 25;
+const QUICK_FLICK_VELOCITY = 0.22; // px/ms
+
 /**
  * แถบสไลเดอร์เลื่อนซ้าย–ขวาแบบเรียบ ไร้การ์ด ไร้กรอบ และไร้เงา
- * รองรับปุ่มลูกศรซ้าย–ขวา การปัดนิ้วบนมือถือ (CSS Scroll Snap) และตัวบอกตำแหน่งแบบเส้นบาง
+ * รองรับคลิกลากปัดซ้าย–ขวาด้วยเมาส์พร้อมแรงเหวี่ยงลื่นไหล, ปุ่มลูกศรซ้าย–ขวา และปัดนิ้วบนมือถือ
  */
 export function EditorialSlider({
   children,
@@ -31,6 +36,18 @@ export function EditorialSlider({
   const [canNext, setCanNext] = useState(total > 1);
   const [activeStep, setActiveStep] = useState(0);
   const [stepCount, setStepCount] = useState(total);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const suppressClickRef = useRef(false);
+  const glideRafRef = useRef<number | null>(null);
+  const cleanupDragListenersRef = useRef<(() => void) | null>(null);
+
+  const stopGlide = useCallback(() => {
+    if (glideRafRef.current !== null) {
+      window.cancelAnimationFrame(glideRafRef.current);
+      glideRafRef.current = null;
+    }
+  }, []);
 
   const getStepWidth = useCallback(() => {
     const track = trackRef.current;
@@ -71,49 +88,235 @@ export function EditorialSlider({
     }
   }, [getStepWidth, total]);
 
+  /** เลื่อนแบบ Ease-Out นุ่มนวลด้วย requestAnimationFrame แล้วคืนค่า scroll-snap เมื่อจบ */
+  const animateScrollTo = useCallback(
+    (targetLeft: number, durationMs = 340) => {
+      const track = trackRef.current;
+      if (!track) return;
+
+      stopGlide();
+
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const clampedTarget = Math.min(Math.max(0, targetLeft), maxScroll);
+      const startLeft = track.scrollLeft;
+      const distance = clampedTarget - startLeft;
+
+      if (Math.abs(distance) < 1) {
+        track.scrollLeft = clampedTarget;
+        track.style.scrollSnapType = "";
+        syncScrollState();
+        return;
+      }
+
+      const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReducedMotion) {
+        track.scrollLeft = clampedTarget;
+        track.style.scrollSnapType = "";
+        syncScrollState();
+        return;
+      }
+
+      track.style.scrollSnapType = "none";
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+        // Cubic ease-out
+        const eased = 1 - Math.pow(1 - progress, 3);
+        track.scrollLeft = startLeft + distance * eased;
+
+        if (progress < 1) {
+          glideRafRef.current = window.requestAnimationFrame(tick);
+        } else {
+          glideRafRef.current = null;
+          track.scrollLeft = clampedTarget;
+          track.style.scrollSnapType = "";
+          syncScrollState();
+        }
+      };
+
+      glideRafRef.current = window.requestAnimationFrame(tick);
+    },
+    [stopGlide, syncScrollState]
+  );
+
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
     const rafId = window.requestAnimationFrame(syncScrollState);
-
     const handleResize = () => syncScrollState();
     window.addEventListener("resize", handleResize);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
+      stopGlide();
+      cleanupDragListenersRef.current?.();
     };
-  }, [syncScrollState]);
+  }, [syncScrollState, stopGlide]);
+
+  const getTargetLeft = useCallback((index: number) => {
+    const track = trackRef.current;
+    if (!track || track.children.length === 0) return 0;
+    const first = track.children[0] as HTMLElement;
+    const target = track.children[index] as HTMLElement | undefined;
+    if (!target) return 0;
+    return Math.max(0, target.offsetLeft - first.offsetLeft);
+  }, []);
+
+  const scrollToStep = useCallback(
+    (index: number) => {
+      animateScrollTo(getTargetLeft(index), 320);
+    },
+    [animateScrollTo, getTargetLeft]
+  );
 
   const scrollByStep = (direction: -1 | 1) => {
     const track = trackRef.current;
     if (!track) return;
     const step = getStepWidth();
-    track.scrollBy({
-      left: direction * step,
-      behavior: "smooth",
-    });
+    if (step <= 0) return;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const maxIndex = Math.min(
+      Math.max(0, Math.round(maxScroll / step)),
+      Math.max(0, total - 1)
+    );
+    const nextIndex = Math.min(
+      Math.max(activeStep + direction, 0),
+      maxIndex
+    );
+    scrollToStep(nextIndex);
   };
 
-  const scrollToStep = (index: number) => {
+  const handleMouseDown = (event: ReactMouseEvent<HTMLDivElement>) => {
+    // ทำงานเฉพาะคลิกซ้าย และไม่ขวางการกดปุ่มภายใน (เช่น ปุ่มพรีวิวข่าว)
+    if (event.button !== 0) return;
+    const targetEl = event.target as HTMLElement | null;
+    if (targetEl?.closest("button")) return;
+
     const track = trackRef.current;
     if (!track) return;
-    const target = track.children[index] as HTMLElement | undefined;
-    if (!target) return;
-    track.scrollTo({
-      left: target.offsetLeft,
-      behavior: "smooth",
-    });
+
+    // หยุดการลากลิงก์/รูปภาพของเบราว์เซอร์และปลด scroll-snap ทันทีเพื่อไม่ให้ดึงกลับระหว่างลาก
+    event.preventDefault();
+    stopGlide();
+    track.style.scrollSnapType = "none";
+
+    const startX = event.clientX;
+    const startScrollLeft = track.scrollLeft;
+    let lastX = startX;
+    let lastTime = performance.now();
+    let velocityX = 0; // px/ms (บวก = ปัดขวา, ลบ = ปัดซ้าย)
+    let didDrag = false;
+
+    const handleWindowMouseMove = (moveEvent: MouseEvent) => {
+      const dx = moveEvent.clientX - startX;
+      const now = performance.now();
+      const dt = Math.max(1, now - lastTime);
+
+      // คำนวณความเร็วการปัดแบบ smoothed เพื่อรับแรงเหวี่ยงได้อย่างเป็นธรรมชาติ
+      const instantVelocity = (moveEvent.clientX - lastX) / dt;
+      velocityX = velocityX * 0.55 + instantVelocity * 0.45;
+      lastX = moveEvent.clientX;
+      lastTime = now;
+
+      if (!didDrag && Math.abs(dx) >= DRAG_THRESHOLD_PX) {
+        didDrag = true;
+        setIsDragging(true);
+      }
+
+      if (didDrag) {
+        track.scrollLeft = startScrollLeft - dx;
+      }
+    };
+
+    const cleanup = () => {
+      window.removeEventListener("mousemove", handleWindowMouseMove);
+      window.removeEventListener("mouseup", handleWindowMouseUp);
+      window.removeEventListener("blur", handleWindowMouseUp);
+      cleanupDragListenersRef.current = null;
+    };
+
+    const handleWindowMouseUp = (upEvent?: MouseEvent | FocusEvent) => {
+      cleanup();
+      setIsDragging(false);
+
+      if (!didDrag) {
+        track.style.scrollSnapType = "";
+        return;
+      }
+
+      // ป้องกันการลั่นคลิกลิงก์ทันทีหลังปล่อยเมาส์จากการปัด
+      suppressClickRef.current = true;
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 60);
+
+      const endX =
+        upEvent && "clientX" in upEvent ? upEvent.clientX : lastX;
+      const dx = endX - startX;
+
+      const step = getStepWidth();
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+
+      if (step > 0 && maxScroll > 0) {
+        const maxIndex = Math.min(
+          Math.max(0, Math.round(maxScroll / step)),
+          Math.max(0, total - 1)
+        );
+        const startIndex = Math.round(startScrollLeft / step);
+        const projectedLeft = track.scrollLeft - velocityX * 150;
+        let targetIndex = Math.round(projectedLeft / step);
+
+        // หากปัดเมาส์เร็วหรือลากเกินระยะขั้นต่ำ ให้เลื่อนไปยังรายการถัดไป/ก่อนหน้าทันที
+        if (
+          targetIndex === startIndex &&
+          (Math.abs(dx) >= QUICK_SWIPE_PX ||
+            Math.abs(velocityX) >= QUICK_FLICK_VELOCITY)
+        ) {
+          targetIndex = startIndex + (dx < 0 ? 1 : -1);
+        }
+
+        const clampedIndex = Math.min(Math.max(targetIndex, 0), maxIndex);
+        animateScrollTo(getTargetLeft(clampedIndex), 320);
+      } else {
+        track.style.scrollSnapType = "";
+      }
+    };
+
+    cleanupDragListenersRef.current = cleanup;
+    window.addEventListener("mousemove", handleWindowMouseMove);
+    window.addEventListener("mouseup", handleWindowMouseUp);
+    window.addEventListener("blur", handleWindowMouseUp);
+  };
+
+  const handleClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (suppressClickRef.current) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClickRef.current = false;
+    }
   };
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={ariaLabel}>
-      {/* แถบรายการเลื่อนแนวนอนไร้กรอบการ์ด */}
+      {/* แถบรายการเลื่อนแนวนอนไร้กรอบการ์ด รองรับคลิกลากปัดซ้าย–ขวาด้วยเมาส์ */}
       <div
         ref={trackRef}
         onScroll={syncScrollState}
-        className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 md:gap-10"
+        onMouseDown={handleMouseDown}
+        onClickCapture={handleClickCapture}
+        onDragStart={(event) => event.preventDefault()}
+        className={`no-scrollbar relative flex gap-6 overflow-x-auto pb-2 md:gap-10 ${
+          isDragging
+            ? "cursor-grabbing select-none"
+            : "snap-x snap-mandatory md:cursor-grab"
+        }`}
       >
         {items.map((child, idx) => (
           <div

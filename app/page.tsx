@@ -13,7 +13,6 @@ import { NewsBoard } from "@/components/news/NewsBoard";
 import { PortfolioBoard } from "@/components/portfolio/PortfolioBoard";
 import { DocumentsBoard } from "@/components/documents/DocumentsBoard";
 import { ServiceFormsSection } from "@/components/sections/ServiceFormsSection";
-import { VisitorStatsSection } from "@/components/analytics/VisitorStatsSection";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
@@ -40,8 +39,6 @@ export default function HomePage() {
       label: "คู่มือการใช้งาน",
       badge: String(USER_MANUALS.length),
     },
-    { id: "home-stats", label: "สถิติการเข้าชม" },
-    { id: "home-contact", label: "ติดต่อหน่วยงาน" },
   ];
 
   return (
@@ -166,7 +163,12 @@ export default function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={80}>
-          <DocumentsBoard items={publicDocuments} showFilters />
+          <DocumentsBoard
+            items={publicDocuments}
+            showFilters
+            layout="slider"
+            sliderAriaLabel="สไลเดอร์เอกสารเผยแพร่"
+          />
         </ScrollReveal>
       </section>
 
@@ -207,52 +209,12 @@ export default function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={80}>
-          <DocumentsBoard items={USER_MANUALS} showFilters={false} />
-        </ScrollReveal>
-      </section>
-
-      {/* 06 · สถิติการเข้าชมเว็บไซต์ */}
-      <VisitorStatsSection />
-
-      {/* 07 · ส่วนติดต่อหน่วยงานและแผนผังเว็บไซต์แบบเปิดโปร่ง */}
-      <section
-        id="home-contact"
-        aria-labelledby="home-contact-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
-      >
-        <ScrollReveal>
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                07 — Contact &amp; Directory
-              </p>
-              <h2
-                id="home-contact-heading"
-                className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
-              >
-                ติดต่องานเทคโนโลยีสารสนเทศ
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                สอบถามข้อมูลระบบสารสนเทศ ดูแผนที่ตั้งโรงพยาบาล หรือสำรวจหน้าทั้งหมดในเว็บไซต์
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 border-b-2 border-medical-600 pb-1.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
-              >
-                <span>ข้อมูลติดต่อ &amp; แผนที่</span>
-                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/sitemap"
-                className="border-b border-slate-400 pb-1.5 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-dark-border dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
-              >
-                แผนผังเว็บไซต์ (Sitemap)
-              </Link>
-            </div>
-          </div>
+          <DocumentsBoard
+            items={USER_MANUALS}
+            showFilters={false}
+            layout="slider"
+            sliderAriaLabel="สไลเดอร์คู่มือการใช้งาน"
+          />
         </ScrollReveal>
       </section>
     </div>

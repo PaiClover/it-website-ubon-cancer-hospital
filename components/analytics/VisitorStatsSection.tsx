@@ -3,30 +3,27 @@
 import { useEffect, useState } from "react";
 import type { VisitorStatsPayload } from "@/lib/visitor-stats";
 import { STATS_UPDATED_EVENT } from "@/components/analytics/VisitorTracker";
-import { CookieSettingsButton } from "@/components/privacy/CookieSettingsButton";
 import { AnimatedNumber } from "@/components/motion/AnimatedNumber";
-import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { CheckCircleIcon } from "@/components/ui/Icons";
 
 interface MetricConfig {
   key: keyof Pick<
     VisitorStatsPayload,
-    "today" | "yesterday" | "thisWeek" | "thisYear" | "total"
+    "today" | "yesterday" | "last7Days" | "lastMonth" | "thisYear" | "total"
   >;
   label: string;
-  sublabel: string;
   emphasis?: boolean;
 }
 
 const METRICS: readonly MetricConfig[] = [
-  { key: "today", label: "วันนี้", sublabel: "Today" },
-  { key: "yesterday", label: "เมื่อวาน", sublabel: "Yesterday" },
-  { key: "thisWeek", label: "สัปดาห์นี้", sublabel: "This Week" },
-  { key: "thisYear", label: "ปีนี้", sublabel: "This Year" },
+  { key: "today", label: "วันนี้" },
+  { key: "yesterday", label: "เมื่อวาน" },
+  { key: "last7Days", label: "7 วันล่าสุด" },
+  { key: "lastMonth", label: "เดือนที่แล้ว" },
+  { key: "thisYear", label: "ปีนี้" },
   {
     key: "total",
     label: "ผู้เข้าชมทั้งหมด",
-    sublabel: "All-Time Visits",
     emphasis: true,
   },
 ] as const;
@@ -69,98 +66,73 @@ export function VisitorStatsSection() {
   }, []);
 
   return (
-    <section
-      id="home-stats"
-      aria-labelledby="visitor-stats-heading"
-      className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+    <div
+      aria-labelledby="footer-visitor-stats-heading"
+      className="border-t border-slate-200 pt-4 dark:border-dark-border"
     >
-      <ScrollReveal>
-        {/* ส่วนหัวสถิติ */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              06 — Visitor Analytics
-            </p>
-            <h2
-              id="visitor-stats-heading"
-              className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
-            >
-              สถิติการเข้าชมเว็บไซต์
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
-              จำนวนผู้เข้าชมเว็บไซต์ (นับเฉพาะการเข้าชมครั้งแรก)
-            </p>
-          </div>
+      {/* ส่วนหัวสถิติการเข้าชมใน Footer */}
+      <div className="flex items-center justify-between gap-3">
+        <h2
+          id="footer-visitor-stats-heading"
+          className="text-xs font-bold tracking-wide text-navy-900 dark:text-slate-100"
+        >
+          สถิติการเข้าชมเว็บไซต์
+        </h2>
 
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-500 dark:text-slate-400">
-            <span
-              className={`animate-pulse-soft h-1.5 w-1.5 rounded-full ${
-                stats?.mode === "upstash"
-                  ? "bg-emerald-600 dark:bg-emerald-400"
-                  : "bg-medical-500"
-              }`}
-            />
-            <span>{stats?.mode === "upstash" ? "ข้อมูลจริง" : "โหมดทดสอบ"}</span>
-          </div>
+        <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+          <span
+            className={`animate-pulse-soft h-1.5 w-1.5 rounded-full ${
+              stats?.mode === "upstash"
+                ? "bg-emerald-600 dark:bg-emerald-400"
+                : "bg-medical-500"
+            }`}
+          />
+          <span>{stats?.mode === "upstash" ? "ข้อมูลจริง" : "โหมดทดสอบ"}</span>
         </div>
+      </div>
 
-        {/* ตัวเลขสถิติ 5 ช่วงเวลาจัดวางแบบตารางตัวอักษรนิตยสาร (ไร้การ์ดและกล่อง) */}
-        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 border-y border-slate-200 py-10 sm:grid-cols-3 lg:grid-cols-5 dark:border-dark-border">
-          {METRICS.map((metric) => {
-            const value = stats ? stats[metric.key] : null;
-            return (
-              <div
-                key={metric.key}
-                className={metric.emphasis ? "col-span-2 sm:col-span-1" : ""}
+      {/* ตัวเลขสถิติ 6 ช่วงเวลาแบบมินิมอลไร้การ์ด (2x3 บนมือถือ/แท็บเล็ต, 3x2 บนจอใหญ่) */}
+      <dl className="mt-3.5 grid grid-cols-2 gap-x-5 gap-y-3.5 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
+        {METRICS.map((metric) => {
+          const value = stats ? stats[metric.key] : null;
+          return (
+            <div key={metric.key}>
+              <dt
+                className={`text-[11px] ${
+                  metric.emphasis
+                    ? "font-semibold text-medical-600 dark:text-medical-300"
+                    : "font-medium text-slate-500 dark:text-slate-400"
+                }`}
               >
-                <dt
-                  className={`text-xs font-semibold tracking-wide ${
-                    metric.emphasis
-                      ? "text-medical-600 dark:text-medical-300"
-                      : "text-slate-500 dark:text-slate-400"
-                  }`}
-                >
-                  {metric.label}
-                </dt>
-                <dd
-                  className={`mt-3 font-mono text-3xl font-bold tabular-nums tracking-tight sm:text-4xl ${
-                    metric.emphasis
-                      ? "text-medical-600 dark:text-medical-300"
-                      : "text-navy-900 dark:text-slate-100"
-                  }`}
-                >
-                  {value !== null ? (
-                    <AnimatedNumber value={value} />
-                  ) : (
-                    <span
-                      aria-label="กำลังโหลดข้อมูลสถิติ"
-                      className="inline-block h-8 w-20 animate-pulse bg-slate-200 align-middle dark:bg-dark-elevated"
-                    />
-                  )}
-                </dd>
-                <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
-                  {metric.sublabel}
-                </p>
-              </div>
-            );
-          })}
-        </dl>
+                {metric.label}
+              </dt>
+              <dd
+                className={`mt-0.5 font-mono text-base font-bold tabular-nums tracking-tight sm:text-lg ${
+                  metric.emphasis
+                    ? "text-medical-600 dark:text-medical-300"
+                    : "text-navy-900 dark:text-slate-100"
+                }`}
+              >
+                {value !== null ? (
+                  <AnimatedNumber value={value} />
+                ) : (
+                  <span
+                    aria-label="กำลังโหลดข้อมูลสถิติ"
+                    className="inline-block h-5 w-12 animate-pulse bg-slate-300/60 align-middle dark:bg-white/10"
+                  />
+                )}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
 
-        {/* แถบหมายเหตุด้านความเป็นส่วนตัว */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-slate-500 sm:flex-row sm:items-center dark:text-slate-400">
-          <div className="flex items-center gap-2">
-            {justCounted && (
-              <CheckCircleIcon className="h-4 w-4 shrink-0 text-medical-600 dark:text-medical-400" />
-            )}
-            <span>
-              {justCounted
-                ? "บันทึกการเข้าชมครั้งแรกแล้ว (รีเฟรชจะไม่นับซ้ำ)"
-                : "นับเฉพาะการเข้าชมครั้งแรกตามความยินยอมคุกกี้ (PDPA)"}
-            </span>
-          </div>
-          <CookieSettingsButton variant="inline" />
-        </div>
-      </ScrollReveal>
-    </section>
+      {justCounted && (
+        <p className="mt-3 flex items-center gap-1.5 text-[11px] text-medical-600 dark:text-medical-300">
+          <CheckCircleIcon className="h-3.5 w-3.5 shrink-0" />
+          <span>บันทึกการเข้าชมครั้งแรกแล้ว</span>
+        </p>
+      )}
+    </div>
   );
 }

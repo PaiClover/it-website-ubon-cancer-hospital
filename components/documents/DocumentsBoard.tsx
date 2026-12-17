@@ -9,6 +9,7 @@ import {
   type DocumentCategory,
   type PublicDocument,
 } from "@/data/documents";
+import { EditorialSlider } from "@/components/ui/EditorialSlider";
 import {
   CloseIcon,
   DownloadIcon,
@@ -19,11 +20,17 @@ import {
 interface DocumentsBoardProps {
   items: readonly PublicDocument[];
   showFilters?: boolean;
+  /** รูปแบบการจัดวาง: แถวรายการแนวตั้ง (list) หรือสไลเดอร์เลื่อนซ้าย-ขวา (slider) */
+  layout?: "list" | "slider";
+  /** คำอธิบายสำหรับโปรแกรมอ่านหน้าจอเมื่อแสดงแบบสไลเดอร์ */
+  sliderAriaLabel?: string;
 }
 
 export function DocumentsBoard({
   items,
   showFilters = true,
+  layout = "list",
+  sliderAriaLabel = "สไลเดอร์เอกสารเผยแพร่",
 }: DocumentsBoardProps) {
   const [selectedCategory, setSelectedCategory] = useState<
     DocumentCategory | "ทั้งหมด"
@@ -107,11 +114,94 @@ export function DocumentsBoard({
         </div>
       )}
 
-      {/* ดัชนีรายการเอกสารแบบนิตยสาร คั่นแต่ละแถวด้วยเส้นแนวนอนบาง */}
+      {/* ดัชนีรายการเอกสารแบบนิตยสาร (เลือกแสดงแบบแถวรายการ หรือสไลเดอร์เลื่อนซ้าย–ขวา) */}
       {filteredItems.length === 0 ? (
         <p className="border-y border-slate-200 py-14 text-center text-sm text-slate-500 dark:border-dark-border dark:text-slate-400">
           ยังไม่มีเอกสารเผยแพร่ในหมวดหมู่นี้
         </p>
+      ) : layout === "slider" ? (
+        <EditorialSlider
+          key={selectedCategory}
+          ariaLabel={sliderAriaLabel}
+        >
+          {filteredItems.map((doc, index) => {
+            const format = getDocumentFormatInfo(doc.fileUrl);
+            const canPreview = format.previewMode !== "download";
+
+            return (
+              <article
+                key={doc.id}
+                className="group flex h-full flex-col justify-between border-y border-slate-200 py-6 dark:border-dark-border"
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-sm font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-navy-900 dark:text-slate-200">
+                        {format.label}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-slate-400">
+                      {doc.code}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-semibold text-medical-600 dark:text-medical-400">
+                      {doc.category}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={doc.publishedAt}>
+                      {doc.publishedAtLabel}
+                    </time>
+                  </div>
+
+                  <h3 className="mt-2.5 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                    {doc.title}
+                  </h3>
+
+                  <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {doc.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200/80 pt-4 dark:border-dark-border">
+                  {canPreview && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewDoc(doc)}
+                      className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                    >
+                      <EyeIcon className="h-3.5 w-3.5" />
+                      <span>เปิดดูเอกสาร</span>
+                    </button>
+                  )}
+
+                  <a
+                    href={doc.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 underline-offset-4 transition-colors hover:text-navy-900 hover:underline dark:text-slate-300 dark:hover:text-white"
+                  >
+                    <ExternalLinkIcon className="h-3.5 w-3.5" />
+                    <span>แท็บใหม่</span>
+                  </a>
+
+                  <a
+                    href={doc.fileUrl}
+                    download
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-100 dark:hover:text-medical-300"
+                  >
+                    <DownloadIcon className="h-3.5 w-3.5" />
+                    <span>ดาวน์โหลด</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </EditorialSlider>
       ) : (
         <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
           {filteredItems.map((doc, index) => {

@@ -3,13 +3,14 @@
  * - ไม่ใช้ฐานข้อมูลแบบดั้งเดิม (SQL/NoSQL)
  * - รองรับ Upstash Redis REST API (Free Tier บน Vercel Marketplace) เมื่อตั้งค่า Env Vars
  * - มีโหมดจำลองในหน่วยความจำ (Demo Store) อัตโนมัติสำหรับพัฒนาในเครื่องโดยไม่ต้องตั้งค่าเพิ่มเติม
- * - คำนวณช่วงเวลา วันนี้ / เมื่อวาน / สัปดาห์นี้ / ปีนี้ ตามเวลาประเทศไทย (Asia/Bangkok)
+ * - คำนวณช่วงเวลา วันนี้ / เมื่อวาน / 7 วันล่าสุด / เดือนที่แล้ว / ปีนี้ ตามเวลาประเทศไทย (Asia/Bangkok)
  */
 
 export interface VisitorStatsPayload {
   today: number;
   yesterday: number;
-  thisWeek: number;
+  last7Days: number;
+  lastMonth: number;
   thisYear: number;
   total: number;
   counted: boolean;
@@ -20,17 +21,27 @@ export interface VisitorStatsPayload {
 interface BangkokBuckets {
   todayKey: string;
   yesterdayKey: string;
-  weekKey: string;
+  last7DayKeys: readonly string[];
+  thisMonthKey: string;
+  lastMonthKey: string;
   yearKey: string;
 }
 
 const KEY_PREFIX = "ubch:it:stats";
+const DEMO_SCHEMA_VERSION = 2;
+const DEMO_LAST_7_DAY_DEFAULTS = [24, 138, 112, 96, 104, 89, 79] as const;
 
 function pad2(num: number): string {
   return String(num).padStart(2, "0");
 }
 
-/** คำนวณวัน-สัปดาห์-ปี ตามเขตเวลาประเทศไทย (Asia/Bangkok, UTC+7) */
+function formatUtcDateKey(date: Date): string {
+  return `${date.getUTCFullYear()}-${pad2(date.getUTCMonth() + 1)}-${pad2(
+    date.getUTCDate()
+  )}`;
+}
+
+/** คำนวณวัน-7 วันล่าสุด-เดือน-ปี ตามเขตเวลาประเทศไทย (Asia/Bangkok, UTC+7) */
 export function getBangkokDateBuckets(now: Date = new Date()): BangkokBuckets {
   const formatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Bangkok",
@@ -44,28 +55,23 @@ export function getBangkokDateBuckets(now: Date = new Date()): BangkokBuckets {
   const month = Number(parts.find((p) => p.type === "month")?.value ?? "1");
   const day = Number(parts.find((p) => p.type === "day")?.value ?? "1");
 
-  const todayUtc = new Date(Date.UTC(year, month - 1, day));
-  const yesterdayUtc = new Date(Date.UTC(year, month - 1, day - 1));
-
-  const todayKey = `${year}-${pad2(month)}-${pad2(day)}`;
-  const yesterdayKey = `${yesterdayUtc.getUTCFullYear()}-${pad2(
-    yesterdayUtc.getUTCMonth() + 1
-  )}-${pad2(yesterdayUtc.getUTCDate())}`;
-
-  // คำนวณ ISO Week (วันจันทร์–วันอาทิตย์) จากวันที่ในเขตเวลาไทย
-  const isoDate = new Date(todayUtc.getTime());
-  const dayOfWeek = isoDate.getUTCDay() || 7; // จันทร์=1 ... อาทิตย์=7
-  isoDate.setUTCDate(isoDate.getUTCDate() + 4 - dayOfWeek);
-  const isoYear = isoDate.getUTCFullYear();
-  const yearStart = new Date(Date.UTC(isoYear, 0, 1));
-  const isoWeek = Math.ceil(
-    ((isoDate.getTime() - yearStart.getTime()) / 86_400_000 + 1) / 7
+  // 7 วันล่าสุด (รวมวันนี้และย้อนหลังอีก 6 วัน)
+  const last7DayKeys = Array.from({ length: 7 }, (_, offset) =>
+    formatUtcDateKey(new Date(Date.UTC(year, month - 1, day - offset)))
   );
 
+  const thisMonthKey = `${year}-${pad2(month)}`;
+  const lastMonthUtc = new Date(Date.UTC(year, month - 2, 1));
+  const lastMonthKey = `${lastMonthUtc.getUTCFullYear()}-${pad2(
+    lastMonthUtc.getUTCMonth() + 1
+  )}`;
+
   return {
-    todayKey,
-    yesterdayKey,
-    weekKey: `${isoYear}-W${pad2(isoWeek)}`,
+    todayKey: last7DayKeys[0],
+    yesterdayKey: last7DayKeys[1],
+    last7DayKeys,
+    thisMonthKey,
+    lastMonthKey,
     yearKey: String(year),
   };
 }
@@ -113,6 +119,7 @@ function toSafeInt(value: number | string | null | undefined): number {
 interface DemoStatsStore {
   counters: Record<string, number>;
   initializedForDate?: string;
+  schemaVersion?: number;
 }
 
 const globalForDemoStats = globalThis as typeof globalThis & {
@@ -126,16 +133,32 @@ function getDemoStore(buckets: BangkokBuckets): DemoStatsStore {
 
   const store = globalForDemoStats.__ubchItDemoStats;
 
-  if (store.initializedForDate !== buckets.todayKey) {
-    store.counters[`day:${buckets.todayKey}`] ??= 24;
-    store.counters[`day:${buckets.yesterdayKey}`] ??= 138;
-    store.counters[`week:${buckets.weekKey}`] ??= 642;
+  if (
+    store.initializedForDate !== buckets.todayKey ||
+    store.schemaVersion !== DEMO_SCHEMA_VERSION
+  ) {
+    buckets.last7DayKeys.forEach((key, idx) => {
+      store.counters[`day:${key}`] ??= DEMO_LAST_7_DAY_DEFAULTS[idx] ?? 0;
+    });
+    store.counters[`month:${buckets.thisMonthKey}`] ??= 1560;
+    store.counters[`month:${buckets.lastMonthKey}`] ??= 2840;
     store.counters[`year:${buckets.yearKey}`] ??= 14820;
     store.counters["total"] ??= 32540;
     store.initializedForDate = buckets.todayKey;
+    store.schemaVersion = DEMO_SCHEMA_VERSION;
   }
 
   return store;
+}
+
+function sumDemoLast7Days(
+  store: DemoStatsStore,
+  buckets: BangkokBuckets
+): number {
+  return buckets.last7DayKeys.reduce(
+    (sum, key) => sum + (store.counters[`day:${key}`] ?? 0),
+    0
+  );
 }
 
 /** อ่านสถิติการเข้าชมปัจจุบันโดยไม่เพิ่มยอด */
@@ -145,20 +168,29 @@ export async function readVisitorStats(): Promise<VisitorStatsPayload> {
 
   if (upstash) {
     try {
+      const dayCommands = buckets.last7DayKeys.map((key) => [
+        "GET",
+        `${KEY_PREFIX}:day:${key}`,
+      ]);
       const results = await runUpstashPipeline(upstash, [
-        ["GET", `${KEY_PREFIX}:day:${buckets.todayKey}`],
-        ["GET", `${KEY_PREFIX}:day:${buckets.yesterdayKey}`],
-        ["GET", `${KEY_PREFIX}:week:${buckets.weekKey}`],
+        ...dayCommands,
+        ["GET", `${KEY_PREFIX}:month:${buckets.lastMonthKey}`],
         ["GET", `${KEY_PREFIX}:year:${buckets.yearKey}`],
         ["GET", `${KEY_PREFIX}:total`],
       ]);
 
+      const last7DayCounts = buckets.last7DayKeys.map((_, idx) =>
+        toSafeInt(results[idx]?.result)
+      );
+      const last7Days = last7DayCounts.reduce((sum, count) => sum + count, 0);
+
       return {
-        today: toSafeInt(results[0]?.result),
-        yesterday: toSafeInt(results[1]?.result),
-        thisWeek: toSafeInt(results[2]?.result),
-        thisYear: toSafeInt(results[3]?.result),
-        total: toSafeInt(results[4]?.result),
+        today: last7DayCounts[0],
+        yesterday: last7DayCounts[1],
+        last7Days,
+        lastMonth: toSafeInt(results[7]?.result),
+        thisYear: toSafeInt(results[8]?.result),
+        total: toSafeInt(results[9]?.result),
         counted: false,
         mode: "upstash",
         asOfDate: buckets.todayKey,
@@ -172,7 +204,8 @@ export async function readVisitorStats(): Promise<VisitorStatsPayload> {
   return {
     today: demo.counters[`day:${buckets.todayKey}`] ?? 0,
     yesterday: demo.counters[`day:${buckets.yesterdayKey}`] ?? 0,
-    thisWeek: demo.counters[`week:${buckets.weekKey}`] ?? 0,
+    last7Days: sumDemoLast7Days(demo, buckets),
+    lastMonth: demo.counters[`month:${buckets.lastMonthKey}`] ?? 0,
     thisYear: demo.counters[`year:${buckets.yearKey}`] ?? 0,
     total: demo.counters["total"] ?? 0,
     counted: false,
@@ -187,8 +220,11 @@ export async function incrementFirstVisitStats(): Promise<VisitorStatsPayload> {
   const upstash = getUpstashConfig();
 
   const dayKey = `${KEY_PREFIX}:day:${buckets.todayKey}`;
-  const yesterdayKey = `${KEY_PREFIX}:day:${buckets.yesterdayKey}`;
-  const weekKey = `${KEY_PREFIX}:week:${buckets.weekKey}`;
+  const prev6DayKeys = buckets.last7DayKeys
+    .slice(1)
+    .map((key) => `${KEY_PREFIX}:day:${key}`);
+  const thisMonthKey = `${KEY_PREFIX}:month:${buckets.thisMonthKey}`;
+  const lastMonthKey = `${KEY_PREFIX}:month:${buckets.lastMonthKey}`;
   const yearKey = `${KEY_PREFIX}:year:${buckets.yearKey}`;
   const totalKey = `${KEY_PREFIX}:total`;
 
@@ -197,19 +233,29 @@ export async function incrementFirstVisitStats(): Promise<VisitorStatsPayload> {
       const results = await runUpstashPipeline(upstash, [
         ["INCR", dayKey],
         ["EXPIRE", dayKey, 45 * 24 * 60 * 60],
-        ["GET", yesterdayKey],
-        ["INCR", weekKey],
-        ["EXPIRE", weekKey, 60 * 24 * 60 * 60],
+        ["INCR", thisMonthKey],
+        ["EXPIRE", thisMonthKey, 95 * 24 * 60 * 60],
         ["INCR", yearKey],
         ["INCR", totalKey],
+        ["GET", lastMonthKey],
+        ...prev6DayKeys.map((key) => ["GET", key]),
       ]);
 
+      const today = toSafeInt(results[0]?.result);
+      const prev6Counts = prev6DayKeys.map((_, idx) =>
+        toSafeInt(results[7 + idx]?.result)
+      );
+      const yesterday = prev6Counts[0] ?? 0;
+      const last7Days =
+        today + prev6Counts.reduce((sum, count) => sum + count, 0);
+
       return {
-        today: toSafeInt(results[0]?.result),
-        yesterday: toSafeInt(results[2]?.result),
-        thisWeek: toSafeInt(results[3]?.result),
-        thisYear: toSafeInt(results[5]?.result),
-        total: toSafeInt(results[6]?.result),
+        today,
+        yesterday,
+        last7Days,
+        lastMonth: toSafeInt(results[6]?.result),
+        thisYear: toSafeInt(results[4]?.result),
+        total: toSafeInt(results[5]?.result),
         counted: true,
         mode: "upstash",
         asOfDate: buckets.todayKey,
@@ -222,8 +268,8 @@ export async function incrementFirstVisitStats(): Promise<VisitorStatsPayload> {
   const demo = getDemoStore(buckets);
   demo.counters[`day:${buckets.todayKey}`] =
     (demo.counters[`day:${buckets.todayKey}`] ?? 0) + 1;
-  demo.counters[`week:${buckets.weekKey}`] =
-    (demo.counters[`week:${buckets.weekKey}`] ?? 0) + 1;
+  demo.counters[`month:${buckets.thisMonthKey}`] =
+    (demo.counters[`month:${buckets.thisMonthKey}`] ?? 0) + 1;
   demo.counters[`year:${buckets.yearKey}`] =
     (demo.counters[`year:${buckets.yearKey}`] ?? 0) + 1;
   demo.counters["total"] = (demo.counters["total"] ?? 0) + 1;
@@ -231,7 +277,8 @@ export async function incrementFirstVisitStats(): Promise<VisitorStatsPayload> {
   return {
     today: demo.counters[`day:${buckets.todayKey}`],
     yesterday: demo.counters[`day:${buckets.yesterdayKey}`] ?? 0,
-    thisWeek: demo.counters[`week:${buckets.weekKey}`],
+    last7Days: sumDemoLast7Days(demo, buckets),
+    lastMonth: demo.counters[`month:${buckets.lastMonthKey}`] ?? 0,
     thisYear: demo.counters[`year:${buckets.yearKey}`],
     total: demo.counters["total"],
     counted: true,
