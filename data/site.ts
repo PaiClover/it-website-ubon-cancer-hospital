@@ -58,17 +58,17 @@ export const SITE_CONFIG = {
   heroBackground: {
     images: [
       {
-        src: "/images/hero/itbanner.jpeg",
+        src: "/images/hero/banner1.jpg",
         alt: "Smart Cancer Hospital โรงพยาบาลมะเร็งอุบลราชธานี",
         caption: "Smart Cancer Hospital · ดิจิทัลการแพทย์",
       },
       {
-        src: "/images/hero/slide-02-datacenter.svg",
+        src: "/images/hero/banner2.jpg",
         alt: "ศูนย์คอมพิวเตอร์และโครงข่ายความเร็วสูง 24/7",
         caption: "High Availability Network & Data Center",
       },
       {
-        src: "/images/hero/slide-03-cybersecurity.svg",
+        src: "/images/hero/banner3.jpg",
         alt: "มาตรฐานความมั่นคงปลอดภัยไซเบอร์และข้อมูลสุขภาพ PDPA",
         caption: "Cybersecurity & PDPA Compliance",
       },

@@ -8,7 +8,7 @@ import { CookieSettingsButton } from "@/components/privacy/CookieSettingsButton"
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t-4 border-medical-600 bg-navy-950 text-slate-300 dark:border-medical-500 dark:bg-[#07111d]">
+    <footer className="mt-auto border-t-4 border-medical-600 bg-navy-950 text-slate-300 dark:border-medical-500 dark:bg-[#160605]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* คอลัมน์ที่ 1: โลโก้และข้อมูลหน่วยงาน */}
@@ -25,7 +25,7 @@ export function Footer() {
               href="/contact"
               className="inline-flex items-start gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-slate-300 transition-colors hover:border-medical-500/40 hover:bg-white/10"
             >
-              <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-medical-500" />
+              <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-medical-400" />
               <span>
                 {CONTACT_INFO.addressLine1} {CONTACT_INFO.addressLine2}
                 <br />

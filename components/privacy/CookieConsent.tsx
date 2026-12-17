@@ -190,7 +190,7 @@ export function CookieConsent() {
           />
 
           <div className="animate-modal-panel relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-dark-border dark:bg-dark-surface">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 bg-navy-900 px-6 py-5 text-white dark:border-dark-border dark:bg-[#081524]">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 bg-navy-900 px-6 py-5 text-white dark:border-dark-border dark:bg-[#2c0b0b]">
               <div className="flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-medical-600/25 text-medical-200 ring-1 ring-medical-500/40">
                   <ShieldCheckIcon className="h-5 w-5" />

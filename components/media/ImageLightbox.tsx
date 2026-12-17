@@ -100,7 +100,7 @@ export function ImageLightbox({
         </div>
 
         {/* พื้นที่ภาพหลัก + ปุ่มเลื่อนซ้าย-ขวา (รองรับทั้งภาพแนวตั้งและแนวนอนเต็มตา) */}
-        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#060f19] p-3 sm:p-5">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-[#0d0805] p-3 sm:p-5">
           <div className="relative h-[calc(92vh-195px)] min-h-[260px] max-h-[76vh] w-full">
             <Image
               src={current.src}

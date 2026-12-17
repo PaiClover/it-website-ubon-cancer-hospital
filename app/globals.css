@@ -2,58 +2,131 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #1e293b;
+  --background: #fffaee;
+  --foreground: #28180f;
   --surface: #ffffff;
-  --border-subtle: #e2e8f0;
+  --border-subtle: #e4d5bc;
   color-scheme: light;
 }
 
 html.dark {
-  --background: #0b1623;
-  --foreground: #e2e8f0;
-  --surface: #112236;
-  --border-subtle: #1e3550;
+  --background: #1b100a;
+  --foreground: #f1eade;
+  --surface: #28180f;
+  --border-subtle: #4e3c20;
   color-scheme: dark;
 }
 
 @theme inline {
-  /* Core surfaces */
+  /* Core surfaces (Warm Heritage Wine & Coffee) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
-  --color-canvas: #f8fafc;
+  --color-canvas: #fffaee;
 
-  /* Midnight Clinical Navy Dark Mode surfaces */
-  --color-dark-canvas: #0b1623;
-  --color-dark-surface: #112236;
-  --color-dark-elevated: #172d45;
-  --color-dark-border: #1e3550;
+  /* Dark Coffee Dark Mode surfaces */
+  --color-dark-canvas: #1b100a;
+  --color-dark-surface: #28180f;
+  --color-dark-elevated: #362013;
+  --color-dark-border: #4e3c20;
 
-  /* Clinical Navy palette (Trust, Government Healthcare, IT Backbone) */
-  --color-navy-950: #091b2d;
-  --color-navy-900: #0f2942;
-  --color-navy-800: #163a5c;
-  --color-navy-700: #1f4e79;
-  --color-navy-600: #2b6496;
-  --color-navy-100: #e6eff7;
-  --color-navy-50: #f2f7fb;
+  /* Custom User Palette: Dark Wine (#6f1d1b) */
+  --color-dark-wine: #6f1d1b;
+  --color-dark-wine-100: #160605;
+  --color-dark-wine-200: #2c0b0b;
+  --color-dark-wine-300: #431110;
+  --color-dark-wine-400: #591715;
+  --color-dark-wine-500: #6f1d1b;
+  --color-dark-wine-600: #ab2c29;
+  --color-dark-wine-700: #d34d4b;
+  --color-dark-wine-800: #e28987;
+  --color-dark-wine-900: #f0c4c3;
 
-  /* Medical Teal palette (Digital Health, Calm Eye-Friendly Accent) */
-  --color-medical-700: #0f766e;
-  --color-medical-600: #0d9488;
-  --color-medical-500: #14b8a6;
-  --color-medical-400: #2dd4bf;
-  --color-medical-300: #5eead4;
-  --color-medical-200: #99f6e4;
-  --color-medical-100: #ccfbf1;
-  --color-medical-50: #f0fdfa;
+  /* Custom User Palette: Camel (#bb9457) */
+  --color-camel: #bb9457;
+  --color-camel-100: #271e10;
+  --color-camel-200: #4e3c20;
+  --color-camel-300: #755b30;
+  --color-camel-400: #9c7940;
+  --color-camel-500: #bb9457;
+  --color-camel-600: #c9aa7a;
+  --color-camel-700: #d6c09b;
+  --color-camel-800: #e4d5bc;
+  --color-camel-900: #f1eade;
 
-  /* Tech Cyan highlight */
-  --color-cyber-600: #0284c7;
-  --color-cyber-500: #0ea5e9;
-  --color-cyber-400: #38bdf8;
-  --color-cyber-50: #f0f9ff;
+  /* Custom User Palette: Dark Coffee (#432818) */
+  --color-dark-coffee: #432818;
+  --color-dark-coffee-100: #0d0805;
+  --color-dark-coffee-200: #1b100a;
+  --color-dark-coffee-300: #28180f;
+  --color-dark-coffee-400: #362013;
+  --color-dark-coffee-500: #432818;
+  --color-dark-coffee-600: #814d2e;
+  --color-dark-coffee-700: #bd7247;
+  --color-dark-coffee-800: #d3a184;
+  --color-dark-coffee-900: #e9d0c2;
+
+  /* Custom User Palette: Chocolate Brown (#99582a) */
+  --color-chocolate-brown: #99582a;
+  --color-chocolate-brown-100: #1e1208;
+  --color-chocolate-brown-200: #3d2311;
+  --color-chocolate-brown-300: #5b3519;
+  --color-chocolate-brown-400: #7a4621;
+  --color-chocolate-brown-500: #99582a;
+  --color-chocolate-brown-600: #c97538;
+  --color-chocolate-brown-700: #d6976a;
+  --color-chocolate-brown-800: #e4ba9c;
+  --color-chocolate-brown-900: #f1dccd;
+
+  /* Custom User Palette: Light Apricot (#ffe6a7) */
+  --color-light-apricot: #ffe6a7;
+  --color-light-apricot-100: #553d00;
+  --color-light-apricot-200: #a97900;
+  --color-light-apricot-300: #feb600;
+  --color-light-apricot-400: #ffce54;
+  --color-light-apricot-500: #ffe6a7;
+  --color-light-apricot-600: #ffebba;
+  --color-light-apricot-700: #fff0cb;
+  --color-light-apricot-800: #fff5dc;
+  --color-light-apricot-900: #fffaee;
+
+  /* Structural Primary Scale (Dark Coffee & Deep Chocolate) */
+  --color-navy-950: #28180f;
+  --color-navy-900: #432818;
+  --color-navy-800: #5b3519;
+  --color-navy-700: #6f1d1b;
+  --color-navy-600: #814d2e;
+  --color-navy-100: #e9d0c2;
+  --color-navy-50: #f1eade;
+
+  /* Brand Accent Scale (Dark Wine -> Chocolate Brown -> Camel -> Light Apricot) */
+  --color-medical-700: #591715;
+  --color-medical-600: #6f1d1b;
+  --color-medical-500: #99582a;
+  --color-medical-400: #bb9457;
+  --color-medical-300: #ffe6a7;
+  --color-medical-200: #e4d5bc;
+  --color-medical-100: #ffebba;
+  --color-medical-50: #fff5dc;
+
+  /* Secondary Warm Highlight (Chocolate Brown & Camel) */
+  --color-cyber-600: #99582a;
+  --color-cyber-500: #bb9457;
+  --color-cyber-400: #d6976a;
+  --color-cyber-50: #f1dccd;
+
+  /* Warm Harmonized Neutrals (replaces cool blue-gray slate across Light & Dark Mode) */
+  --color-slate-50: #faf5ea;
+  --color-slate-100: #f1eade;
+  --color-slate-200: #e4d5bc;
+  --color-slate-300: #d6c09b;
+  --color-slate-400: #a68c72;
+  --color-slate-500: #7c624e;
+  --color-slate-600: #5c4333;
+  --color-slate-700: #432818;
+  --color-slate-800: #28180f;
+  --color-slate-900: #1b100a;
+  --color-slate-950: #0d0805;
 
   /* Typography */
   --font-sans: var(--font-anuphan), ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -76,21 +149,21 @@ body {
 /* Subtle tech grid pattern for hero & IT accent sections */
 .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 41, 66, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 41, 66, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(67, 40, 24, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(67, 40, 24, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 html.dark .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(187, 148, 87, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(187, 148, 87, 0.07) 1px, transparent 1px);
 }
 
 .bg-tech-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(94, 234, 212, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(94, 234, 212, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 230, 167, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 230, 167, 0.07) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -351,12 +424,12 @@ html.dark .bg-tech-grid {
 
 /* Accessible focus ring across all interactive elements */
 :focus-visible {
-  outline: 2px solid #0d9488;
+  outline: 2px solid #6f1d1b;
   outline-offset: 2px;
 }
 
 html.dark :focus-visible {
-  outline-color: #2dd4bf;
+  outline-color: #bb9457;
 }
 
 /* เคารพการตั้งค่าลดการเคลื่อนไหวของผู้ใช้งาน (Accessibility) */

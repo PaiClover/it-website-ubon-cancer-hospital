@@ -25,7 +25,7 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col">
       {/* แบนเนอร์ส่วนหัว */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#081524]">
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#2c0b0b]">
         <PageHeaderAura />
         <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
           <nav

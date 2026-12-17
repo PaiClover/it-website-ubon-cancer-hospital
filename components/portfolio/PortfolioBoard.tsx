@@ -28,7 +28,7 @@ const STATUS_BADGE_CLASS: Record<PortfolioStatus, string> = {
   เปิดใช้งานจริง:
     "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/35",
   พัฒนาต่อเนื่อง:
-    "bg-sky-50 text-sky-700 ring-1 ring-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-400/35",
+    "bg-chocolate-brown-900/65 text-chocolate-brown-400 ring-1 ring-chocolate-brown-800 dark:bg-chocolate-brown-500/20 dark:text-chocolate-brown-700 dark:ring-chocolate-brown-600/35",
 };
 
 export function PortfolioBoard({

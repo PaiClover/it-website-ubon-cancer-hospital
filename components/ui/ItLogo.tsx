@@ -74,7 +74,7 @@ export function ItLogo({
           <span
             className={`truncate ${subtitleClass} font-normal ${
               inverted
-                ? "text-teal-200/90"
+                ? "text-medical-300/90"
                 : "text-slate-600 dark:text-medical-300/90"
             }`}
           >

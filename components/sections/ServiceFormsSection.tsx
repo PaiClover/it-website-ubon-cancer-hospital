@@ -30,13 +30,13 @@ function ServiceFormIcon({ icon }: { icon: ServiceFormIconKey }) {
 }
 
 const ICON_ACCENT_MAP: Record<ServiceFormIconKey, string> = {
-  mail: "bg-navy-50 text-navy-900 ring-navy-100 dark:bg-dark-elevated dark:text-medical-300 dark:ring-dark-border",
+  mail: "bg-dark-coffee-900/55 text-dark-coffee-500 ring-dark-coffee-800 dark:bg-dark-elevated dark:text-light-apricot-500 dark:ring-dark-border",
   workspace:
-    "bg-sky-50 text-sky-700 ring-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-400/35",
-  wifi: "bg-medical-50 text-medical-700 ring-medical-200 dark:bg-medical-600/20 dark:text-medical-300 dark:ring-medical-500/35",
-  nas: "bg-indigo-50 text-indigo-700 ring-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-400/35",
+    "bg-dark-wine-900/50 text-dark-wine-500 ring-dark-wine-800/70 dark:bg-dark-wine-500/25 dark:text-dark-wine-800 dark:ring-dark-wine-600/40",
+  wifi: "bg-chocolate-brown-900/65 text-chocolate-brown-500 ring-chocolate-brown-800 dark:bg-chocolate-brown-500/20 dark:text-chocolate-brown-700 dark:ring-chocolate-brown-600/35",
+  nas: "bg-camel-900 text-camel-300 ring-camel-700/75 dark:bg-camel-500/15 dark:text-camel-600 dark:ring-camel-500/35",
   cloud:
-    "bg-cyan-50 text-cyan-700 ring-cyan-200 dark:bg-cyan-500/15 dark:text-cyan-300 dark:ring-cyan-400/35",
+    "bg-light-apricot-800 text-light-apricot-100 ring-camel-700/70 dark:bg-light-apricot-500/15 dark:text-light-apricot-500 dark:ring-light-apricot-500/30",
 };
 
 export function ServiceFormsSection() {

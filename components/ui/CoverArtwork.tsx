@@ -21,24 +21,24 @@ const THEME_STYLES: Record<
   }
 > = {
   navy: {
-    bg: "bg-navy-900",
-    badgeBg: "border-medical-500/40 bg-medical-600/25 text-medical-100",
-    lineStroke: "rgba(94, 234, 212, 0.22)",
+    bg: "bg-dark-coffee-500",
+    badgeBg: "border-camel-500/45 bg-camel-500/20 text-light-apricot-500",
+    lineStroke: "rgba(255, 230, 167, 0.22)",
   },
   teal: {
-    bg: "bg-medical-700",
-    badgeBg: "border-white/25 bg-white/15 text-white",
-    lineStroke: "rgba(204, 251, 241, 0.24)",
+    bg: "bg-dark-wine-500",
+    badgeBg: "border-light-apricot-500/35 bg-light-apricot-500/15 text-light-apricot-700",
+    lineStroke: "rgba(255, 230, 167, 0.24)",
   },
   cyan: {
-    bg: "bg-navy-800",
-    badgeBg: "border-sky-300/35 bg-sky-400/20 text-sky-100",
-    lineStroke: "rgba(186, 230, 253, 0.24)",
+    bg: "bg-chocolate-brown-500",
+    badgeBg: "border-light-apricot-500/40 bg-dark-coffee-300/30 text-light-apricot-600",
+    lineStroke: "rgba(255, 230, 167, 0.26)",
   },
   slate: {
-    bg: "bg-slate-800",
-    badgeBg: "border-slate-300/25 bg-white/10 text-slate-100",
-    lineStroke: "rgba(148, 163, 184, 0.22)",
+    bg: "bg-dark-coffee-300",
+    badgeBg: "border-camel-600/35 bg-camel-500/15 text-camel-800",
+    lineStroke: "rgba(214, 192, 155, 0.22)",
   },
 };
 
@@ -93,9 +93,9 @@ export function CoverArtwork({
           strokeDasharray="4 4"
           className="circuit-dash-flow"
         />
-        <circle cx="145" cy="135" r="4" fill="#5EEAD4" fillOpacity="0.65" />
-        <circle cx="290" cy="100" r="4" fill="#38BDF8" fillOpacity="0.7" />
-        <circle cx="116" cy="106" r="3.5" fill="#CCFBF1" fillOpacity="0.55" />
+        <circle cx="145" cy="135" r="4" fill="#FFE6A7" fillOpacity="0.7" />
+        <circle cx="290" cy="100" r="4" fill="#BB9457" fillOpacity="0.8" />
+        <circle cx="116" cy="106" r="3.5" fill="#F1EADE" fillOpacity="0.6" />
         <rect
           x="324"
           y="26"
@@ -107,8 +107,8 @@ export function CoverArtwork({
         />
         <path
           d="M348 40 V60 M338 50 H358"
-          stroke="#5EEAD4"
-          strokeOpacity="0.55"
+          stroke="#FFE6A7"
+          strokeOpacity="0.65"
           strokeWidth="2.2"
           strokeLinecap="round"
         />

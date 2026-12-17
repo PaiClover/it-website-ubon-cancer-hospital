@@ -286,7 +286,7 @@ export function DocumentsBoard({
               </div>
 
               {/* พื้นที่แสดงเนื้อหาเอกสาร (.pdf / รูปภาพ / .txt) */}
-              <div className="relative flex-1 bg-slate-100 dark:bg-[#081524]">
+              <div className="relative flex-1 bg-slate-100 dark:bg-[#160605]">
                 {previewFormat.previewMode === "image" ? (
                   <div className="relative h-[68vh] min-h-[340px] w-full p-4">
                     <Image

@@ -61,7 +61,7 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col">
       {/* ส่วนหัวหน้า (Page Header Banner) */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#081524]">
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-navy-900 bg-tech-grid-dark text-white dark:border-dark-border dark:bg-[#2c0b0b]">
         <PageHeaderAura />
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <nav
@@ -83,7 +83,7 @@ export default function AboutPage() {
               <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
                 {ABOUT_INTRO.heading}
               </h1>
-              <p className="mt-2.5 text-base font-medium text-teal-100/95 sm:text-lg">
+              <p className="mt-2.5 text-base font-medium text-medical-200/95 sm:text-lg">
                 {ABOUT_INTRO.subheading}
               </p>
             </div>
@@ -209,7 +209,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* การ์ดวิสัยทัศน์ */}
             <ScrollReveal className="lg:col-span-5">
-              <div className="card-lift flex h-full flex-col justify-between rounded-2xl bg-navy-900 p-6 text-white shadow-sm sm:p-8 dark:border dark:border-dark-border dark:bg-[#081524]">
+              <div className="card-lift flex h-full flex-col justify-between rounded-2xl bg-navy-900 p-6 text-white shadow-sm sm:p-8 dark:border dark:border-dark-border dark:bg-[#2c0b0b]">
                 <div>
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-medical-600/25 text-medical-200 ring-1 ring-medical-500/40">
                     <TargetIcon className="h-5 w-5" />
