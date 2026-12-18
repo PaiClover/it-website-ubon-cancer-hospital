@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none">
+  <rect width="800" height="1000" fill="#FFF2E1"/>
+  <rect x="0" y="0" width="800" height="14" fill="#FF9F1C"/>
+  <rect x="64" y="68" width="248" height="36" fill="#FF9F1C"/>
+  <text x="84" y="92" fill="#382100" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="2">PR SAMPLE · 04</text>
+  <text x="736" y="92" text-anchor="end" fill="#A86200" font-family="monospace" font-size="16" font-weight="700">IT SERVICE DESK</text>
+
+  <line x1="64" y1="136" x2="736" y2="136" stroke="#A86200" stroke-opacity="0.3" stroke-width="2"/>
+
+  <text x="64" y="218" fill="#382100" font-family="system-ui, sans-serif" font-size="46" font-weight="800">ช่องทางแจ้งซ่อมและบริการ</text>
+  <text x="64" y="278" fill="#1B746C" font-family="system-ui, sans-serif" font-size="42" font-weight="800">งานเทคโนโลยีสารสนเทศ</text>
+  <text x="64" y="328" fill="#482900" font-family="system-ui, sans-serif" font-size="22">พร้อมดูแลระบบคอมพิวเตอร์ เครือข่าย และโปรแกรมโรงพยาบาล</text>
+
+  <!-- Large editorial callout number -->
+  <rect x="64" y="388" width="672" height="160" fill="#124E48"/>
+  <text x="104" y="446" fill="#CBF3F0" font-family="monospace" font-size="18" font-weight="700" letter-spacing="2">INTERNAL HOTLINE · ชั้น 4 อาคารบำบัดและส่งเสริมสุขภาพ</text>
+  <text x="104" y="518" fill="#FF9F1C" font-family="monospace" font-size="56" font-weight="800">โทร. ภายใน 8122</text>
+
+  <g font-family="system-ui, sans-serif">
+    <line x1="64" y1="600" x2="736" y2="600" stroke="#A86200" stroke-opacity="0.28" stroke-width="2"/>
+    <text x="64" y="648" fill="#1B746C" font-family="monospace" font-size="22" font-weight="800">SERVICE 01</text>
+    <text x="230" y="648" fill="#382100" font-size="24" font-weight="700">แจ้งซ่อมคอมพิวเตอร์ เครื่องพิมพ์ และอุปกรณ์ต่อพ่วง</text>
+
+    <line x1="64" y1="690" x2="736" y2="690" stroke="#A86200" stroke-opacity="0.28" stroke-width="2"/>
+    <text x="64" y="738" fill="#1B746C" font-family="monospace" font-size="22" font-weight="800">SERVICE 02</text>
+    <text x="230" y="738" fill="#382100" font-size="24" font-weight="700">ขอบัญชี Email, Gmail, Wi-Fi, NAS และ Cloud</text>
+
+    <line x1="64" y1="780" x2="736" y2="780" stroke="#A86200" stroke-opacity="0.28" stroke-width="2"/>
+    <text x="64" y="828" fill="#1B746C" font-family="monospace" font-size="22" font-weight="800">SERVICE 03</text>
+    <text x="230" y="828" fill="#382100" font-size="24" font-weight="700">ติดตั้งและแก้ไขปัญหาโปรแกรม HIS, Q-System, GFMIS</text>
+  </g>
+
+  <rect x="0" y="876" width="800" height="124" fill="#382100"/>
+  <text x="64" y="928" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+  <text x="64" y="962" fill="#FFBF69" font-family="monospace" font-size="16">ภาพตัวอย่างสื่อประชาสัมพันธ์ (แทนที่ไฟล์ได้ใน public/images/pr-media/)</text>
+</svg>

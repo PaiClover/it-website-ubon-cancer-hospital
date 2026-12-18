@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none">
+  <rect width="800" height="1000" fill="#092724"/>
+  <rect x="0" y="0" width="800" height="14" fill="#2EC4B6"/>
+  <rect x="64" y="68" width="248" height="36" fill="#2EC4B6"/>
+  <text x="84" y="92" fill="#092724" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="2">PR SAMPLE · 05</text>
+  <text x="736" y="92" text-anchor="end" fill="#CBF3F0" font-family="monospace" font-size="16" font-weight="700">UBCH NETWORK</text>
+
+  <line x1="64" y1="136" x2="736" y2="136" stroke="#2EC4B6" stroke-opacity="0.4" stroke-width="2"/>
+
+  <text x="64" y="218" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="46" font-weight="800">เชื่อมต่อเครือข่าย Wi-Fi</text>
+  <text x="64" y="278" fill="#2EC4B6" font-family="system-ui, sans-serif" font-size="42" font-weight="800">อินเทอร์เน็ตโรงพยาบาล</text>
+  <text x="64" y="328" fill="#CBF3F0" font-family="system-ui, sans-serif" font-size="22">การใช้งาน Internet Account (UBCH) อย่างถูกต้องและปลอดภัย</text>
+
+  <!-- Flat Wi-Fi wave geometry -->
+  <g transform="translate(500, 412)">
+    <path d="M16 90 C70 36 162 36 216 90" stroke="#2EC4B6" stroke-width="14" stroke-linecap="square"/>
+    <path d="M52 132 C86 98 146 98 180 132" stroke="#CBF3F0" stroke-width="14" stroke-linecap="square"/>
+    <path d="M88 174 C104 158 128 158 144 174" stroke="#FFBF69" stroke-width="14" stroke-linecap="square"/>
+    <circle cx="116" cy="212" r="16" fill="#FF9F1C"/>
+  </g>
+
+  <g font-family="system-ui, sans-serif">
+    <line x1="64" y1="410" x2="466" y2="410" stroke="#2EC4B6" stroke-opacity="0.35" stroke-width="2"/>
+    <text x="64" y="454" fill="#2EC4B6" font-family="monospace" font-size="24" font-weight="800">01</text>
+    <text x="116" y="454" fill="#FFFFFF" font-size="24" font-weight="700">ยื่นขอรับบัญชีออนไลน์</text>
+    <text x="116" y="486" fill="#CBF3F0" font-size="18">ผ่านแบบฟอร์มขอใช้บริการหน้าเว็บไซต์</text>
+
+    <line x1="64" y1="530" x2="466" y2="530" stroke="#2EC4B6" stroke-opacity="0.35" stroke-width="2"/>
+    <text x="64" y="574" fill="#2EC4B6" font-family="monospace" font-size="24" font-weight="800">02</text>
+    <text x="116" y="574" fill="#FFFFFF" font-size="24" font-weight="700">ยืนยันตัวตนด้วยบัญชีส่วนตัว</text>
+    <text x="116" y="606" fill="#CBF3F0" font-size="18">ตาม พ.ร.บ. คอมพิวเตอร์และนโยบายโรงพยาบาล</text>
+
+    <line x1="64" y1="650" x2="466" y2="650" stroke="#2EC4B6" stroke-opacity="0.35" stroke-width="2"/>
+    <text x="64" y="694" fill="#2EC4B6" font-family="monospace" font-size="24" font-weight="800">03</text>
+    <text x="116" y="694" fill="#FFFFFF" font-size="24" font-weight="700">ห้ามต่ออุปกรณ์กระจายสัญญาณเอง</text>
+    <text x="116" y="726" fill="#CBF3F0" font-size="18">ป้องกันปัญหา IP ชนและช่องโหว่เครือข่าย</text>
+  </g>
+
+  <rect x="0" y="876" width="800" height="124" fill="#124E48"/>
+  <text x="64" y="928" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+  <text x="64" y="962" fill="#FF9F1C" font-family="monospace" font-size="16">ภาพตัวอย่างสื่อประชาสัมพันธ์ (แทนที่ไฟล์ได้ใน public/images/pr-media/)</text>
+</svg>

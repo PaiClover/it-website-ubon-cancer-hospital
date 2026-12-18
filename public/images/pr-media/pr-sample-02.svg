@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none">
+  <rect width="800" height="1000" fill="#1B746C"/>
+  <rect x="0" y="0" width="800" height="14" fill="#FFBF69"/>
+  <rect x="64" y="68" width="248" height="36" fill="#FFFFFF"/>
+  <text x="84" y="92" fill="#124E48" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="2">PR SAMPLE · 02</text>
+  <text x="736" y="92" text-anchor="end" fill="#FFECD1" font-family="monospace" font-size="16" font-weight="700">PASSWORD &amp; 2FA</text>
+
+  <line x1="64" y1="136" x2="736" y2="136" stroke="#CBF3F0" stroke-opacity="0.45" stroke-width="2"/>
+
+  <text x="64" y="218" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="48" font-weight="800">ตั้งรหัสผ่านให้ปลอดภัย</text>
+  <text x="64" y="280" fill="#CBF3F0" font-family="system-ui, sans-serif" font-size="40" font-weight="800">พร้อมยืนยันตัวตน 2 ชั้น</text>
+  <text x="64" y="330" fill="#FFECD1" font-family="system-ui, sans-serif" font-size="22">ลดความเสี่ยงการถูกสวมสิทธิ์บัญชีอีเมลและระบบงาน</text>
+
+  <!-- Flat lock motif -->
+  <g transform="translate(520, 400)">
+    <path d="M52 100 V64 C52 29 80 0 116 0 C152 0 180 29 180 64 V100" stroke="#FFBF69" stroke-width="16"/>
+    <rect x="24" y="100" width="184" height="148" fill="#092724" stroke="#CBF3F0" stroke-width="4"/>
+    <circle cx="116" cy="164" r="18" fill="#FF9F1C"/>
+    <rect x="108" y="176" width="16" height="38" fill="#FF9F1C"/>
+  </g>
+
+  <g font-family="system-ui, sans-serif">
+    <line x1="64" y1="410" x2="470" y2="410" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+    <text x="64" y="454" fill="#FFBF69" font-family="monospace" font-size="24" font-weight="800">12+</text>
+    <text x="132" y="454" fill="#FFFFFF" font-size="24" font-weight="700">ความยาวอย่างน้อย 12 ตัวอักษร</text>
+    <text x="132" y="486" fill="#CBF3F0" font-size="18">ผสมตัวพิมพ์ใหญ่ เล็ก ตัวเลข สัญลักษณ์</text>
+
+    <line x1="64" y1="530" x2="470" y2="530" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+    <text x="64" y="574" fill="#FFBF69" font-family="monospace" font-size="24" font-weight="800">1:1</text>
+    <text x="132" y="574" fill="#FFFFFF" font-size="24" font-weight="700">ไม่ใช้รหัสผ่านซ้ำหลายระบบ</text>
+    <text x="132" y="606" fill="#CBF3F0" font-size="18">แยกรหัสงานโรงพยาบาลกับบัญชีส่วนตัว</text>
+
+    <line x1="64" y1="650" x2="470" y2="650" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+    <text x="64" y="694" fill="#FFBF69" font-family="monospace" font-size="24" font-weight="800">2FA</text>
+    <text x="132" y="694" fill="#FFFFFF" font-size="24" font-weight="700">เปิดการยืนยันตัวตน 2 ขั้นตอน</text>
+    <text x="132" y="726" fill="#CBF3F0" font-size="18">เพิ่มเกราะป้องกันอีกชั้นให้บัญชีอีเมล</text>
+  </g>
+
+  <rect x="0" y="876" width="800" height="124" fill="#114844"/>
+  <text x="64" y="928" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+  <text x="64" y="962" fill="#FFBF69" font-family="monospace" font-size="16">ภาพตัวอย่างสื่อประชาสัมพันธ์ (แทนที่ไฟล์ได้ใน public/images/pr-media/)</text>
+</svg>

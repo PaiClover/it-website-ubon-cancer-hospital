@@ -2,6 +2,7 @@ import { ABOUT_INTRO, CORE_RESPONSIBILITIES, DIGITAL_STANDARDS } from "@/data/ab
 import { CONTACT_INFO } from "@/data/contact";
 import { PUBLIC_DOCUMENTS } from "@/data/documents";
 import { USER_MANUALS } from "@/data/manuals";
+import { PR_MEDIA_ITEMS } from "@/data/pr-media";
 import { SERVICE_REQUEST_FORMS } from "@/data/service-forms";
 import { extractContentSearchText } from "@/data/media";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
@@ -263,6 +264,31 @@ function buildSearchIndex(): readonly SearchDocument[] {
           manual.category,
           "คู่มือการใช้งาน PDF ตั้งค่า ติดตั้ง",
           ...manual.tags,
+        ].join(" ")
+      ),
+    });
+  }
+
+  // 3.3 สื่อประชาสัมพันธ์ (data/pr-media.ts)
+  for (const media of PR_MEDIA_ITEMS) {
+    docs.push({
+      id: `pr:${media.id}`,
+      type: "ข่าวสาร",
+      title: media.title,
+      description: media.description,
+      href: "/#home-pr-media",
+      category: `สื่อประชาสัมพันธ์ · ${media.category}`,
+      meta: `${media.code} · ${media.publishedAtLabel}`,
+      keywords: media.tags,
+      searchableText: normalizeText(
+        [
+          media.code,
+          media.title,
+          media.description,
+          media.category,
+          media.publishedAtLabel,
+          "สื่อประชาสัมพันธ์ โปสเตอร์ อินโฟกราฟิก รูปภาพ",
+          ...media.tags,
         ].join(" ")
       ),
     });

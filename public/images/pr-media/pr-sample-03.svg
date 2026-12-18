@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none">
+  <rect width="800" height="1000" fill="#F4FCFC"/>
+  <rect x="0" y="0" width="800" height="14" fill="#2EC4B6"/>
+  <rect x="64" y="68" width="248" height="36" fill="#124E48"/>
+  <text x="84" y="92" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="2">PR SAMPLE · 03</text>
+  <text x="736" y="92" text-anchor="end" fill="#1B746C" font-family="monospace" font-size="16" font-weight="700">PDPA STANDARD</text>
+
+  <line x1="64" y1="136" x2="736" y2="136" stroke="#1B746C" stroke-opacity="0.3" stroke-width="2"/>
+
+  <text x="64" y="218" fill="#124E48" font-family="system-ui, sans-serif" font-size="46" font-weight="800">คุ้มครองข้อมูลผู้ป่วย</text>
+  <text x="64" y="278" fill="#E08300" font-family="system-ui, sans-serif" font-size="42" font-weight="800">ตามมาตรฐาน PDPA</text>
+  <text x="64" y="328" fill="#333333" font-family="system-ui, sans-serif" font-size="22">ข้อมูลสุขภาพเป็นข้อมูลอ่อนไหว ต้องปกป้องทุกขั้นตอนการทำงาน</text>
+
+  <!-- Flat document lines motif -->
+  <g transform="translate(520, 392)">
+    <rect x="0" y="0" width="212" height="260" fill="#CBF3F0" stroke="#1B746C" stroke-width="4"/>
+    <rect x="30" y="42" width="108" height="14" fill="#124E48"/>
+    <rect x="30" y="76" width="152" height="10" fill="#1B746C" fill-opacity="0.5"/>
+    <rect x="30" y="102" width="136" height="10" fill="#1B746C" fill-opacity="0.5"/>
+    <rect x="30" y="128" width="152" height="10" fill="#1B746C" fill-opacity="0.5"/>
+    <rect x="30" y="176" width="152" height="44" fill="#FF9F1C"/>
+    <text x="106" y="205" text-anchor="middle" fill="#124E48" font-family="monospace" font-size="18" font-weight="800">CONFIDENTIAL</text>
+  </g>
+
+  <g font-family="system-ui, sans-serif">
+    <line x1="64" y1="410" x2="476" y2="410" stroke="#1B746C" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="64" y="454" fill="#E08300" font-family="monospace" font-size="24" font-weight="800">01</text>
+    <text x="116" y="454" fill="#124E48" font-size="24" font-weight="700">ล็อกหน้าจอก่อนลุกจากโต๊ะ</text>
+    <text x="116" y="486" fill="#666666" font-size="18">กด Win + L ทุกครั้งเมื่อไม่อยู่ที่เครื่อง</text>
+
+    <line x1="64" y1="530" x2="476" y2="530" stroke="#1B746C" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="64" y="574" fill="#E08300" font-family="monospace" font-size="24" font-weight="800">02</text>
+    <text x="116" y="574" fill="#124E48" font-size="24" font-weight="700">งดถ่ายภาพหน้าจอเวชระเบียน</text>
+    <text x="116" y="606" fill="#666666" font-size="18">หลีกเลี่ยงการส่งข้อมูลผู้ป่วยผ่านแชตสาธารณะ</text>
+
+    <line x1="64" y1="650" x2="476" y2="650" stroke="#1B746C" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="64" y="694" fill="#E08300" font-family="monospace" font-size="24" font-weight="800">03</text>
+    <text x="116" y="694" fill="#124E48" font-size="24" font-weight="700">เข้าถึงเฉพาะสิทธิ์ตามหน้าที่</text>
+    <text x="116" y="726" fill="#666666" font-size="18">ไม่แชร์ชื่อผู้ใช้งานและรหัสผ่านร่วมกัน</text>
+  </g>
+
+  <rect x="0" y="876" width="800" height="124" fill="#124E48"/>
+  <text x="64" y="928" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+  <text x="64" y="962" fill="#CBF3F0" font-family="monospace" font-size="16">ภาพตัวอย่างสื่อประชาสัมพันธ์ (แทนที่ไฟล์ได้ใน public/images/pr-media/)</text>
+</svg>

@@ -3,6 +3,7 @@ import { getAllNews } from "@/data/news";
 import { getAllPortfolio } from "@/data/portfolio";
 import { getAllDocuments } from "@/data/documents";
 import { USER_MANUALS } from "@/data/manuals";
+import { getAllPrMedia } from "@/data/pr-media";
 import { SERVICE_REQUEST_FORMS } from "@/data/service-forms";
 import { HomeHero } from "@/components/sections/HomeHero";
 import {
@@ -12,6 +13,7 @@ import {
 import { NewsBoard } from "@/components/news/NewsBoard";
 import { PortfolioBoard } from "@/components/portfolio/PortfolioBoard";
 import { DocumentsBoard } from "@/components/documents/DocumentsBoard";
+import { PrMediaBoard } from "@/components/pr/PrMediaBoard";
 import { ServiceFormsSection } from "@/components/sections/ServiceFormsSection";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ArrowRightIcon } from "@/components/ui/Icons";
@@ -20,6 +22,7 @@ export default function HomePage() {
   const allNews = getAllNews();
   const allPortfolio = getAllPortfolio();
   const publicDocuments = getAllDocuments();
+  const prMediaItems = getAllPrMedia();
 
   const homeJumpItems: readonly SectionJumpItem[] = [
     { id: "home-news", label: "ข่าวสารและประกาศ" },
@@ -38,6 +41,11 @@ export default function HomePage() {
       id: "home-manuals",
       label: "คู่มือการใช้งาน",
       badge: String(USER_MANUALS.length),
+    },
+    {
+      id: "home-pr-media",
+      label: "สื่อประชาสัมพันธ์",
+      badge: String(prMediaItems.length),
     },
   ];
 
@@ -215,6 +223,44 @@ export default function HomePage() {
             layout="slider"
             sliderAriaLabel="สไลเดอร์คู่มือการใช้งาน"
           />
+        </ScrollReveal>
+      </section>
+
+      {/* 06 · สื่อประชาสัมพันธ์ (โปสเตอร์ / อินโฟกราฟิกความรู้ไอที) */}
+      <section
+        id="home-pr-media"
+        aria-labelledby="home-pr-media-heading"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+      >
+        <ScrollReveal>
+          <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+                06 — Public Relations Media
+              </p>
+              <h2
+                id="home-pr-media-heading"
+                className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+              >
+                สื่อประชาสัมพันธ์
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+                โปสเตอร์ อินโฟกราฟิก และสื่อความรู้ด้านเทคโนโลยีสารสนเทศ (คลิกที่ภาพเพื่อขยาย)
+              </p>
+            </div>
+
+            <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+              ทั้งหมด{" "}
+              <span className="text-base font-bold text-medical-600 dark:text-medical-300">
+                {prMediaItems.length}
+              </span>{" "}
+              รายการ
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal delayMs={80}>
+          <PrMediaBoard items={prMediaItems} />
         </ScrollReveal>
       </section>
     </div>
