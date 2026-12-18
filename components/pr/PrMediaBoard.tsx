@@ -1,16 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useLayoutEffect, useState } from "react";
 import Image from "next/image";
 import type { PrMediaItem } from "@/data/pr-media";
 import { EditorialSlider } from "@/components/ui/EditorialSlider";
-import {
-  CloseIcon,
-  DownloadIcon,
-  ExternalLinkIcon,
-  ZoomInIcon,
-} from "@/components/ui/Icons";
+import { PureImageViewer } from "@/components/media/ImageLightbox";
+import { DownloadIcon, ZoomInIcon } from "@/components/ui/Icons";
 
 interface PrMediaBoardProps {
   items: readonly PrMediaItem[];
@@ -19,30 +14,10 @@ interface PrMediaBoardProps {
 export function PrMediaBoard({ items }: PrMediaBoardProps) {
   const [previewItem, setPreviewItem] = useState<PrMediaItem | null>(null);
 
-  // ปิดหน้าต่างพรีวิวอัตโนมัติเมื่อซ่อนหน้าภายใต้ Next.js 16 Activity
+  // ปิดตัวแสดงรูปภาพอัตโนมัติเมื่อซ่อนหน้าภายใต้ Next.js 16 Activity
   useLayoutEffect(() => {
     return () => setPreviewItem(null);
   }, []);
-
-  // ล็อกการเลื่อนพื้นหลังและรองรับปุ่ม Esc ขณะเปิดดูสื่อประชาสัมพันธ์ขนาดเต็ม
-  useEffect(() => {
-    if (!previewItem) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setPreviewItem(null);
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [previewItem]);
 
   if (items.length === 0) {
     return (
@@ -70,8 +45,8 @@ export function PrMediaBoard({ items }: PrMediaBoardProps) {
                   event.preventDefault();
                   setPreviewItem(item);
                 }}
-                aria-label={`ขยายดูสื่อประชาสัมพันธ์ ${item.title}`}
-                className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-slate-100 dark:bg-dark-elevated"
+                aria-label={`คลิกเพื่อดูรูปภาพ ${item.title}`}
+                className="group/media relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-slate-100 dark:bg-dark-elevated"
               >
                 <Image
                   src={item.imageUrl}
@@ -79,13 +54,16 @@ export function PrMediaBoard({ items }: PrMediaBoardProps) {
                   fill
                   sizes="(max-width: 1024px) 50vw, 33vw"
                   unoptimized={isSvg}
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="object-cover transition-all duration-300 ease-out group-hover/media:scale-[1.04] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.04] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.04] group-active/media:blur-[3px]"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center bg-navy-950/70 text-white opacity-85 transition-colors group-hover:bg-medical-600 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100 group-focus-visible/media:opacity-100 group-active/media:opacity-100"
                 >
-                  <ZoomInIcon className="h-3.5 w-3.5" />
+                  <ZoomInIcon className="h-5 w-5 translate-y-1.5 transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0 sm:h-6 sm:w-6" />
+                  <span className="translate-y-1.5 border-b border-white/75 pb-0.5 text-[11px] font-semibold tracking-wide transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0 sm:text-xs">
+                    คลิกเพื่อดูรูปภาพ
+                  </span>
                 </span>
               </a>
 
@@ -140,101 +118,15 @@ export function PrMediaBoard({ items }: PrMediaBoardProps) {
         })}
       </EditorialSlider>
 
-      {/* หน้าต่างพรีวิวสื่อประชาสัมพันธ์เฉพาะภาพที่เลือก (แผ่นเรียบคมชัด ไร้เงา) */}
-      {previewItem &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="pr-media-preview-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
-          >
-            <div
-              aria-hidden="true"
-              onClick={() => setPreviewItem(null)}
-              className="animate-backdrop fixed inset-0 bg-navy-950/80"
-            />
-
-            <div className="animate-modal-panel relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
-              {/* ส่วนหัวหน้าต่างพรีวิว */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-dark-border">
-                <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
-                    {previewItem.code} · {previewItem.category} ·{" "}
-                    {previewItem.publishedAtLabel}
-                  </p>
-                  <h3
-                    id="pr-media-preview-title"
-                    className="mt-1 truncate text-sm font-bold text-navy-900 sm:text-base dark:text-slate-100"
-                  >
-                    {previewItem.title}
-                  </h3>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-4 text-xs">
-                  <a
-                    href={previewItem.imageUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-slate-600 transition-colors hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
-                  >
-                    <ExternalLinkIcon className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">เปิดแท็บใหม่</span>
-                  </a>
-                  <a
-                    href={previewItem.imageUrl}
-                    download
-                    className="inline-flex items-center gap-1 border-b border-medical-600 pb-0.5 font-bold text-medical-600 transition-colors hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:text-white"
-                  >
-                    <DownloadIcon className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">ดาวน์โหลด</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewItem(null)}
-                    aria-label="ปิดหน้าต่างพรีวิวสื่อประชาสัมพันธ์"
-                    className="inline-flex items-center gap-1 font-semibold text-slate-600 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
-                  >
-                    <CloseIcon className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* พื้นที่แสดงภาพขนาดเต็มโดยไม่ครอป */}
-              <div className="relative bg-slate-100 dark:bg-black">
-                <div className="relative h-[64vh] min-h-[300px] max-h-[680px] w-full">
-                  <Image
-                    src={previewItem.imageUrl}
-                    alt={previewItem.title}
-                    fill
-                    sizes="(max-width: 1024px) 95vw, 896px"
-                    unoptimized={previewItem.imageUrl
-                      .toLowerCase()
-                      .endsWith(".svg")}
-                    className="object-contain p-3 sm:p-5"
-                    priority
-                  />
-                </div>
-              </div>
-
-              {/* คำอธิบายใต้ภาพและปุ่มปิด */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-5 py-3.5 sm:px-6 dark:border-dark-border">
-                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                  {previewItem.description}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setPreviewItem(null)}
-                  className="shrink-0 text-xs font-semibold text-slate-600 transition-colors hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
-                >
-                  ปิดหน้าต่าง
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+      {/* แสดงเฉพาะตัวรูปภาพขนาดเต็ม ไร้กรอบหน้าต่างพรีวิว */}
+      <PureImageViewer
+        image={
+          previewItem
+            ? { src: previewItem.imageUrl, alt: previewItem.title }
+            : null
+        }
+        onClose={() => setPreviewItem(null)}
+      />
     </div>
   );
 }

@@ -3,42 +3,30 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import type { MediaImage } from "@/data/media";
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  CloseIcon,
-} from "@/components/ui/Icons";
+import { CloseIcon } from "@/components/ui/Icons";
 
-interface ImageLightboxProps {
-  images: readonly MediaImage[];
-  activeIndex: number | null;
+export interface ViewableImage {
+  src: string;
+  alt: string;
+  title?: string;
+}
+
+interface PureImageViewerProps {
+  image: ViewableImage | null;
   onClose: () => void;
-  onSelect: (index: number) => void;
 }
 
 /**
- * หน้าต่างขยายดูภาพขนาดเต็มจอ (Lightbox) สไตล์มินิมอลไร้เงาและไร้ขอบมน
+ * ตัวแสดงรูปภาพขนาดเต็มแบบเรียบง่าย — แสดงเฉพาะรูปภาพพร้อมหัวข้อภาพลอยบนพื้นหลังมืด
+ * ไม่มีกรอบหน้าต่างพรีวิวหรือแถบเครื่องมือ ปิดได้ด้วยการคลิกนอกภาพ กดปุ่มปิด หรือกด Esc
  */
-export function ImageLightbox({
-  images,
-  activeIndex,
-  onClose,
-  onSelect,
-}: ImageLightboxProps) {
-  const isOpen = activeIndex !== null && images[activeIndex] !== undefined;
-  const total = images.length;
-
+export function PureImageViewer({ image, onClose }: PureImageViewerProps) {
   useEffect(() => {
-    if (!isOpen || activeIndex === null) return;
+    if (!image) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
-      } else if (event.key === "ArrowRight" && total > 1) {
-        onSelect((activeIndex + 1) % total);
-      } else if (event.key === "ArrowLeft" && total > 1) {
-        onSelect((activeIndex - 1 + total) % total);
       }
     };
 
@@ -50,130 +38,77 @@ export function ImageLightbox({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, activeIndex, total, onClose, onSelect]);
+  }, [image, onClose]);
 
-  if (!isOpen || activeIndex === null || typeof document === "undefined") {
+  if (!image || typeof document === "undefined") {
     return null;
   }
 
-  const current = images[activeIndex];
-  const isSvg = current.src.toLowerCase().endsWith(".svg");
+  const isSvg = image.src.toLowerCase().endsWith(".svg");
+  const displayTitle = image.title ?? image.alt;
 
   return createPortal(
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={current.alt}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      aria-label={displayTitle}
+      onClick={onClose}
+      className="animate-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-8"
     >
-      <div
-        aria-hidden="true"
+      {/* ปุ่มปิดมุมขวาบนแบบเรียบ ไร้กรอบ */}
+      <button
+        type="button"
         onClick={onClose}
-        className="animate-backdrop fixed inset-0 bg-navy-950/90"
-      />
+        aria-label="ปิดรูปภาพ"
+        className="fixed right-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center text-white/80 transition-colors hover:text-white sm:right-6 sm:top-6"
+      >
+        <CloseIcon className="h-6 w-6" />
+      </button>
 
-      <div className="animate-modal-panel relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border-y border-white/20 bg-navy-950 text-white">
-        {/* แถบด้านบน: ตัวนับรูปและปุ่มปิด */}
-        <div className="flex items-center justify-between gap-3 border-b border-white/15 px-5 py-3.5">
-          <div className="flex items-baseline gap-3 text-xs">
-            {total > 1 && (
-              <span className="font-mono font-bold text-medical-300">
-                0{activeIndex + 1} / 0{total}
-              </span>
-            )}
-            <span className="line-clamp-1 font-medium text-slate-200">
-              {current.alt}
-            </span>
-          </div>
+      {/* แสดงเฉพาะรูปภาพคู่กับหัวข้อของภาพแบบเรียบ ไร้กรอบหน้าต่างพรีวิว */}
+      <figure className="animate-modal-panel relative z-10 flex max-h-[92vh] max-w-[92vw] flex-col items-center gap-3.5">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={1600}
+          height={1600}
+          sizes="92vw"
+          unoptimized={isSvg}
+          priority
+          onClick={(event) => event.stopPropagation()}
+          className="h-auto max-h-[calc(90vh-4rem)] w-auto max-w-[92vw] select-none object-contain"
+        />
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="ปิดหน้าต่างดูภาพขยาย"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 transition-colors hover:text-white"
+        {displayTitle && (
+          <figcaption
+            onClick={(event) => event.stopPropagation()}
+            className="max-w-2xl text-center text-sm font-semibold leading-snug tracking-tight text-white/95 sm:text-base"
           >
-            <span>ปิด</span>
-            <CloseIcon className="h-4 w-4" />
-          </button>
-        </div>
-
-        {/* พื้นที่ภาพหลัก + ปุ่มเลื่อนซ้าย-ขวา */}
-        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black p-3 sm:p-6">
-          <div className="relative h-[calc(92vh-195px)] min-h-[260px] max-h-[76vh] w-full">
-            <Image
-              src={current.src}
-              alt={current.alt}
-              fill
-              sizes="(max-width: 1024px) 95vw, 960px"
-              unoptimized={isSvg}
-              className="object-contain"
-              priority
-            />
-          </div>
-
-          {total > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={() => onSelect((activeIndex - 1 + total) % total)}
-                aria-label="ภาพก่อนหน้า"
-                className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-navy-950/75 text-white transition-colors hover:bg-medical-600"
-              >
-                <ChevronLeftIcon className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onSelect((activeIndex + 1) % total)}
-                aria-label="ภาพถัดไป"
-                className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center bg-navy-950/75 text-white transition-colors hover:bg-medical-600"
-              >
-                <ChevronRightIcon className="h-5 w-5" />
-              </button>
-            </>
-          )}
-        </div>
-
-        {/* คำบรรยายใต้ภาพและแถบเลือกภาพย่อ */}
-        <div className="border-t border-white/15 bg-navy-950 px-5 py-4">
-          {current.caption && (
-            <p className="text-center text-xs leading-relaxed text-slate-200 sm:text-sm">
-              {current.caption}
-            </p>
-          )}
-
-          {total > 1 && (
-            <div className="mt-3 flex items-center justify-center gap-2 overflow-x-auto pb-1">
-              {images.map((img, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
-                  <button
-                    key={`${img.src}-${idx}`}
-                    type="button"
-                    onClick={() => onSelect(idx)}
-                    aria-label={`ดูภาพที่ ${idx + 1}: ${img.alt}`}
-                    aria-current={isSelected ? "true" : undefined}
-                    className={`relative h-12 w-18 shrink-0 overflow-hidden border-b-2 transition-all ${
-                      isSelected
-                        ? "border-medical-300 opacity-100"
-                        : "border-transparent opacity-50 hover:opacity-85"
-                    }`}
-                  >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="72px"
-                      unoptimized={img.src.toLowerCase().endsWith(".svg")}
-                      className="object-cover object-top"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
+            {displayTitle}
+          </figcaption>
+        )}
+      </figure>
     </div>,
     document.body
   );
+}
+
+interface ImageLightboxProps {
+  images: readonly ViewableImage[];
+  activeIndex: number | null;
+  onClose: () => void;
+}
+
+/** แสดงเฉพาะรูปภาพที่คลิกจากแกลเลอรีหรือเนื้อหา (ไร้หน้าต่างพรีวิว) */
+export function ImageLightbox({
+  images,
+  activeIndex,
+  onClose,
+}: ImageLightboxProps) {
+  const current =
+    activeIndex !== null && images[activeIndex] !== undefined
+      ? images[activeIndex]
+      : null;
+
+  return <PureImageViewer image={current} onClose={onClose} />;
 }

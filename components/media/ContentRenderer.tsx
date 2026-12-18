@@ -70,8 +70,8 @@ export function ContentRenderer({
               <button
                 type="button"
                 onClick={() => setActiveImageIndex(lightBoxIdx)}
-                aria-label={`ขยายดูภาพ: ${block.alt}`}
-                className="group relative block aspect-[16/9] w-full overflow-hidden bg-navy-950/5 text-left dark:bg-navy-950/40"
+                aria-label={`คลิกเพื่อดูรูปภาพ: ${block.alt}`}
+                className="group/media relative block aspect-[16/9] w-full cursor-zoom-in overflow-hidden bg-navy-950/5 text-left dark:bg-navy-950/40"
               >
                 <Image
                   src={block.src}
@@ -79,11 +79,16 @@ export function ContentRenderer({
                   fill
                   sizes="(max-width: 768px) 100vw, 1180px"
                   unoptimized={isSvg}
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  className="object-cover transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
                 />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-navy-950/75 px-3 py-1 font-mono text-[11px] font-medium text-white transition-colors group-hover:bg-medical-600">
-                  <ZoomInIcon className="h-3.5 w-3.5" />
-                  <span>ขยายภาพ</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100 group-focus-visible/media:opacity-100 group-active/media:opacity-100"
+                >
+                  <ZoomInIcon className="h-6 w-6 translate-y-1.5 transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0" />
+                  <span className="translate-y-1.5 border-b border-white/75 pb-0.5 text-xs font-semibold tracking-wide transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0">
+                    คลิกเพื่อดูรูปภาพ
+                  </span>
                 </span>
               </button>
 
@@ -101,7 +106,6 @@ export function ContentRenderer({
         images={inlineImages}
         activeIndex={activeImageIndex}
         onClose={() => setActiveImageIndex(null)}
-        onSelect={setActiveImageIndex}
       />
     </>
   );

@@ -94,13 +94,17 @@ export function PortfolioBoard({
                 key={project.slug}
                 className="group flex h-full flex-col border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
               >
-                <Link href={`/portfolio/${project.slug}`} className="block">
+                <Link
+                  href={`/portfolio/${project.slug}`}
+                  className="group/cover block"
+                >
                   <CoverArtwork
                     src={project.coverImage}
                     alt={project.title}
                     badge={project.category}
                     code={`${project.code} · ${project.year}`}
                     theme={project.accentTheme}
+                    hoverLabel="อ่านรายละเอียด"
                   />
                 </Link>
 
@@ -182,13 +186,17 @@ export function PortfolioBoard({
                 key={project.slug}
                 className="group flex flex-col border-b border-slate-200 pb-8 dark:border-dark-border"
               >
-                <Link href={`/portfolio/${project.slug}`} className="block">
+                <Link
+                  href={`/portfolio/${project.slug}`}
+                  className="group/cover block"
+                >
                   <CoverArtwork
                     src={project.coverImage}
                     alt={project.title}
                     badge={project.category}
                     code={`${project.code} · ${project.year}`}
                     theme={project.accentTheme}
+                    hoverLabel="อ่านรายละเอียด"
                   />
                 </Link>
 

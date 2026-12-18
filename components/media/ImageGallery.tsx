@@ -65,8 +65,8 @@ export function ImageGallery({
               <button
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                aria-label={`ขยายดูภาพที่ ${index + 1}: ${img.alt}`}
-                className="relative block aspect-[16/10] w-full overflow-hidden bg-navy-950/5 text-left dark:bg-navy-950/40"
+                aria-label={`คลิกเพื่อดูรูปภาพที่ ${index + 1}: ${img.alt}`}
+                className="group/media relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-navy-950/5 text-left dark:bg-navy-950/40"
               >
                 <Image
                   src={img.src}
@@ -74,10 +74,16 @@ export function ImageGallery({
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
                   unoptimized={isSvg}
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="object-cover transition-all duration-300 ease-out group-hover/media:scale-[1.04] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.04] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.04] group-active/media:blur-[3px]"
                 />
-                <span className="absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center bg-navy-950/75 text-white transition-colors group-hover:bg-medical-600">
-                  <ZoomInIcon className="h-4 w-4" />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100 group-focus-visible/media:opacity-100 group-active/media:opacity-100"
+                >
+                  <ZoomInIcon className="h-5 w-5 translate-y-1.5 transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0 sm:h-6 sm:w-6" />
+                  <span className="translate-y-1.5 border-b border-white/75 pb-0.5 text-[11px] font-semibold tracking-wide transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0 sm:text-xs">
+                    คลิกเพื่อดูรูปภาพ
+                  </span>
                 </span>
               </button>
 
@@ -95,7 +101,6 @@ export function ImageGallery({
         images={images}
         activeIndex={activeIndex}
         onClose={() => setActiveIndex(null)}
-        onSelect={setActiveIndex}
       />
     </section>
   );

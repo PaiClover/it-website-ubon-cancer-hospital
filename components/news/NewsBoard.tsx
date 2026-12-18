@@ -115,13 +115,14 @@ export function NewsBoard({
                 key={item.slug}
                 className="group flex h-full flex-col border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
               >
-                <Link href={`/news/${item.slug}`} className="block">
+                <Link href={`/news/${item.slug}`} className="group/cover block">
                   <CoverArtwork
                     src={item.coverImage}
                     alt={item.title}
                     badge={item.category}
                     code={item.isUrgent ? "ALERT" : undefined}
                     theme={item.accentTheme}
+                    hoverLabel="อ่านรายละเอียด"
                   />
                 </Link>
 
@@ -202,13 +203,14 @@ export function NewsBoard({
                 key={item.slug}
                 className="group flex flex-col border-b border-slate-200 pb-8 dark:border-dark-border"
               >
-                <Link href={`/news/${item.slug}`} className="block">
+                <Link href={`/news/${item.slug}`} className="group/cover block">
                   <CoverArtwork
                     src={item.coverImage}
                     alt={item.title}
                     badge={item.category}
                     code={item.isUrgent ? "ALERT" : undefined}
                     theme={item.accentTheme}
+                    hoverLabel="อ่านรายละเอียด"
                   />
                 </Link>
 

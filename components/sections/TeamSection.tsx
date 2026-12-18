@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useLayoutEffect, useState } from "react";
 import Image from "next/image";
 import { SITE_CONFIG } from "@/data/site";
 import {
@@ -11,7 +10,8 @@ import {
   type TeamMember,
 } from "@/data/team";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { CloseIcon, ZoomInIcon } from "@/components/ui/Icons";
+import { PureImageViewer } from "@/components/media/ImageLightbox";
+import { ZoomInIcon } from "@/components/ui/Icons";
 
 function MemberAvatar({
   member,
@@ -31,8 +31,8 @@ function MemberAvatar({
       <button
         type="button"
         onClick={onPreview}
-        aria-label={`ขยายดูรูปภาพของ ${member.name}`}
-        className={`group/photo relative block cursor-zoom-in overflow-hidden bg-slate-100 dark:bg-dark-elevated ${frameClass}`}
+        aria-label={`คลิกเพื่อดูรูปภาพของ ${member.name}`}
+        className={`group/media relative block cursor-zoom-in overflow-hidden bg-slate-100 dark:bg-dark-elevated ${frameClass}`}
       >
         <Image
           src={member.photo}
@@ -44,13 +44,16 @@ function MemberAvatar({
               : "(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px"
           }
           unoptimized={isSvg}
-          className="object-cover object-top transition-transform duration-500 ease-out group-hover/photo:scale-[1.03]"
+          className="object-cover object-top transition-all duration-300 ease-out group-hover/media:scale-[1.04] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.04] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.04] group-active/media:blur-[3px]"
         />
         <span
           aria-hidden="true"
-          className="absolute bottom-2 right-2 inline-flex h-7 w-7 items-center justify-center bg-navy-950/70 text-white opacity-85 transition-colors group-hover/photo:bg-medical-600 group-hover/photo:opacity-100"
+          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100 group-focus-visible/media:opacity-100 group-active/media:opacity-100"
         >
-          <ZoomInIcon className="h-3.5 w-3.5" />
+          <ZoomInIcon className="h-5 w-5 translate-y-1.5 transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0 sm:h-6 sm:w-6" />
+          <span className="translate-y-1.5 border-b border-white/75 pb-0.5 text-[11px] font-semibold tracking-wide transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0 sm:text-xs">
+            คลิกเพื่อดูรูปภาพ
+          </span>
         </span>
       </button>
     );
@@ -99,30 +102,10 @@ export function TeamSection() {
   const [previewMember, setPreviewMember] = useState<TeamMember | null>(null);
   const hasAnyPhoto = TEAM_MEMBERS.some((member) => Boolean(member.photo));
 
-  // ปิดหน้าต่างพรีวิวอัตโนมัติเมื่อเปลี่ยนหน้าภายใต้ Next.js 16 Activity
+  // ปิดตัวแสดงรูปภาพอัตโนมัติเมื่อเปลี่ยนหน้าภายใต้ Next.js 16 Activity
   useLayoutEffect(() => {
     return () => setPreviewMember(null);
   }, []);
-
-  // ล็อกการเลื่อนพื้นหลังและรองรับปุ่ม Esc ขณะเปิดหน้าต่างพรีวิวบุคลากร
-  useEffect(() => {
-    if (!previewMember) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setPreviewMember(null);
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [previewMember]);
 
   return (
     <section
@@ -219,89 +202,18 @@ export function TeamSection() {
         ))}
       </div>
 
-      {/* หน้าต่างพรีวิวรูปภาพบุคลากรเฉพาะท่านที่เลือก (แผ่นเรียบคมชัด ไร้เงา) */}
-      {previewMember &&
-        previewMember.photo &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="team-preview-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-          >
-            <div
-              aria-hidden="true"
-              onClick={() => setPreviewMember(null)}
-              className="animate-backdrop fixed inset-0 bg-navy-950/75"
-            />
-
-            <div className="animate-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas sm:max-w-lg dark:border-medical-400/60 dark:bg-dark-canvas">
-              <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5 dark:border-dark-border">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                  {SITE_CONFIG.shortCode} · Profile Preview
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPreviewMember(null)}
-                  aria-label="ปิดหน้าต่างพรีวิวรูปภาพบุคลากร"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
-                >
-                  <span>ปิด</span>
-                  <CloseIcon className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="relative bg-navy-950">
-                <div className="relative h-[56vh] min-h-[280px] max-h-[520px] w-full">
-                  <Image
-                    src={previewMember.photo}
-                    alt={`${previewMember.name} — ${previewMember.position}`}
-                    fill
-                    sizes="(max-width: 640px) 92vw, 512px"
-                    unoptimized={previewMember.photo
-                      .toLowerCase()
-                      .endsWith(".svg")}
-                    className="object-contain"
-                    priority
-                  />
-                </div>
-              </div>
-
-              <div className="overflow-y-auto px-6 py-5 text-center">
-                {previewMember.roleLabel && (
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                    {previewMember.roleLabel}
-                  </p>
-                )}
-
-                <h3
-                  id="team-preview-title"
-                  className="mt-1.5 text-xl font-bold tracking-tight text-navy-900 dark:text-slate-100"
-                >
-                  {previewMember.name}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
-                  {previewMember.position}
-                </p>
-                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                  {SITE_CONFIG.groupName} · {SITE_CONFIG.hospitalName}
-                </p>
-              </div>
-
-              <div className="flex items-center justify-end border-t border-slate-200 px-6 py-3.5 dark:border-dark-border">
-                <button
-                  type="button"
-                  onClick={() => setPreviewMember(null)}
-                  className="border-b border-navy-900 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
-                >
-                  ปิดหน้าต่าง
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+      {/* แสดงเฉพาะรูปภาพบุคลากรที่เลือกแบบเต็มสัดส่วน ไร้กรอบหน้าต่างพรีวิว */}
+      <PureImageViewer
+        image={
+          previewMember?.photo
+            ? {
+                src: previewMember.photo,
+                alt: `${previewMember.name} — ${previewMember.position}`,
+              }
+            : null
+        }
+        onClose={() => setPreviewMember(null)}
+      />
     </section>
   );
 }
