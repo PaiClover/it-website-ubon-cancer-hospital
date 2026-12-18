@@ -81,40 +81,40 @@ export function ServiceFormsSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`เปิดแบบฟอร์มขอใช้บริการ ${form.title} (เปิดในแท็บใหม่)`}
-              className="group flex h-full flex-col justify-between border-y border-slate-200 py-6 transition-colors dark:border-dark-border"
+              className="group flex h-full flex-col justify-between border-y border-slate-200 py-4 transition-colors sm:py-6 dark:border-dark-border"
             >
               <div>
                 {/* ลำดับ ไอคอนไร้กรอบ และรหัสแบบฟอร์ม */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-sm font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                <div className="flex items-center justify-between gap-2 sm:gap-3">
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <span className="font-mono text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className={ICON_COLOR_MAP[form.icon]}>
                       <ServiceFormIcon icon={form.icon} />
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] tracking-wider text-slate-400">
+                  <span className="font-mono text-[10px] tracking-wider text-slate-400 sm:text-[11px]">
                     {form.code}
                   </span>
                 </div>
 
                 {/* ชื่อบริการและคำอธิบาย */}
-                <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                <h3 className="mt-3 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-4 sm:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
                   {form.title}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-none sm:text-sm dark:text-slate-300">
                   {form.description}
                 </p>
               </div>
 
               {/* แถบลิงก์เปิดแบบฟอร์มด้านล่าง */}
-              <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-4 dark:border-dark-border">
-                <span className="font-mono text-[11px] text-slate-400">
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-4 sm:pt-4 dark:border-dark-border">
+                <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">
                   Google Forms
                 </span>
-                <span className="inline-flex items-center gap-1.5 border-b border-navy-900/40 pb-0.5 text-xs font-bold text-navy-900 transition-colors group-hover:border-medical-600 group-hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-100 dark:group-hover:border-medical-300 dark:group-hover:text-medical-300">
+                <span className="inline-flex items-center gap-1 border-b border-navy-900/40 pb-0.5 text-[11px] font-bold text-navy-900 transition-colors group-hover:border-medical-600 group-hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:border-slate-400/50 dark:text-slate-100 dark:group-hover:border-medical-300 dark:group-hover:text-medical-300">
                   <span>กรอกแบบฟอร์ม</span>
                   <ExternalLinkIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>

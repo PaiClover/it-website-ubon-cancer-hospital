@@ -100,22 +100,22 @@ export function CoverArtwork({
       </svg>
 
       {/* ตัวอักษรกำกับมุมภาพสไตล์เพลตนิตยสาร */}
-      <div className="relative flex h-full flex-col justify-between p-5">
-        <div className="flex items-baseline justify-between gap-2 border-b border-white/15 pb-2.5">
+      <div className="relative flex h-full flex-col justify-between p-3 sm:p-5">
+        <div className="flex items-baseline justify-between gap-2 border-b border-white/15 pb-1.5 sm:pb-2.5">
           <span
-            className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${style.accentText}`}
+            className={`truncate font-mono text-[9px] font-semibold uppercase tracking-[0.12em] sm:text-[11px] sm:tracking-[0.14em] ${style.accentText}`}
           >
             {badge}
           </span>
           {code && (
-            <span className="font-mono text-[11px] tracking-wider text-white/75">
+            <span className="shrink-0 font-mono text-[9px] tracking-wider text-white/75 sm:text-[11px]">
               {code}
             </span>
           )}
         </div>
 
         <div className="flex items-end justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+          <span className="truncate font-mono text-[8px] uppercase tracking-[0.14em] text-white/60 sm:text-[10px] sm:tracking-[0.2em]">
             IT · UBON RATCHATHANI CANCER HOSPITAL
           </span>
         </div>

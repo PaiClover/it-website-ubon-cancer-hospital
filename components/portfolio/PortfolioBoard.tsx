@@ -92,7 +92,7 @@ export function PortfolioBoard({
             return (
               <article
                 key={project.slug}
-                className="group flex h-full flex-col border-b border-slate-200 pb-8 dark:border-dark-border"
+                className="group flex h-full flex-col border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
               >
                 <Link href={`/portfolio/${project.slug}`} className="block">
                   <CoverArtwork
@@ -104,55 +104,64 @@ export function PortfolioBoard({
                   />
                 </Link>
 
-                <div className="mt-5 flex flex-1 flex-col">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="mt-3 flex flex-1 flex-col sm:mt-5">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:gap-2 sm:text-xs">
                     <span
                       className={`font-semibold ${STATUS_TEXT_CLASS[project.status]}`}
                     >
                       {project.status}
                     </span>
-                    <div className="flex items-center gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                      <span>{project.code}</span>
-                      <span aria-hidden="true">·</span>
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500 sm:gap-2 sm:text-[11px] dark:text-slate-400">
+                      <span className="hidden sm:inline">{project.code}</span>
+                      <span aria-hidden="true" className="hidden sm:inline">
+                        ·
+                      </span>
                       <span>ปี {project.year}</span>
                       {imageCount > 0 && (
                         <>
-                          <span aria-hidden="true">·</span>
-                          <span>{imageCount} ภาพ</span>
+                          <span aria-hidden="true" className="hidden sm:inline">
+                            ·
+                          </span>
+                          <span className="hidden sm:inline">
+                            {imageCount} ภาพ
+                          </span>
                         </>
                       )}
                     </div>
                   </div>
 
-                  <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                  <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg md:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
                     <Link href={`/portfolio/${project.slug}`}>
                       {project.title}
                     </Link>
                   </h3>
 
-                  <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-3 sm:flex-none sm:text-sm dark:text-slate-300">
                     {project.summary}
                   </p>
 
                   {project.outcomes[0] && (
-                    <p className="mt-4 border-l-2 border-medical-500/60 pl-3 text-xs leading-relaxed text-slate-700 dark:border-medical-400/60 dark:text-slate-300">
+                    <p className="mt-4 hidden border-l-2 border-medical-500/60 pl-3 text-xs leading-relaxed text-slate-700 sm:block dark:border-medical-400/60 dark:text-slate-300">
                       <span className="line-clamp-2">{project.outcomes[0]}</span>
                     </p>
                   )}
 
-                  <p className="mt-4 flex-1 font-mono text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  <p className="mt-4 hidden font-mono text-[11px] leading-relaxed text-slate-500 sm:block sm:flex-1 dark:text-slate-400">
                     {project.techStack.slice(0, 3).join(" · ")}
                     {project.techStack.length > 3
                       ? ` · +${project.techStack.length - 3}`
                       : ""}
                   </p>
 
-                  <div className="mt-6 border-t border-slate-200/80 pt-4 dark:border-dark-border">
+                  <div className="mt-4 border-t border-slate-200/80 pt-3 sm:mt-6 sm:pt-4 dark:border-dark-border">
                     <Link
                       href={`/portfolio/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-medical-600 transition-colors hover:text-navy-900 dark:text-medical-300 dark:hover:text-white"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-medical-600 transition-colors hover:text-navy-900 sm:gap-1.5 sm:text-xs dark:text-medical-300 dark:hover:text-white"
                     >
-                      <span>ดูรายละเอียดผลงานและผลลัพธ์</span>
+                      <span>
+                        ดูรายละเอียด
+                        <span className="hidden sm:inline">ผลงานและผลลัพธ์</span>
+                      </span>
                       <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                   </div>

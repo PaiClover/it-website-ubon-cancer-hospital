@@ -131,24 +131,24 @@ export function DocumentsBoard({
             return (
               <article
                 key={doc.id}
-                className="group flex h-full flex-col justify-between border-y border-slate-200 py-6 dark:border-dark-border"
+                className="group flex h-full flex-col justify-between border-y border-slate-200 py-4 sm:py-6 dark:border-dark-border"
               >
                 <div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-sm font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                  <div className="flex items-baseline justify-between gap-2 sm:gap-3">
+                    <div className="flex items-baseline gap-2 sm:gap-3">
+                      <span className="font-mono text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-navy-900 dark:text-slate-200">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-navy-900 sm:text-[11px] dark:text-slate-200">
                         {format.label}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">
                       {doc.code}
                     </span>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 sm:mt-4 sm:gap-x-2 sm:text-xs dark:text-slate-400">
                     <span className="font-semibold text-medical-600 dark:text-medical-400">
                       {doc.category}
                     </span>
@@ -158,24 +158,26 @@ export function DocumentsBoard({
                     </time>
                   </div>
 
-                  <h3 className="mt-2.5 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                  <h3 className="mt-1.5 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-2.5 sm:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
                     {doc.title}
                   </h3>
 
-                  <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
                     {doc.description}
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200/80 pt-4 dark:border-dark-border">
+                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-x-5 sm:pt-4 dark:border-dark-border">
                   {canPreview && (
                     <button
                       type="button"
                       onClick={() => setPreviewDoc(doc)}
-                      className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                      className="inline-flex items-center gap-1 border-b border-medical-600 pb-0.5 text-[11px] font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 sm:gap-1.5 sm:text-xs dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                     >
                       <EyeIcon className="h-3.5 w-3.5" />
-                      <span>เปิดดูเอกสาร</span>
+                      <span>
+                        เปิดดู<span className="hidden sm:inline">เอกสาร</span>
+                      </span>
                     </button>
                   )}
 
@@ -183,7 +185,7 @@ export function DocumentsBoard({
                     href={doc.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 underline-offset-4 transition-colors hover:text-navy-900 hover:underline dark:text-slate-300 dark:hover:text-white"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 underline-offset-4 transition-colors hover:text-navy-900 hover:underline sm:text-xs dark:text-slate-300 dark:hover:text-white"
                   >
                     <ExternalLinkIcon className="h-3.5 w-3.5" />
                     <span>แท็บใหม่</span>
@@ -192,7 +194,7 @@ export function DocumentsBoard({
                   <a
                     href={doc.fileUrl}
                     download
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-100 dark:hover:text-medical-300"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-navy-900 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:text-xs dark:text-slate-100 dark:hover:text-medical-300"
                   >
                     <DownloadIcon className="h-3.5 w-3.5" />
                     <span>ดาวน์โหลด</span>
