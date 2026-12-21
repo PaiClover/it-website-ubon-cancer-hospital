@@ -375,18 +375,8 @@ export function DocumentsBoard({
                 )}
               </div>
 
-              {/* แถบคำแนะนำด้านล่าง */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-5 py-3.5 sm:px-6 dark:border-dark-border">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  หากไม่แสดงตัวอย่างในกรอบ สามารถกด{" "}
-                  <strong className="font-semibold text-navy-900 dark:text-slate-200">
-                    เปิดแท็บใหม่
-                  </strong>{" "}
-                  หรือ{" "}
-                  <strong className="font-semibold text-navy-900 dark:text-slate-200">
-                    ดาวน์โหลด
-                  </strong>
-                </p>
+              {/* แถบปิดหน้าต่างด้านล่าง */}
+              <div className="flex items-center justify-end border-t border-slate-200 px-5 py-3.5 sm:px-6 dark:border-dark-border">
                 <button
                   type="button"
                   onClick={() => setPreviewDoc(null)}

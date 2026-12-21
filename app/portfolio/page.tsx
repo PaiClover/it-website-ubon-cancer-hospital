@@ -34,7 +34,7 @@ export default function PortfolioPage() {
           </span>
         </nav>
 
-        <div className="animate-hero-in mt-6 border-b border-slate-200 pb-8 dark:border-dark-border">
+        <div className="animate-hero-in mt-6 flex flex-col gap-5 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
           <div className="max-w-3xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
               IT Showcase Board
@@ -46,10 +46,18 @@ export default function PortfolioPage() {
               รวมผลงานพัฒนาระบบ บริการดิจิทัล โครงสร้างเครือข่าย และความปลอดภัยไซเบอร์
             </p>
           </div>
+
+          <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+            ผลงานทั้งหมด{" "}
+            <span className="text-lg font-bold text-medical-600 dark:text-medical-300">
+              {projects.length}
+            </span>{" "}
+            รายการ
+          </p>
         </div>
       </section>
 
-      {/* บอร์ดแสดงผลงานพร้อมตัวกรอง */}
+      {/* บอร์ดแสดงผลงานพร้อมตัวกรองและหน้าต่างพรีวิว */}
       <section className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-24">
         <ScrollReveal>
           <PortfolioBoard items={projects} showFilters />

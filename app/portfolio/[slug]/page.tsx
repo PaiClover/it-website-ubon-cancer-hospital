@@ -45,14 +45,10 @@ function PortfolioDetailSkeleton() {
         <div className="h-10 w-3/4 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
         <div className="h-5 w-4/5 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
         <div className="aspect-[21/8] w-full animate-pulse bg-slate-200 dark:bg-dark-elevated" />
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-9">
-            <div className="h-24 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
-            <div className="h-24 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
-          </div>
-          <div className="space-y-4 lg:col-span-3">
-            <div className="h-24 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
-          </div>
+        <div className="space-y-3 pt-4">
+          <div className="h-4 w-full animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
+          <div className="h-4 w-full animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
+          <div className="h-4 w-2/3 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
         </div>
       </div>
     </div>
@@ -133,106 +129,62 @@ async function PortfolioDetailContent({
           />
         </div>
 
-        {/* เนื้อหาหลัก 9 คอลัมน์ + ข้อมูลจำเพาะ 3 คอลัมน์ คั่นด้วยพื้นที่ว่างและเส้นบาง */}
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="divide-y divide-slate-200 border-t border-slate-200 lg:col-span-9 dark:divide-dark-border dark:border-dark-border">
-            <section className="py-8">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                01 — Challenge
-              </p>
-              <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
-                โจทย์และความท้าทายเดิม
-              </h2>
-              <p className="mt-3 text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300">
-                {project.challenge}
-              </p>
-            </section>
-
-            <section className="py-8">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                02 — Solution
-              </p>
-              <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
-                แนวทางการออกแบบและพัฒนา
-              </h2>
-              <p className="mt-3 text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300">
-                {project.solution}
-              </p>
-
-              {project.details && project.details.length > 0 && (
-                <div className="mt-8 border-t border-slate-200/80 pt-8 dark:border-dark-border">
-                  <ContentRenderer
-                    blocks={project.details}
-                    className="space-y-5 text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300"
-                  />
-                </div>
-              )}
-            </section>
-
-            <section className="py-8">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                03 — Key Outcomes
-              </p>
-              <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
-                ผลลัพธ์และประโยชน์ที่เกิดขึ้น
-              </h2>
-              <ul className="mt-5 space-y-3.5">
-                {project.outcomes.map((outcome, idx) => (
-                  <li
-                    key={outcome}
-                    className="flex items-baseline gap-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-200"
-                  >
-                    <span className="font-mono text-xs font-bold text-medical-600 dark:text-medical-400">
-                      0{idx + 1}
-                    </span>
-                    <span>{outcome}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
-
-          {/* คอลัมน์ข้อมูลจำเพาะสไตล์สารบัญนิตยสาร */}
-          <aside className="divide-y divide-slate-200 border-t border-slate-200 lg:col-span-3 dark:divide-dark-border dark:border-dark-border">
-            <div className="py-6">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                Tech Stack
-              </p>
-              <h2 className="mt-1 text-sm font-bold text-navy-900 dark:text-slate-100">
-                เทคโนโลยีและมาตรฐานที่ใช้
-              </h2>
-              <ul className="mt-3 space-y-1.5 font-mono text-xs text-slate-600 dark:text-slate-300">
-                {project.techStack.map((tech) => (
-                  <li key={tech} className="flex items-center gap-2">
-                    <span className="h-px w-2.5 bg-medical-500" />
-                    <span>{tech}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="py-6">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                Target Users
-              </p>
-              <h2 className="mt-1 text-sm font-bold text-navy-900 dark:text-slate-100">
-                กลุ่มผู้ใช้งานหลัก
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                {project.targetUsers}
-              </p>
-            </div>
-
-            <div className="py-6">
-              <Link
-                href="/portfolio"
-                className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+        {/* สรุปผลลัพธ์สำคัญคั่นด้วยเส้นแนวนอนบาง (รูปแบบเดียวกับหน้าข่าวสาร) */}
+        <section className="mt-10 border-y border-slate-200 py-7 dark:border-dark-border">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+            Key Outcomes — ผลลัพธ์และประโยชน์ที่เกิดขึ้น
+          </h2>
+          <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
+            {project.outcomes.map((outcome, idx) => (
+              <li
+                key={outcome}
+                className="flex items-baseline gap-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-200"
               >
-                <ArrowLeftIcon className="h-4 w-4" />
-                <span>กลับหน้าบอร์ดแสดงผลงาน</span>
-              </Link>
+                <span className="font-mono text-xs font-bold text-medical-600 dark:text-medical-400">
+                  0{idx + 1}
+                </span>
+                <span>{outcome}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* เนื้อหารายละเอียดผลงานเต็มความกว้างพร้อมรูปภาพแทรกระหว่างย่อหน้า */}
+        <div className="mt-10 space-y-8 text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300">
+          <section>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+              01 — Challenge
+            </p>
+            <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
+              โจทย์และความท้าทายเดิม
+            </h2>
+            <p className="mt-3">{project.challenge}</p>
+          </section>
+
+          <section className="border-t border-slate-200/80 pt-8 dark:border-dark-border">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+              02 — Solution
+            </p>
+            <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
+              แนวทางการออกแบบและพัฒนา
+            </h2>
+            <p className="mt-3">{project.solution}</p>
+          </section>
+
+          {project.details && project.details.length > 0 && (
+            <div className="border-t border-slate-200/80 pt-8 dark:border-dark-border">
+              <ContentRenderer blocks={project.details} />
             </div>
-          </aside>
+          )}
+
+          <section className="border-t border-slate-200/80 pt-6 text-sm dark:border-dark-border">
+            <span className="font-semibold text-navy-900 dark:text-slate-100">
+              กลุ่มผู้ใช้งานหลัก:{" "}
+            </span>
+            <span className="text-slate-600 dark:text-slate-300">
+              {project.targetUsers}
+            </span>
+          </section>
         </div>
 
         {/* แกลเลอรีภาพหน้าจอและภาพประกอบผลงาน */}
@@ -243,6 +195,23 @@ async function PortfolioDetailContent({
             subtitle="คลิกที่ภาพเพื่อขยายขนาดใหญ่"
           />
         )}
+
+        {/* แท็กเทคโนโลยีและลิงก์กลับหน้าบอร์ดแสดงผลงาน (รูปแบบเดียวกับหน้าข่าวสาร) */}
+        <div className="mt-12 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-dark-border">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-slate-500 dark:text-slate-400">
+            {project.techStack.map((tech) => (
+              <span key={tech}>#{tech}</span>
+            ))}
+          </div>
+
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+          >
+            <ArrowLeftIcon className="h-4 w-4" />
+            <span>กลับหน้าบอร์ดแสดงผลงาน</span>
+          </Link>
+        </div>
       </div>
 
       {/* ผลงานอื่นจากทีมงานเทคโนโลยีสารสนเทศ */}
