@@ -39,22 +39,3 @@ export function extractContentSearchText(
     })
     .join(" ");
 }
-
-/** นับจำนวนรูปภาพที่ไม่ซ้ำกันภายในข่าวหรือผลงาน (รวมทั้งรูปแทรกในเนื้อหาและแกลเลอรี) */
-export function countEmbeddedImages(
-  blocks?: readonly ContentBlock[],
-  gallery?: readonly MediaImage[]
-): number {
-  const uniqueSources = new Set<string>();
-  if (blocks) {
-    for (const block of blocks) {
-      if (isImageBlock(block)) uniqueSources.add(block.src);
-    }
-  }
-  if (gallery) {
-    for (const img of gallery) {
-      uniqueSources.add(img.src);
-    }
-  }
-  return uniqueSources.size;
-}

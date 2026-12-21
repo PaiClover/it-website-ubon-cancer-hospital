@@ -115,8 +115,6 @@ async function NewsDetailContent({
               {article.publishedAtLabel}
             </time>
             <span aria-hidden="true">·</span>
-            <span>ใช้เวลาอ่าน {article.readTime}</span>
-            <span aria-hidden="true">·</span>
             <span>โดย {article.author}</span>
           </div>
 

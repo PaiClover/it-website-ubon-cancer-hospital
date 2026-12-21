@@ -24,7 +24,6 @@ export interface NewsItem {
   category: NewsCategory;
   publishedAt: string;
   publishedAtLabel: string;
-  readTime: string;
   author: string;
   featured?: boolean;
   isUrgent?: boolean;
@@ -55,7 +54,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     category: "นวัตกรรมและพัฒนา",
     publishedAt: "2026-12-05",
     publishedAtLabel: "5 ธันวาคม 2569",
-    readTime: "3 นาที",
     author: "งานเทคโนโลยีสารสนเทศ",
     featured: true,
     accentTheme: "teal",
@@ -98,7 +96,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     category: "ความมั่นคงปลอดภัย",
     publishedAt: "2026-12-02",
     publishedAtLabel: "2 ธันวาคม 2569",
-    readTime: "4 นาที",
     author: "งานเทคโนโลยีสารสนเทศ",
     featured: true,
     isUrgent: true,
@@ -130,7 +127,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     category: "ประกาศระบบ",
     publishedAt: "2026-11-28",
     publishedAtLabel: "28 พฤศจิกายน 2569",
-    readTime: "2 นาที",
     author: "งานเทคโนโลยีสารสนเทศ",
     featured: true,
     accentTheme: "cyan",
@@ -154,7 +150,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     category: "กิจกรรมและอบรม",
     publishedAt: "2026-11-20",
     publishedAtLabel: "20 พฤศจิกายน 2569",
-    readTime: "3 นาที",
     author: "กลุ่มงานดิจิทัลการแพทย์",
     accentTheme: "teal",
     excerpt:
@@ -177,7 +172,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     category: "นวัตกรรมและพัฒนา",
     publishedAt: "2026-11-12",
     publishedAtLabel: "12 พฤศจิกายน 2569",
-    readTime: "3 นาที",
     author: "งานเทคโนโลยีสารสนเทศ",
     accentTheme: "cyan",
     excerpt:
@@ -200,7 +194,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     category: "ประกาศระบบ",
     publishedAt: "2026-11-03",
     publishedAtLabel: "3 พฤศจิกายน 2569",
-    readTime: "3 นาที",
     author: "งานเทคโนโลยีสารสนเทศ",
     accentTheme: "slate",
     excerpt:

@@ -207,13 +207,10 @@ export default function SitemapPage() {
                         className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
                       >
                         <span className="text-sm font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-200 dark:group-hover:text-medical-300">
-                          <span className="mr-2.5 font-mono text-xs font-bold text-medical-600 dark:text-medical-400">
-                            {project.code}
-                          </span>
                           {project.title}
                         </span>
-                        <span className="shrink-0 text-xs text-slate-400">
-                          {project.category}
+                        <span className="shrink-0 font-mono text-xs text-slate-400">
+                          {project.publishedAtLabel}
                         </span>
                       </Link>
                     </li>

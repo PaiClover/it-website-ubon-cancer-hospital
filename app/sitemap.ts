@@ -67,7 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const portfolioRoutes: MetadataRoute.Sitemap = portfolioItems.map((item) => ({
     url: `${baseUrl}/portfolio/${item.slug}`,
-    lastModified: latestNewsDate,
+    lastModified: item.publishedAt,
     changeFrequency: "monthly",
     priority: 0.75,
   }));

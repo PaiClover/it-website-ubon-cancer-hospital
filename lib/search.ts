@@ -96,21 +96,17 @@ function buildSearchIndex(): readonly SearchDocument[] {
   for (const project of PORTFOLIO_ITEMS) {
     const searchableText = normalizeText(
       [
-        project.code,
         project.title,
         project.category,
         project.status,
-        project.year,
+        project.publishedAtLabel,
         project.summary,
-        project.challenge,
-        project.solution,
-        ...(project.details ? [extractContentSearchText(project.details)] : []),
+        extractContentSearchText(project.content),
         ...(project.gallery ?? []).map(
           (img) => `${img.alt} ${img.caption ?? ""}`
         ),
         ...project.outcomes,
         ...project.techStack,
-        project.targetUsers,
       ].join(" ")
     );
 
@@ -121,7 +117,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
       description: project.summary,
       href: `/portfolio/${project.slug}`,
       category: project.category,
-      meta: `${project.code} · ${project.status} · ปี ${project.year}`,
+      meta: `${project.status} · ${project.publishedAtLabel}`,
       keywords: project.techStack,
       searchableText,
     });

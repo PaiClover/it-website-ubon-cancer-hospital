@@ -34,6 +34,12 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      type: "article",
+      publishedTime: project.publishedAt,
+    },
   };
 }
 
@@ -66,7 +72,7 @@ async function PortfolioBreadcrumbTitle({
 
   return (
     <span className="line-clamp-1 font-semibold text-medical-600 dark:text-medical-300">
-      {project.code} · {project.title}
+      {project.title}
     </span>
   );
 }
@@ -93,11 +99,7 @@ async function PortfolioDetailContent({
         {/* ส่วนหัวกรณีศึกษา */}
         <header className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-mono font-bold uppercase tracking-[0.14em] text-medical-600 dark:text-medical-400">
-              {project.code}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-semibold text-navy-900 dark:text-slate-200">
+            <span className="font-mono font-semibold uppercase tracking-[0.14em] text-medical-600 dark:text-medical-400">
               {project.category}
             </span>
             <span aria-hidden="true">·</span>
@@ -105,7 +107,9 @@ async function PortfolioDetailContent({
               {project.status}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono">ปี พ.ศ. {project.year}</span>
+            <time dateTime={project.publishedAt}>
+              {project.publishedAtLabel}
+            </time>
           </div>
 
           <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-navy-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
@@ -123,7 +127,7 @@ async function PortfolioDetailContent({
             src={project.coverImage}
             alt={project.title}
             badge={project.category}
-            code={`${project.code} · ปี ${project.year}`}
+            code="IT SHOWCASE"
             theme={project.accentTheme}
             aspectClassName="aspect-[21/8]"
           />
@@ -149,42 +153,9 @@ async function PortfolioDetailContent({
           </ul>
         </section>
 
-        {/* เนื้อหารายละเอียดผลงานเต็มความกว้างพร้อมรูปภาพแทรกระหว่างย่อหน้า */}
-        <div className="mt-10 space-y-8 text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300">
-          <section>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-              01 — Challenge
-            </p>
-            <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
-              โจทย์และความท้าทายเดิม
-            </h2>
-            <p className="mt-3">{project.challenge}</p>
-          </section>
-
-          <section className="border-t border-slate-200/80 pt-8 dark:border-dark-border">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-              02 — Solution
-            </p>
-            <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
-              แนวทางการออกแบบและพัฒนา
-            </h2>
-            <p className="mt-3">{project.solution}</p>
-          </section>
-
-          {project.details && project.details.length > 0 && (
-            <div className="border-t border-slate-200/80 pt-8 dark:border-dark-border">
-              <ContentRenderer blocks={project.details} />
-            </div>
-          )}
-
-          <section className="border-t border-slate-200/80 pt-6 text-sm dark:border-dark-border">
-            <span className="font-semibold text-navy-900 dark:text-slate-100">
-              กลุ่มผู้ใช้งานหลัก:{" "}
-            </span>
-            <span className="text-slate-600 dark:text-slate-300">
-              {project.targetUsers}
-            </span>
-          </section>
+        {/* เนื้อหาผลงานแต่ละย่อหน้าพร้อมรูปภาพแทรกระหว่างย่อหน้า (รูปแบบเดียวกับหน้าข่าวสาร) */}
+        <div className="mt-10">
+          <ContentRenderer blocks={project.content} />
         </div>
 
         {/* แกลเลอรีภาพหน้าจอและภาพประกอบผลงาน */}
@@ -250,15 +221,15 @@ async function PortfolioDetailContent({
               >
                 <div>
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
-                    {item.code} · {item.category}
+                    {item.category}
                   </span>
                   <h3 className="mt-2 line-clamp-2 text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
                     {item.title}
                   </h3>
                 </div>
-                <span className="mt-4 text-xs text-slate-500 dark:text-slate-400">
-                  {item.status} · ปี {item.year}
-                </span>
+                <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+                  {item.publishedAtLabel}
+                </p>
               </Link>
             ))}
           </div>

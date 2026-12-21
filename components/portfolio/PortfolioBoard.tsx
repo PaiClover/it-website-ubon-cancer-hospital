@@ -9,7 +9,6 @@ import {
   type PortfolioItem,
   type PortfolioStatus,
 } from "@/data/portfolio";
-import { countEmbeddedImages } from "@/data/media";
 import { CoverArtwork } from "@/components/ui/CoverArtwork";
 import { EditorialSlider } from "@/components/ui/EditorialSlider";
 import {
@@ -115,179 +114,145 @@ export function PortfolioBoard({
         </p>
       ) : layout === "slider" ? (
         <EditorialSlider ariaLabel="สไลเดอร์บอร์ดแสดงผลงานและนวัตกรรม IT">
-          {filteredItems.map((project) => {
-            const imageCount = countEmbeddedImages(
-              project.details,
-              project.gallery
-            );
-            return (
-              <article
-                key={project.slug}
-                className="group flex h-full flex-col border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
+          {filteredItems.map((project) => (
+            <article
+              key={project.slug}
+              className="group flex h-full flex-col border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
+            >
+              <Link
+                href={`/portfolio/${project.slug}`}
+                className="group/cover block"
               >
-                <Link
-                  href={`/portfolio/${project.slug}`}
-                  className="group/cover block"
-                >
-                  <CoverArtwork
-                    src={project.coverImage}
-                    alt={project.title}
-                    badge={project.category}
-                    code={`${project.code} · ${project.year}`}
-                    theme={project.accentTheme}
-                    hoverLabel="อ่านรายละเอียด"
-                  />
-                </Link>
+                <CoverArtwork
+                  src={project.coverImage}
+                  alt={project.title}
+                  badge={project.category}
+                  theme={project.accentTheme}
+                  hoverLabel="อ่านรายละเอียด"
+                />
+              </Link>
 
-                <div className="mt-3 flex flex-1 flex-col sm:mt-5">
-                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 sm:gap-x-2.5 sm:gap-y-1 sm:text-xs dark:text-slate-400">
-                    <span className="font-semibold text-medical-600 dark:text-medical-400">
-                      {project.category}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>ปี {project.year}</span>
-                    <span aria-hidden="true" className="hidden sm:inline">
-                      ·
-                    </span>
-                    <span className="hidden font-mono sm:inline">
-                      {project.code}
-                    </span>
-                    {imageCount > 0 && (
-                      <>
-                        <span aria-hidden="true" className="hidden sm:inline">
-                          ·
-                        </span>
-                        <span className="hidden sm:inline">
-                          {imageCount} ภาพ
-                        </span>
-                      </>
-                    )}
-                    <span aria-hidden="true">·</span>
-                    <span
-                      className={`font-bold ${STATUS_TEXT_CLASS[project.status]}`}
-                    >
-                      {project.status}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg md:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
-                    <Link href={`/portfolio/${project.slug}`}>
-                      {project.title}
-                    </Link>
-                  </h3>
-
-                  <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-3 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
-                    {project.summary}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-4 sm:pt-4 dark:border-dark-border">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewItem(project)}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-xs dark:text-slate-300 dark:hover:text-medical-300"
-                    >
-                      <EyeIcon className="h-3.5 w-3.5" />
-                      <span>
-                        พรีวิว<span className="hidden sm:inline">ผลงาน</span>
-                      </span>
-                    </button>
-
-                    <Link
-                      href={`/portfolio/${project.slug}`}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:text-slate-100 dark:hover:text-medical-300"
-                    >
-                      <span>
-                        ดู<span className="hidden sm:inline">ผลงานเต็ม</span>
-                      </span>
-                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                    </Link>
-                  </div>
+              <div className="mt-3 flex flex-1 flex-col sm:mt-5">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 sm:gap-x-2.5 sm:gap-y-1 sm:text-xs dark:text-slate-400">
+                  <span className="font-semibold text-medical-600 dark:text-medical-400">
+                    {project.category}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={project.publishedAt}>
+                    {project.publishedAtLabel}
+                  </time>
+                  <span aria-hidden="true">·</span>
+                  <span
+                    className={`font-bold ${STATUS_TEXT_CLASS[project.status]}`}
+                  >
+                    {project.status}
+                  </span>
                 </div>
-              </article>
-            );
-          })}
+
+                <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg md:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                  <Link href={`/portfolio/${project.slug}`}>
+                    {project.title}
+                  </Link>
+                </h3>
+
+                <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-3 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
+                  {project.summary}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-4 sm:pt-4 dark:border-dark-border">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewItem(project)}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-xs dark:text-slate-300 dark:hover:text-medical-300"
+                  >
+                    <EyeIcon className="h-3.5 w-3.5" />
+                    <span>
+                      พรีวิว<span className="hidden sm:inline">ผลงาน</span>
+                    </span>
+                  </button>
+
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:text-slate-100 dark:hover:text-medical-300"
+                  >
+                    <span>
+                      ดู<span className="hidden sm:inline">ผลงานเต็ม</span>
+                    </span>
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
         </EditorialSlider>
       ) : (
         <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((project) => {
-            const imageCount = countEmbeddedImages(
-              project.details,
-              project.gallery
-            );
-            return (
-              <article
-                key={project.slug}
-                className="group flex flex-col border-b border-slate-200 pb-8 dark:border-dark-border"
+          {filteredItems.map((project) => (
+            <article
+              key={project.slug}
+              className="group flex flex-col border-b border-slate-200 pb-8 dark:border-dark-border"
+            >
+              <Link
+                href={`/portfolio/${project.slug}`}
+                className="group/cover block"
               >
-                <Link
-                  href={`/portfolio/${project.slug}`}
-                  className="group/cover block"
-                >
-                  <CoverArtwork
-                    src={project.coverImage}
-                    alt={project.title}
-                    badge={project.category}
-                    code={`${project.code} · ${project.year}`}
-                    theme={project.accentTheme}
-                    hoverLabel="อ่านรายละเอียด"
-                  />
-                </Link>
+                <CoverArtwork
+                  src={project.coverImage}
+                  alt={project.title}
+                  badge={project.category}
+                  theme={project.accentTheme}
+                  hoverLabel="อ่านรายละเอียด"
+                />
+              </Link>
 
-                <div className="mt-5 flex flex-1 flex-col">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-medical-600 dark:text-medical-400">
-                      {project.category}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>ปี {project.year}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono">{project.code}</span>
-                    {imageCount > 0 && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>{imageCount} ภาพ</span>
-                      </>
-                    )}
-                    <span aria-hidden="true">·</span>
-                    <span
-                      className={`font-bold ${STATUS_TEXT_CLASS[project.status]}`}
-                    >
-                      {project.status}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
-                    <Link href={`/portfolio/${project.slug}`}>
-                      {project.title}
-                    </Link>
-                  </h3>
-
-                  <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {project.summary}
-                  </p>
-
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-4 dark:border-dark-border">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewItem(project)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
-                    >
-                      <EyeIcon className="h-3.5 w-3.5" />
-                      <span>พรีวิวผลงาน</span>
-                    </button>
-
-                    <Link
-                      href={`/portfolio/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
-                    >
-                      <span>ดูผลงานเต็ม</span>
-                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                    </Link>
-                  </div>
+              <div className="mt-5 flex flex-1 flex-col">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                  <span className="font-semibold text-medical-600 dark:text-medical-400">
+                    {project.category}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={project.publishedAt}>
+                    {project.publishedAtLabel}
+                  </time>
+                  <span aria-hidden="true">·</span>
+                  <span
+                    className={`font-bold ${STATUS_TEXT_CLASS[project.status]}`}
+                  >
+                    {project.status}
+                  </span>
                 </div>
-              </article>
-            );
-          })}
+
+                <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                  <Link href={`/portfolio/${project.slug}`}>
+                    {project.title}
+                  </Link>
+                </h3>
+
+                <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {project.summary}
+                </p>
+
+                <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-4 dark:border-dark-border">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewItem(project)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
+                  >
+                    <EyeIcon className="h-3.5 w-3.5" />
+                    <span>พรีวิวผลงาน</span>
+                  </button>
+
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
+                  >
+                    <span>ดูผลงานเต็ม</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       )}
 
@@ -328,17 +293,15 @@ export function PortfolioBoard({
                   src={previewItem.coverImage}
                   alt={previewItem.title}
                   badge={previewItem.category}
-                  code={`${previewItem.code} · ปี ${previewItem.year}`}
+                  code="QUICK PREVIEW"
                   theme={previewItem.accentTheme}
                   aspectClassName="aspect-[21/9]"
                 />
 
                 <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-mono font-semibold">
-                    {previewItem.code}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>ปี พ.ศ. {previewItem.year}</span>
+                  <time dateTime={previewItem.publishedAt}>
+                    {previewItem.publishedAtLabel}
+                  </time>
                   <span aria-hidden="true">·</span>
                   <span
                     className={`font-semibold ${STATUS_TEXT_CLASS[previewItem.status]}`}
