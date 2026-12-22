@@ -25,7 +25,6 @@ export interface NewsItem {
   publishedAt: string;
   publishedAtLabel: string;
   author: string;
-  featured?: boolean;
   isUrgent?: boolean;
   coverImage?: string;
   accentTheme: CoverTheme;
@@ -37,7 +36,6 @@ export interface NewsItem {
   content: readonly ContentBlock[];
   /** แกลเลอรีภาพประกอบเพิ่มเติมท้ายข่าว (กดขยายดูเต็มจอได้) */
   gallery?: readonly MediaImage[];
-  tags: readonly string[];
 }
 
 export const NEWS_CATEGORIES: readonly NewsCategory[] = [
@@ -55,7 +53,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     publishedAt: "2026-12-05",
     publishedAtLabel: "5 ธันวาคม 2569",
     author: "งานเทคโนโลยีสารสนเทศ",
-    featured: true,
     coverImage: "/images/news/cover-backbone-network.svg",
     accentTheme: "teal",
     excerpt:
@@ -89,7 +86,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
         caption: "มาตรฐานการสำรองข้อมูลแบบ 3-2-1 รองรับการกู้คืนข้อมูลฉุกเฉินตามแผน BCP",
       },
     ],
-    tags: ["Network", "Infrastructure", "Backup", "Smart Hospital"],
   },
   {
     slug: "cybersecurity-phishing-alert-dec-2569",
@@ -98,7 +94,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     publishedAt: "2026-12-02",
     publishedAtLabel: "2 ธันวาคม 2569",
     author: "งานเทคโนโลยีสารสนเทศ",
-    featured: true,
     isUrgent: true,
     coverImage: "/images/news/cover-cybersecurity-phishing.svg",
     accentTheme: "navy",
@@ -121,7 +116,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
       "ขอให้บุคลากรสังเกตที่อยู่อีเมลผู้ส่งอย่างละเอียด หลีกเลี่ยงการกรอกชื่อผู้ใช้และรหัสผ่านในหน้าเว็บที่เปิดมาจากลิงก์ภายนอก รวมถึงหลีกเลี่ยงการเสียบอุปกรณ์จัดเก็บข้อมูลส่วนตัว (USB Flash Drive) กับเครื่องคอมพิวเตอร์ที่ใช้เข้าถึงระบบสารสนเทศโรงพยาบาลโดยไม่ได้ผ่านการสแกนไวรัส",
       "หากพบเหตุต้องสงสัย เช่น อีเมลผิดปกติ หน้าจอแจ้งเตือนแปลกปลอม หรือไฟล์ถูกเปลี่ยนนามสกุล ขอให้หยุดใช้งานเครื่องดังกล่าวทันทีและแจ้งมายังงานเทคโนโลยีสารสนเทศ เพื่อเข้าดำเนินการตรวจสอบและกักกันเหตุได้อย่างทันท่วงที",
     ],
-    tags: ["Cybersecurity", "Phishing", "Ransomware", "PDPA"],
   },
   {
     slug: "scheduled-his-maintenance-dec-2569",
@@ -130,7 +124,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     publishedAt: "2026-11-28",
     publishedAtLabel: "28 พฤศจิกายน 2569",
     author: "งานเทคโนโลยีสารสนเทศ",
-    featured: true,
     coverImage: "/images/news/cover-his-maintenance.svg",
     accentTheme: "cyan",
     excerpt:
@@ -145,7 +138,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
       "ระหว่างช่วงเวลาดำเนินการ ระบบอาจไม่สามารถเข้าใช้งานได้ชั่วคราวประมาณ 30–60 นาที จึงขอให้หน่วยงานที่ปฏิบัติงานในช่วงเวลาดังกล่าวเตรียมเอกสารและแนวทางปฏิบัติกรณีระบบขัดข้องชั่วคราว (Downtime Procedure) ล่วงหน้า",
       "เมื่อดำเนินการปรับปรุงแล้วเสร็จ ทีมงานจะทดสอบความพร้อมของระบบทุกโมดูลและแจ้งยืนยันการเปิดใช้งานปกติผ่านช่องทางสื่อสารภายในโรงพยาบาลทันที",
     ],
-    tags: ["HIS", "Maintenance", "ประกาศระบบ"],
   },
   {
     slug: "pdpa-health-data-workshop-2569",
@@ -168,7 +160,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
       "เนื้อหาการอบรมมุ่งเน้นแนวทางปฏิบัติที่นำไปใช้ได้จริงในชีวิตประจำวัน เช่น การไม่เปิดเผยข้อมูลผู้ป่วยผ่านช่องทางสื่อสารที่ไม่ปลอดภัย การบริหารจัดการสิทธิ์การเข้าถึงระบบตามบทบาทหน้าที่ (Role-Based Access Control) และการรายงานเหตุละเมิดข้อมูลส่วนบุคคลตามขั้นตอนของโรงพยาบาล",
       "บุคลากรที่สนใจสามารถดาวน์โหลดเอกสารประกอบการอบรมและคู่มือสรุปแนวปฏิบัติได้จากช่องทางอินทราเน็ต หรือติดต่อสอบถามเพิ่มเติมที่งานเทคโนโลยีสารสนเทศ",
     ],
-    tags: ["PDPA", "อบรมบุคลากร", "Digital Literacy"],
   },
   {
     slug: "launch-fast-static-it-portal-2569",
@@ -191,7 +182,6 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
       "เว็บไซต์โฉมใหม่ถูกออกแบบโดยยึดหลักความเร็วและเสถียรภาพเป็นสำคัญ ใช้เทคโนโลยี Next.js ร่วมกับ Tailwind CSS และระบบการสร้างหน้าเว็บล่วงหน้า (Pre-rendering) ทำให้ลดภาระเซิร์ฟเวอร์และแสดงผลได้อย่างลื่นไหลทั้งบนคอมพิวเตอร์และสมาร์ตโฟน",
       "นอกจากนี้ยังออกแบบให้รองรับมาตรฐานการเข้าถึงเนื้อหาเว็บ (Accessibility) และจัดทำแถบขอความยินยอมการใช้คุกกี้ (Cookie Consent) เพื่อความโปร่งใสในการจัดเก็บสถิติการเข้าชม",
     ],
-    tags: ["Next.js", "Web Portal", "UX/UI", "Performance"],
   },
   {
     slug: "telemedicine-equipment-readiness-guide",
@@ -214,17 +204,11 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
       "เจ้าหน้าที่ประจำห้องตรวจสามารถตรวจสอบความคมชัดของกล้อง ระดับเสียงไมโครโฟน และความเสถียรของสัญญาณเครือข่ายตามรายการตรวจเช็ก (Checklist) ภายในเวลาไม่เกิน 3 นาที พร้อมคำแนะนำการแก้ไขปัญหาเบื้องต้นด้วยตนเอง",
       "หากต้องการให้เจ้าหน้าที่ไอทีเข้าช่วยทดสอบระบบล่วงหน้าก่อนวันนัดหมายคลินิกพิเศษ สามารถแจ้งประสานล่วงหน้าได้ทางหน้าติดต่อหน่วยงาน",
     ],
-    tags: ["Telemedicine", "คู่มือใช้งาน", "IT Support"],
   },
 ] as const;
 
 export function getAllNews(): readonly NewsItem[] {
   return NEWS_ITEMS;
-}
-
-export function getFeaturedNews(limit = 3): readonly NewsItem[] {
-  const featured = NEWS_ITEMS.filter((item) => item.featured);
-  return (featured.length >= limit ? featured : NEWS_ITEMS).slice(0, limit);
 }
 
 export function getNewsBySlug(slug: string): NewsItem | undefined {

@@ -174,7 +174,6 @@ export default function HomePage() {
           <DocumentsBoard
             items={publicDocuments}
             showFilters
-            layout="slider"
             sliderAriaLabel="สไลเดอร์เอกสารเผยแพร่"
           />
         </ScrollReveal>
@@ -220,7 +219,6 @@ export default function HomePage() {
           <DocumentsBoard
             items={USER_MANUALS}
             showFilters={false}
-            layout="slider"
             sliderAriaLabel="สไลเดอร์คู่มือการใช้งาน"
           />
         </ScrollReveal>

@@ -73,7 +73,6 @@ function buildSearchIndex(): readonly SearchDocument[] {
         ...item.previewHighlights,
         extractContentSearchText(item.content),
         ...(item.gallery ?? []).map((img) => `${img.alt} ${img.caption ?? ""}`),
-        ...item.tags,
         item.publishedAtLabel,
         item.author,
       ].join(" ")
@@ -87,7 +86,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
       href: `/news/${item.slug}`,
       category: item.category,
       meta: item.publishedAtLabel,
-      keywords: item.tags,
+      keywords: [],
       searchableText,
     });
   }
@@ -106,7 +105,6 @@ function buildSearchIndex(): readonly SearchDocument[] {
           (img) => `${img.alt} ${img.caption ?? ""}`
         ),
         ...project.outcomes,
-        ...project.techStack,
       ].join(" ")
     );
 
@@ -120,7 +118,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
       meta: project.status
         ? `${project.status} · ${project.publishedAtLabel}`
         : project.publishedAtLabel,
-      keywords: project.techStack,
+      keywords: [],
       searchableText,
     });
   }

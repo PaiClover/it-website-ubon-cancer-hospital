@@ -171,14 +171,8 @@ async function PortfolioDetailContent({
           />
         )}
 
-        {/* แท็กเทคโนโลยีและลิงก์กลับหน้าบอร์ดแสดงผลงาน (รูปแบบเดียวกับหน้าข่าวสาร) */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-dark-border">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-slate-500 dark:text-slate-400">
-            {project.techStack.map((tech) => (
-              <span key={tech}>#{tech}</span>
-            ))}
-          </div>
-
+        {/* ลิงก์กลับหน้าบอร์ดแสดงผลงาน */}
+        <div className="mt-12 flex items-center justify-end border-t border-slate-200 pt-6 dark:border-dark-border">
           <Link
             href="/portfolio"
             className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
@@ -216,25 +210,51 @@ async function PortfolioDetailContent({
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 border-t border-slate-200 pt-8 sm:grid-cols-3 dark:border-dark-border">
+          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 border-t border-slate-200 pt-8 sm:grid-cols-3 dark:border-dark-border">
             {otherProjects.map((item) => (
-              <Link
+              <article
                 key={item.slug}
-                href={`/portfolio/${item.slug}`}
-                className="group flex flex-col justify-between border-b border-slate-200/80 pb-6 dark:border-dark-border"
+                className="group flex flex-col border-b border-slate-200/80 pb-6 dark:border-dark-border"
               >
-                <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
-                    {item.category}
-                  </span>
-                  <h3 className="mt-2 line-clamp-2 text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
-                    {item.title}
-                  </h3>
+                <Link
+                  href={`/portfolio/${item.slug}`}
+                  className="group/cover block"
+                >
+                  <CoverArtwork
+                    src={item.coverImage}
+                    alt={item.title}
+                    badge={item.category}
+                    theme={item.accentTheme}
+                    hoverLabel="อ่านรายละเอียด"
+                  />
+                </Link>
+
+                <div className="mt-4 flex flex-1 flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="font-semibold text-medical-600 dark:text-medical-400">
+                        {item.category}
+                      </span>
+                      {item.status && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                            {item.status}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <h3 className="mt-2 line-clamp-2 text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                      <Link href={`/portfolio/${item.slug}`}>{item.title}</Link>
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                    <time dateTime={item.publishedAt}>
+                      {item.publishedAtLabel}
+                    </time>
+                  </p>
                 </div>
-                <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
-                  {item.publishedAtLabel}
-                </p>
-              </Link>
+              </article>
             ))}
           </div>
         </section>

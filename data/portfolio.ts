@@ -25,7 +25,6 @@ export interface PortfolioItem {
   status?: "โครงการเด่น";
   publishedAt: string;
   publishedAtLabel: string;
-  featured?: boolean;
   coverImage?: string;
   accentTheme: CoverTheme;
   summary: string;
@@ -34,7 +33,6 @@ export interface PortfolioItem {
   /** แกลเลอรีภาพหน้าจอและภาพประกอบผลงาน (กดขยายดูเต็มจอได้) */
   gallery?: readonly MediaImage[];
   outcomes: readonly string[];
-  techStack: readonly string[];
 }
 
 export const PORTFOLIO_CATEGORIES: readonly PortfolioCategory[] = [
@@ -52,7 +50,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     status: "โครงการเด่น",
     publishedAt: "2026-12-10",
     publishedAtLabel: "10 ธันวาคม 2569",
-    featured: true,
     coverImage: "/images/portfolio/cover-smart-dashboard.svg",
     accentTheme: "teal",
     summary:
@@ -86,7 +83,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       "ช่วยให้การบริหารจัดการคิวและจุดคัดกรองตอบสนองต่อปริมาณผู้ป่วยได้รวดเร็วขึ้น",
       "รองรับการแสดงผลทั้งบนจอภาพห้องประชุมและอุปกรณ์พกพาของผู้บริหาร",
     ],
-    techStack: ["Next.js", "TypeScript", "REST API", "Data Visualization"],
   },
   {
     slug: "ubch-it-service-desk",
@@ -94,7 +90,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     category: "เว็บและบริการดิจิทัล",
     publishedAt: "2026-11-25",
     publishedAtLabel: "25 พฤศจิกายน 2569",
-    featured: true,
     coverImage: "/images/portfolio/cover-it-service-desk.svg",
     accentTheme: "navy",
     summary:
@@ -122,7 +117,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       "ลดเวลาตอบรับงานเร่งด่วนในจุดบริการผู้ป่วยสำคัญ",
       "มีฐานข้อมูลสถิติการซ่อมบำรุงเพื่อวางแผนจัดซื้อและทดแทนอุปกรณ์อย่างคุ้มค่า",
     ],
-    techStack: ["Web Portal", "TypeScript", "Workflow Automation", "SLA Tracking"],
   },
   {
     slug: "ha-core-network-and-backup",
@@ -130,7 +124,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     category: "โครงสร้างพื้นฐานและเครือข่าย",
     publishedAt: "2026-11-15",
     publishedAtLabel: "15 พฤศจิกายน 2569",
-    featured: true,
     coverImage: "/images/portfolio/cover-ha-network-backup.svg",
     accentTheme: "cyan",
     summary:
@@ -156,7 +149,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       "แยกเครือข่ายอุปกรณ์ทางการแพทย์ออกจากเครือข่ายทั่วไปเพื่อลดความเสี่ยง",
       "ทดสอบการกู้คืนข้อมูลได้ตามเป้าหมายระยะเวลาฟื้นฟู (RTO/RPO)",
     ],
-    techStack: ["Fiber Backbone", "VLAN", "High Availability", "3-2-1 Backup"],
   },
   {
     slug: "cybersecurity-monitoring-pdpa-framework",
@@ -184,7 +176,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       "มีระบบจัดเก็บข้อมูลจราจรคอมพิวเตอร์ครบถ้วนตามข้อกำหนดกฎหมาย",
       "ยกระดับความพร้อมด้านมาตรฐาน HA ในหมวดการจัดการสารสนเทศและความปลอดภัย",
     ],
-    techStack: ["Next-Gen Firewall", "Centralized Log", "Endpoint Security", "PDPA"],
   },
   {
     slug: "tele-oncology-support-platform",
@@ -205,7 +196,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       "เชื่อมต่อการปรึกษาระหว่างแพทย์เฉพาะทางและโรงพยาบาลเครือข่ายได้ราบรื่น",
       "สนับสนุนแนวทางการดูแลผู้ป่วยแบบต่อเนื่องใกล้บ้านใกล้ใจ",
     ],
-    techStack: ["Telemedicine", "Encrypted Video", "Network QoS", "Clinical Support"],
   },
   {
     slug: "ubch-it-static-web-portal",
@@ -227,17 +217,11 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       "ลดพื้นผิวความเสี่ยงด้านความปลอดภัยเนื่องจากไม่มีฐานข้อมูลเปิดรับการโจมตี",
       "อัปเดตข่าวสารและผลงานได้สะดวกผ่านโครงสร้างข้อมูล TypeScript/JSON ที่เป็นระเบียบ",
     ],
-    techStack: ["Next.js 16", "Tailwind CSS 4", "TypeScript", "Vercel"],
   },
 ] as const;
 
 export function getAllPortfolio(): readonly PortfolioItem[] {
   return PORTFOLIO_ITEMS;
-}
-
-export function getFeaturedPortfolio(limit = 3): readonly PortfolioItem[] {
-  const featured = PORTFOLIO_ITEMS.filter((item) => item.featured);
-  return (featured.length >= limit ? featured : PORTFOLIO_ITEMS).slice(0, limit);
 }
 
 export function getPortfolioBySlug(slug: string): PortfolioItem | undefined {

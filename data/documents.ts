@@ -95,87 +95,36 @@ export interface DocumentFormatInfo {
   ext: string;
   label: string;
   previewMode: SupportedPreviewMode;
-  badgeClassName: string;
 }
 
 /** ดึงนามสกุลไฟล์จาก URL (ไม่รวม query string หรือ hash) */
-export function getDocumentExtension(fileUrl: string): string {
+function getDocumentExtension(fileUrl: string): string {
   const cleanUrl = fileUrl.split(/[?#]/)[0] ?? "";
   const lastDot = cleanUrl.lastIndexOf(".");
   if (lastDot === -1) return "";
   return cleanUrl.slice(lastDot + 1).toLowerCase();
 }
 
-/** จำแนกรูปแบบไฟล์ สิทธิ์พรีวิวในหน้าเว็บ และสีป้ายกำกับอัตโนมัติ */
+/** จำแนกรูปแบบไฟล์และสิทธิ์พรีวิวในหน้าเว็บอัตโนมัติ */
 export function getDocumentFormatInfo(fileUrl: string): DocumentFormatInfo {
   const ext = getDocumentExtension(fileUrl);
 
   if (ext === "pdf") {
-    return {
-      ext,
-      label: "PDF",
-      previewMode: "pdf",
-      badgeClassName:
-        "bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/35",
-    };
+    return { ext, label: "PDF", previewMode: "pdf" };
   }
 
   if (["png", "jpg", "jpeg", "webp", "svg", "gif"].includes(ext)) {
-    return {
-      ext,
-      label: ext.toUpperCase(),
-      previewMode: "image",
-      badgeClassName:
-        "bg-medical-50 text-medical-700 ring-medical-200 dark:bg-medical-600/20 dark:text-medical-300 dark:ring-medical-500/35",
-    };
+    return { ext, label: ext.toUpperCase(), previewMode: "image" };
   }
 
   if (ext === "txt") {
-    return {
-      ext,
-      label: "TXT",
-      previewMode: "text",
-      badgeClassName:
-        "bg-slate-100 text-slate-700 ring-slate-200 dark:bg-dark-elevated dark:text-slate-300 dark:ring-dark-border",
-    };
-  }
-
-  if (["doc", "docx"].includes(ext)) {
-    return {
-      ext,
-      label: ext.toUpperCase(),
-      previewMode: "download",
-      badgeClassName:
-        "bg-sky-50 text-sky-700 ring-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-400/35",
-    };
-  }
-
-  if (["xls", "xlsx", "csv"].includes(ext)) {
-    return {
-      ext,
-      label: ext.toUpperCase(),
-      previewMode: "download",
-      badgeClassName:
-        "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/35",
-    };
-  }
-
-  if (["ppt", "pptx"].includes(ext)) {
-    return {
-      ext,
-      label: ext.toUpperCase(),
-      previewMode: "download",
-      badgeClassName:
-        "bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/35",
-    };
+    return { ext, label: "TXT", previewMode: "text" };
   }
 
   return {
     ext: ext || "file",
     label: ext ? ext.toUpperCase() : "FILE",
     previewMode: "download",
-    badgeClassName:
-      "bg-slate-100 text-slate-700 ring-slate-200 dark:bg-dark-elevated dark:text-slate-300 dark:ring-dark-border",
   };
 }
 

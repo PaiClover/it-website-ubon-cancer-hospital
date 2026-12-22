@@ -338,12 +338,6 @@ export function PortfolioBoard({
                     ))}
                   </ul>
                 </div>
-
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-slate-500 dark:text-slate-400">
-                  {previewItem.techStack.map((tech) => (
-                    <span key={tech}>#{tech}</span>
-                  ))}
-                </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-6 py-4 sm:px-8 dark:border-dark-border">

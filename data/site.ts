@@ -3,13 +3,11 @@ export interface SiteLogoConfig {
    * วิธีเปลี่ยนเป็นโลโก้จริงของหน่วยงาน:
    * 1. นำไฟล์โลโก้ไปวางในโฟลเดอร์ public/images/ (เช่น public/images/it-logo.png หรือ .svg)
    * 2. เปลี่ยนค่า src ด้านล่างเป็น "/images/it-logo.png"
-   * 3. เปลี่ยน isPlaceholder เป็น false
    */
   src: string;
   alt: string;
   width: number;
   height: number;
-  isPlaceholder: boolean;
 }
 
 export interface HeroSlideImage {
@@ -53,7 +51,6 @@ export const SITE_CONFIG = {
     alt: "โลโก้งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
     width: 44,
     height: 44,
-    isPlaceholder: true,
   } satisfies SiteLogoConfig,
   heroBackground: {
     images: [
