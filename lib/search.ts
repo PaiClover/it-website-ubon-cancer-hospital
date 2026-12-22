@@ -98,7 +98,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
       [
         project.title,
         project.category,
-        project.status,
+        ...(project.status ? [project.status] : []),
         project.publishedAtLabel,
         project.summary,
         extractContentSearchText(project.content),
@@ -117,7 +117,9 @@ function buildSearchIndex(): readonly SearchDocument[] {
       description: project.summary,
       href: `/portfolio/${project.slug}`,
       category: project.category,
-      meta: `${project.status} · ${project.publishedAtLabel}`,
+      meta: project.status
+        ? `${project.status} · ${project.publishedAtLabel}`
+        : project.publishedAtLabel,
       keywords: project.techStack,
       searchableText,
     });

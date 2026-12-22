@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#FFF2E1"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#A86200" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#A86200" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#1B746C"/>
+
+  <!-- Left copy -->
+  <rect x="84" y="176" width="244" height="34" fill="#124E48"/>
+  <text x="102" y="199" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.6">SYSTEM MAINTENANCE</text>
+
+  <text x="84" y="286" fill="#124E48" font-family="system-ui, sans-serif" font-size="50" font-weight="800">บำรุงรักษาระบบ HIS</text>
+  <text x="84" y="348" fill="#E08300" font-family="system-ui, sans-serif" font-size="44" font-weight="800">ประจำเดือนธันวาคม</text>
+  <text x="84" y="406" fill="#482900" font-family="system-ui, sans-serif" font-size="22">อัปเดตแพตช์ความปลอดภัยและปรับแต่งประสิทธิภาพเซิร์ฟเวอร์หลัก</text>
+
+  <line x1="84" y1="454" x2="640" y2="454" stroke="#A86200" stroke-opacity="0.3" stroke-width="2"/>
+  <text x="84" y="494" fill="#1B746C" font-family="monospace" font-size="16" font-weight="700">MAINTENANCE WINDOW · 22:00 – 23:30 น.</text>
+  <text x="84" y="528" fill="#482900" fill-opacity="0.75" font-family="system-ui, sans-serif" font-size="16">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat server stack & schedule plate -->
+  <g transform="translate(768, 178)">
+    <rect x="0" y="0" width="420" height="84" fill="#124E48"/>
+    <rect x="24" y="34" width="180" height="16" fill="#CBF3F0"/>
+    <circle cx="348" cy="42" r="8" fill="#2EC4B6"/>
+    <circle cx="380" cy="42" r="8" fill="#FF9F1C"/>
+
+    <rect x="0" y="102" width="420" height="84" fill="#1B746C"/>
+    <rect x="24" y="136" width="220" height="16" fill="#FFFFFF"/>
+    <circle cx="348" cy="144" r="8" fill="#2EC4B6"/>
+    <circle cx="380" cy="144" r="8" fill="#2EC4B6"/>
+
+    <rect x="0" y="204" width="420" height="148" fill="#092724"/>
+    <rect x="0" y="204" width="420" height="8" fill="#FF9F1C"/>
+    <text x="32" y="256" fill="#CBF3F0" font-family="monospace" font-size="15" font-weight="700">DOWNTIME WINDOW</text>
+    <text x="32" y="314" fill="#FF9F1C" font-family="monospace" font-size="44" font-weight="800">22:00 – 23:30</text>
+  </g>
+</svg>

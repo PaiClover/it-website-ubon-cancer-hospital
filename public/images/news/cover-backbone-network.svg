@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#124E48"/>
+  <!-- Full-bleed subtle architectural grid -->
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#2EC4B6" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#2EC4B6" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="720" y1="0" x2="720" y2="720" stroke="#2EC4B6" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#FF9F1C"/>
+
+  <!-- Left editorial typography (safe zone y: 160..560) -->
+  <rect x="84" y="176" width="230" height="34" fill="#FF9F1C"/>
+  <text x="102" y="199" fill="#092724" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.8">IT NEWS · NETWORK</text>
+
+  <text x="84" y="286" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="50" font-weight="800">โครงข่าย Backbone</text>
+  <text x="84" y="348" fill="#FFBF69" font-family="system-ui, sans-serif" font-size="44" font-weight="800">10 Gbps &amp; Backup</text>
+  <text x="84" y="406" fill="#CBF3F0" font-family="system-ui, sans-serif" font-size="22">ยกระดับสายหลักความเร็วสูงและระบบสำรองข้อมูลศูนย์คอมพิวเตอร์</text>
+
+  <line x1="84" y1="454" x2="620" y2="454" stroke="#2EC4B6" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="84" y="494" fill="#2EC4B6" font-family="monospace" font-size="16" font-weight="700">CORE REDUNDANCY · HIS / PACS READY</text>
+  <text x="84" y="528" fill="#CBF3F0" fill-opacity="0.75" font-family="system-ui, sans-serif" font-size="16">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat geometric topology -->
+  <g transform="translate(768, 176)">
+    <!-- Primary & backup fiber links -->
+    <path d="M124 88 H344" stroke="#2EC4B6" stroke-width="6"/>
+    <path d="M124 278 H344" stroke="#FF9F1C" stroke-width="5" stroke-dasharray="12 8"/>
+    <path d="M84 128 V238" stroke="#CBF3F0" stroke-width="5"/>
+    <path d="M384 128 V238" stroke="#CBF3F0" stroke-width="5"/>
+    <path d="M124 114 L344 252" stroke="#2EC4B6" stroke-opacity="0.45" stroke-width="3"/>
+    <path d="M344 114 L124 252" stroke="#2EC4B6" stroke-opacity="0.45" stroke-width="3"/>
+
+    <!-- 4 core nodes -->
+    <rect x="24" y="36" width="120" height="104" fill="#092724" stroke="#2EC4B6" stroke-width="3"/>
+    <text x="84" y="82" text-anchor="middle" fill="#FF9F1C" font-family="monospace" font-size="20" font-weight="800">CORE A</text>
+    <text x="84" y="110" text-anchor="middle" fill="#CBF3F0" font-family="monospace" font-size="13">10 Gbps</text>
+
+    <rect x="324" y="36" width="120" height="104" fill="#092724" stroke="#2EC4B6" stroke-width="3"/>
+    <text x="384" y="82" text-anchor="middle" fill="#2EC4B6" font-family="monospace" font-size="20" font-weight="800">CORE B</text>
+    <text x="384" y="110" text-anchor="middle" fill="#CBF3F0" font-family="monospace" font-size="13">FAILOVER</text>
+
+    <rect x="24" y="226" width="120" height="104" fill="#1B746C" stroke="#CBF3F0" stroke-width="3"/>
+    <text x="84" y="272" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="800">OPD/IPD</text>
+    <text x="84" y="300" text-anchor="middle" fill="#CBF3F0" font-family="monospace" font-size="13">PACS · HIS</text>
+
+    <rect x="324" y="226" width="120" height="104" fill="#1B746C" stroke="#FFBF69" stroke-width="3"/>
+    <text x="384" y="272" text-anchor="middle" fill="#FFBF69" font-family="monospace" font-size="18" font-weight="800">BACKUP</text>
+    <text x="384" y="300" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="13">AUTO 3-2-1</text>
+
+    <!-- Center status node -->
+    <rect x="192" y="150" width="84" height="66" fill="#FF9F1C"/>
+    <text x="234" y="182" text-anchor="middle" fill="#092724" font-family="monospace" font-size="16" font-weight="800">HA</text>
+    <text x="234" y="202" text-anchor="middle" fill="#092724" font-family="monospace" font-size="12" font-weight="700">ACTIVE</text>
+  </g>
+</svg>

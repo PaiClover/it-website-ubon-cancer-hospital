@@ -56,6 +56,7 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     publishedAtLabel: "5 ธันวาคม 2569",
     author: "งานเทคโนโลยีสารสนเทศ",
     featured: true,
+    coverImage: "/images/news/cover-backbone-network.svg",
     accentTheme: "teal",
     excerpt:
       "งานเทคโนโลยีสารสนเทศดำเนินการปรับปรุงโครงข่ายสายหลักความเร็วสูงและระบบสำรองข้อมูลแบบอัตโนมัติ เพื่อรองรับการส่งภาพถ่ายรังสีและข้อมูลการรักษาผู้ป่วยมะเร็งได้อย่างรวดเร็วและต่อเนื่อง",
@@ -99,6 +100,7 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     author: "งานเทคโนโลยีสารสนเทศ",
     featured: true,
     isUrgent: true,
+    coverImage: "/images/news/cover-cybersecurity-phishing.svg",
     accentTheme: "navy",
     excerpt:
       "ขอความร่วมมือบุคลากรทุกกลุ่มงานตรวจสอบผู้ส่งและลิงก์ก่อนคลิกทุกครั้ง พร้อมแนวทางตั้งรหัสผ่านที่ปลอดภัยและขั้นตอนแจ้งเหตุทันทีเมื่อพบความผิดปกติ",
@@ -129,6 +131,7 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     publishedAtLabel: "28 พฤศจิกายน 2569",
     author: "งานเทคโนโลยีสารสนเทศ",
     featured: true,
+    coverImage: "/images/news/cover-his-maintenance.svg",
     accentTheme: "cyan",
     excerpt:
       "แจ้งปิดปรับปรุงและอัปเดตแพตช์ความปลอดภัยเซิร์ฟเวอร์ระบบ HIS นอกเวลาราชการ เพื่อเพิ่มเสถียรภาพและความเร็วในการประมวลผลข้อมูลผู้ป่วย",
@@ -151,6 +154,7 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     publishedAt: "2026-11-20",
     publishedAtLabel: "20 พฤศจิกายน 2569",
     author: "กลุ่มงานดิจิทัลการแพทย์",
+    coverImage: "/images/news/cover-pdpa-workshop.svg",
     accentTheme: "teal",
     excerpt:
       "เสริมสร้างความเข้าใจเรื่องสิทธิ์การเข้าถึงข้อมูลผู้ป่วย การจัดเก็บเอกสารอิเล็กทรอนิกส์ และแนวปฏิบัติที่สอดคล้องกับ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล",
@@ -173,6 +177,7 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     publishedAt: "2026-11-12",
     publishedAtLabel: "12 พฤศจิกายน 2569",
     author: "งานเทคโนโลยีสารสนเทศ",
+    coverImage: "/images/news/cover-static-it-portal.svg",
     accentTheme: "cyan",
     excerpt:
       "ปรับโฉมเว็บไซต์หน่วยงานด้วยสถาปัตยกรรม Static-First บน Next.js และ Tailwind CSS เพื่อการเปิดดูข้อมูลที่รวดเร็ว สบายตา รองรับทุกขนาดหน้าจอ",
@@ -195,6 +200,7 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
     publishedAt: "2026-11-03",
     publishedAtLabel: "3 พฤศจิกายน 2569",
     author: "งานเทคโนโลยีสารสนเทศ",
+    coverImage: "/images/news/cover-telemedicine-guide.svg",
     accentTheme: "slate",
     excerpt:
       "สรุปขั้นตอนตรวจสอบกล้อง ไมโครโฟน และสัญญาณอินเทอร์เน็ตก่อนเริ่มให้บริการตรวจติดตามผู้ป่วยมะเร็งทางไกล เพื่อความราบรื่นตลอดการนัดหมาย",

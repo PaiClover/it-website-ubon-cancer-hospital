@@ -102,10 +102,14 @@ async function PortfolioDetailContent({
             <span className="font-mono font-semibold uppercase tracking-[0.14em] text-medical-600 dark:text-medical-400">
               {project.category}
             </span>
-            <span aria-hidden="true">·</span>
-            <span className="font-semibold text-medical-600 dark:text-medical-300">
-              {project.status}
-            </span>
+            {project.status && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                  {project.status}
+                </span>
+              </>
+            )}
             <span aria-hidden="true">·</span>
             <time dateTime={project.publishedAt}>
               {project.publishedAtLabel}

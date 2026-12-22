@@ -18,13 +18,11 @@ export type PortfolioCategory =
   | "โครงสร้างพื้นฐานและเครือข่าย"
   | "ความมั่นคงปลอดภัยไซเบอร์";
 
-export type PortfolioStatus = "เปิดใช้งานจริง" | "พัฒนาต่อเนื่อง" | "โครงการเด่น";
-
 export interface PortfolioItem {
   slug: string;
   title: string;
   category: PortfolioCategory;
-  status: PortfolioStatus;
+  status?: "โครงการเด่น";
   publishedAt: string;
   publishedAtLabel: string;
   featured?: boolean;
@@ -55,6 +53,7 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     publishedAt: "2026-12-10",
     publishedAtLabel: "10 ธันวาคม 2569",
     featured: true,
+    coverImage: "/images/portfolio/cover-smart-dashboard.svg",
     accentTheme: "teal",
     summary:
       "ศูนย์รวมข้อมูลสรุปสถิติผู้มารับบริการ คิวตรวจผู้ป่วยนอก และความหนาแน่นของจุดบริการแบบเรียลไทม์ เพื่อช่วยให้ผู้บริหารและหัวหน้าหน่วยงานจัดสรรทรัพยากรได้อย่างแม่นยำ",
@@ -93,10 +92,10 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     slug: "ubch-it-service-desk",
     title: "ระบบแจ้งซ่อมและติดตามงานบริการด้านไอทีภายใน (UBCH IT Service Desk)",
     category: "เว็บและบริการดิจิทัล",
-    status: "เปิดใช้งานจริง",
     publishedAt: "2026-11-25",
     publishedAtLabel: "25 พฤศจิกายน 2569",
     featured: true,
+    coverImage: "/images/portfolio/cover-it-service-desk.svg",
     accentTheme: "navy",
     summary:
       "แพลตฟอร์มรับแจ้งปัญหาคอมพิวเตอร์ เครือข่าย และระบบสารสนเทศออนไลน์ พร้อมระบบจัดลำดับความเร่งด่วนและติดตามสถานะการแก้ไขแบบโปร่งใส",
@@ -129,10 +128,10 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     slug: "ha-core-network-and-backup",
     title: "โครงข่าย Backbone ความเร็วสูงและระบบสำรองข้อมูลอัตโนมัติ (HA Infrastructure)",
     category: "โครงสร้างพื้นฐานและเครือข่าย",
-    status: "เปิดใช้งานจริง",
     publishedAt: "2026-11-15",
     publishedAtLabel: "15 พฤศจิกายน 2569",
     featured: true,
+    coverImage: "/images/portfolio/cover-ha-network-backup.svg",
     accentTheme: "cyan",
     summary:
       "ปรับปรุงสถาปัตยกรรมเครือข่ายหลักแบบมีเส้นทางสำรอง (Redundancy) ควบคู่ระบบสำรองข้อมูลแบบ 3-2-1 เพื่อความต่อเนื่องของระบบ HIS และ PACS ตลอด 24 ชั่วโมง",
@@ -163,9 +162,9 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     slug: "cybersecurity-monitoring-pdpa-framework",
     title: "ระบบเฝ้าระวังความมั่นคงปลอดภัยไซเบอร์และศูนย์รวม Log ตามมาตรฐาน PDPA",
     category: "ความมั่นคงปลอดภัยไซเบอร์",
-    status: "พัฒนาต่อเนื่อง",
     publishedAt: "2026-10-28",
     publishedAtLabel: "28 ตุลาคม 2569",
+    coverImage: "/images/portfolio/cover-cybersecurity-log.svg",
     accentTheme: "slate",
     summary:
       "ยกระดับการป้องกันภัยคุกคามทางไซเบอร์ด้วยระบบตรวจจับเหตุผิดปกติแบบรวมศูนย์ การจัดเก็บ Log ตาม พ.ร.บ. คอมพิวเตอร์ และการควบคุมสิทธิ์เข้าถึงข้อมูลสุขภาพ",
@@ -191,9 +190,9 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     slug: "tele-oncology-support-platform",
     title: "ระบบสนับสนุนบริการการแพทย์ทางไกลผู้ป่วยโรคมะเร็ง (Tele-Oncology Support)",
     category: "ระบบสารสนเทศคลินิก",
-    status: "เปิดใช้งานจริง",
     publishedAt: "2025-11-18",
     publishedAtLabel: "18 พฤศจิกายน 2568",
+    coverImage: "/images/portfolio/cover-tele-oncology.svg",
     accentTheme: "teal",
     summary:
       "บูรณาการโครงสร้างสื่อสารและจุดบริการห้องตรวจแพทย์ทางไกล เพื่ออำนวยความสะดวกในการติดตามอาการและให้คำปรึกษาแก่ผู้ป่วยโรคมะเร็งในเขตพื้นที่ห่างไกล",
@@ -215,6 +214,7 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     status: "โครงการเด่น",
     publishedAt: "2026-12-01",
     publishedAtLabel: "1 ธันวาคม 2569",
+    coverImage: "/images/portfolio/cover-static-web-portal.svg",
     accentTheme: "navy",
     summary:
       "ออกแบบและพัฒนาเว็บไซต์เผยแพร่ข่าวสาร บอร์ดผลงาน และข้อมูลติดต่อของงานเทคโนโลยีสารสนเทศ โดยเน้นความเร็วสูงสุด ไม่พึ่งพาฐานข้อมูล และรองรับ PDPA",

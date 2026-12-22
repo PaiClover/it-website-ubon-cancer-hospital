@@ -135,7 +135,7 @@ export function NewsBoard({
                   {item.isUrgent && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="font-bold text-medical-600 dark:text-medical-300">
+                      <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
                         สำคัญ
                       </span>
                     </>
@@ -206,7 +206,7 @@ export function NewsBoard({
                   {item.isUrgent && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="font-bold text-medical-600 dark:text-medical-300">
+                      <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
                         สำคัญ
                       </span>
                     </>

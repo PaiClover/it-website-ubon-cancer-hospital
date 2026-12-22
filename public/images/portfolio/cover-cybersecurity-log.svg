@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#114844"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#FFBF69" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#FFBF69" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#FF9F1C"/>
+
+  <!-- Left copy -->
+  <rect x="84" y="176" width="266" height="34" fill="#FF9F1C"/>
+  <text x="102" y="199" fill="#092724" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.5">SHOWCASE · CYBERSECURITY</text>
+
+  <text x="84" y="286" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="48" font-weight="800">เฝ้าระวังภัยไซเบอร์</text>
+  <text x="84" y="348" fill="#FFBF69" font-family="system-ui, sans-serif" font-size="42" font-weight="800">&amp; ศูนย์รวม Log PDPA</text>
+  <text x="84" y="406" fill="#CBF3F0" font-family="system-ui, sans-serif" font-size="22">Next-Gen Firewall, Endpoint Protection และจัดเก็บ Log ตามกฎหมาย</text>
+
+  <line x1="84" y1="454" x2="640" y2="454" stroke="#CBF3F0" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="84" y="494" fill="#2EC4B6" font-family="monospace" font-size="16" font-weight="700">FIREWALL · CENTRALIZED LOG · HA STANDARD</text>
+  <text x="84" y="528" fill="#CBF3F0" fill-opacity="0.75" font-family="system-ui, sans-serif" font-size="16">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat firewall & log matrix -->
+  <g transform="translate(744, 174)">
+    <rect x="0" y="0" width="452" height="368" fill="#092724" stroke="#2EC4B6" stroke-width="2.5"/>
+    <rect x="0" y="0" width="452" height="52" fill="#124E48"/>
+    <text x="24" y="33" fill="#FFBF69" font-family="monospace" font-size="16" font-weight="800">SECURITY OPERATIONS · LOG STREAM</text>
+
+    <!-- Flat log rows -->
+    <rect x="24" y="76" width="84" height="24" fill="#2EC4B6"/>
+    <text x="66" y="93" text-anchor="middle" fill="#092724" font-family="monospace" font-size="12" font-weight="800">PASS</text>
+    <rect x="124" y="82" width="296" height="12" fill="#1B746C"/>
+
+    <rect x="24" y="122" width="84" height="24" fill="#FF9F1C"/>
+    <text x="66" y="139" text-anchor="middle" fill="#092724" font-family="monospace" font-size="12" font-weight="800">BLOCK</text>
+    <rect x="124" y="128" width="236" height="12" fill="#FFBF69" fill-opacity="0.5"/>
+
+    <rect x="24" y="168" width="84" height="24" fill="#2EC4B6"/>
+    <text x="66" y="185" text-anchor="middle" fill="#092724" font-family="monospace" font-size="12" font-weight="800">AUDIT</text>
+    <rect x="124" y="174" width="272" height="12" fill="#1B746C"/>
+
+    <rect x="24" y="214" width="84" height="24" fill="#2EC4B6"/>
+    <text x="66" y="231" text-anchor="middle" fill="#092724" font-family="monospace" font-size="12" font-weight="800">SYNC</text>
+    <rect x="124" y="220" width="210" height="12" fill="#1B746C"/>
+
+    <rect x="24" y="274" width="404" height="68" fill="#124E48"/>
+    <rect x="24" y="274" width="8" height="68" fill="#FF9F1C"/>
+    <text x="52" y="305" fill="#CBF3F0" font-family="monospace" font-size="13" font-weight="700">COMPLIANCE STATUS</text>
+    <text x="52" y="330" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="800">90-DAY LOG RETENTION · PDPA READY</text>
+  </g>
+</svg>

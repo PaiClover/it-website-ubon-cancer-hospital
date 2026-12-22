@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#F4FCFC"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#1B746C" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#1B746C" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#FF9F1C"/>
+
+  <!-- Left copy -->
+  <rect x="84" y="176" width="248" height="34" fill="#124E48"/>
+  <text x="102" y="199" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.6">SHOWCASE · SERVICE</text>
+
+  <text x="84" y="286" fill="#124E48" font-family="system-ui, sans-serif" font-size="48" font-weight="800">UBCH IT Service Desk</text>
+  <text x="84" y="348" fill="#E08300" font-family="system-ui, sans-serif" font-size="42" font-weight="800">แจ้งซ่อม &amp; ติดตามงานไอที</text>
+  <text x="84" y="406" fill="#333333" font-family="system-ui, sans-serif" font-size="22">รับแจ้งปัญหาคอมพิวเตอร์ เครือข่าย และติดตามสถานะ SLA ออนไลน์</text>
+
+  <line x1="84" y1="454" x2="640" y2="454" stroke="#1B746C" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="84" y="494" fill="#1B746C" font-family="monospace" font-size="16" font-weight="700">ONLINE TICKET · PRIORITY QUEUE · SLA REPORT</text>
+  <text x="84" y="528" fill="#666666" font-family="system-ui, sans-serif" font-size="16">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat 4-step workflow -->
+  <g transform="translate(744, 174)">
+    <rect x="0" y="0" width="452" height="76" fill="#124E48"/>
+    <rect x="0" y="0" width="76" height="76" fill="#FF9F1C"/>
+    <text x="38" y="47" text-anchor="middle" fill="#092724" font-family="monospace" font-size="24" font-weight="800">01</text>
+    <text x="102" y="38" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="21" font-weight="700">รับแจ้งงานออนไลน์</text>
+    <text x="102" y="61" fill="#CBF3F0" font-family="monospace" font-size="13">SUBMIT TICKET</text>
+
+    <rect x="0" y="96" width="452" height="76" fill="#1B746C"/>
+    <rect x="0" y="96" width="76" height="76" fill="#2EC4B6"/>
+    <text x="38" y="143" text-anchor="middle" fill="#092724" font-family="monospace" font-size="24" font-weight="800">02</text>
+    <text x="102" y="134" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="21" font-weight="700">จัดลำดับความเร่งด่วน</text>
+    <text x="102" y="157" fill="#CBF3F0" font-family="monospace" font-size="13">CLINICAL PRIORITY</text>
+
+    <rect x="0" y="192" width="452" height="76" fill="#124E48"/>
+    <rect x="0" y="192" width="76" height="76" fill="#FFBF69"/>
+    <text x="38" y="239" text-anchor="middle" fill="#382100" font-family="monospace" font-size="24" font-weight="800">03</text>
+    <text x="102" y="230" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="21" font-weight="700">ดำเนินการและแจ้งสถานะ</text>
+    <text x="102" y="253" fill="#CBF3F0" font-family="monospace" font-size="13">LIVE TRACKING</text>
+
+    <rect x="0" y="288" width="452" height="76" fill="#092724"/>
+    <rect x="0" y="288" width="76" height="76" fill="#CBF3F0"/>
+    <text x="38" y="335" text-anchor="middle" fill="#092724" font-family="monospace" font-size="24" font-weight="800">04</text>
+    <text x="102" y="326" fill="#FFBF69" font-family="system-ui, sans-serif" font-size="21" font-weight="700">ปิดงานและสรุปรายงาน SLA</text>
+    <text x="102" y="349" fill="#2EC4B6" font-family="monospace" font-size="13">PREVENTIVE ANALYTICS</text>
+  </g>
+</svg>

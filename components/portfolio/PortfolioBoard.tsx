@@ -7,7 +7,6 @@ import {
   PORTFOLIO_CATEGORIES,
   type PortfolioCategory,
   type PortfolioItem,
-  type PortfolioStatus,
 } from "@/data/portfolio";
 import { CoverArtwork } from "@/components/ui/CoverArtwork";
 import { EditorialSlider } from "@/components/ui/EditorialSlider";
@@ -23,12 +22,6 @@ interface PortfolioBoardProps {
   /** รูปแบบการจัดวาง: ตารางคอลัมน์ (grid) หรือแถบสไลเดอร์เลื่อนซ้าย-ขวา (slider) */
   layout?: "grid" | "slider";
 }
-
-const STATUS_TEXT_CLASS: Record<PortfolioStatus, string> = {
-  โครงการเด่น: "text-amber-glow-300 dark:text-amber-glow-500",
-  เปิดใช้งานจริง: "text-light-sea-green-300 dark:text-light-sea-green-500",
-  พัฒนาต่อเนื่อง: "text-honey-bronze-200 dark:text-honey-bronze-500",
-};
 
 export function PortfolioBoard({
   items,
@@ -141,12 +134,14 @@ export function PortfolioBoard({
                   <time dateTime={project.publishedAt}>
                     {project.publishedAtLabel}
                   </time>
-                  <span aria-hidden="true">·</span>
-                  <span
-                    className={`font-bold ${STATUS_TEXT_CLASS[project.status]}`}
-                  >
-                    {project.status}
-                  </span>
+                  {project.status && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                        {project.status}
+                      </span>
+                    </>
+                  )}
                 </div>
 
                 <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg md:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
@@ -214,12 +209,14 @@ export function PortfolioBoard({
                   <time dateTime={project.publishedAt}>
                     {project.publishedAtLabel}
                   </time>
-                  <span aria-hidden="true">·</span>
-                  <span
-                    className={`font-bold ${STATUS_TEXT_CLASS[project.status]}`}
-                  >
-                    {project.status}
-                  </span>
+                  {project.status && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                        {project.status}
+                      </span>
+                    </>
+                  )}
                 </div>
 
                 <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
@@ -302,12 +299,14 @@ export function PortfolioBoard({
                   <time dateTime={previewItem.publishedAt}>
                     {previewItem.publishedAtLabel}
                   </time>
-                  <span aria-hidden="true">·</span>
-                  <span
-                    className={`font-semibold ${STATUS_TEXT_CLASS[previewItem.status]}`}
-                  >
-                    {previewItem.status}
-                  </span>
+                  {previewItem.status && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-semibold text-amber-glow-300 dark:text-amber-glow-500">
+                        {previewItem.status}
+                      </span>
+                    </>
+                  )}
                 </div>
 
                 <h3

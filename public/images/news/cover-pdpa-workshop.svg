@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#F4FCFC"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#1B746C" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#1B746C" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#2EC4B6"/>
+
+  <!-- Left copy -->
+  <rect x="84" y="176" width="234" height="34" fill="#1B746C"/>
+  <text x="102" y="199" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.6">WORKSHOP · PDPA</text>
+
+  <text x="84" y="286" fill="#124E48" font-family="system-ui, sans-serif" font-size="50" font-weight="800">คุ้มครองข้อมูลสุขภาพ</text>
+  <text x="84" y="348" fill="#1B746C" font-family="system-ui, sans-serif" font-size="44" font-weight="800">อบรมเชิงปฏิบัติการ PDPA</text>
+  <text x="84" y="406" fill="#333333" font-family="system-ui, sans-serif" font-size="22">สร้างความเข้าใจเรื่องสิทธิ์การเข้าถึงและการใช้งานระบบดิจิทัลปลอดภัย</text>
+
+  <line x1="84" y1="454" x2="640" y2="454" stroke="#1B746C" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="84" y="494" fill="#E08300" font-family="monospace" font-size="16" font-weight="700">HEALTH DATA PRIVACY · RBAC · DIGITAL LITERACY</text>
+  <text x="84" y="528" fill="#666666" font-family="system-ui, sans-serif" font-size="16">กลุ่มงานดิจิทัลการแพทย์ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat dossier + lock -->
+  <g transform="translate(804, 168)">
+    <rect x="0" y="0" width="356" height="384" fill="#CBF3F0" stroke="#1B746C" stroke-width="3"/>
+    <rect x="0" y="0" width="356" height="64" fill="#124E48"/>
+    <text x="32" y="40" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="800">PDPA CHECKLIST</text>
+
+    <rect x="32" y="102" width="24" height="24" fill="#1B746C"/>
+    <path d="M38 114 L43 119 L51 109" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="74" y="108" width="234" height="12" fill="#124E48"/>
+
+    <rect x="32" y="156" width="24" height="24" fill="#1B746C"/>
+    <path d="M38 168 L43 173 L51 163" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="74" y="162" width="196" height="12" fill="#124E48" fill-opacity="0.7"/>
+
+    <rect x="32" y="210" width="24" height="24" fill="#1B746C"/>
+    <path d="M38 222 L43 227 L51 217" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="74" y="216" width="220" height="12" fill="#124E48" fill-opacity="0.7"/>
+
+    <rect x="32" y="278" width="292" height="68" fill="#FF9F1C"/>
+    <text x="178" y="320" text-anchor="middle" fill="#092724" font-family="monospace" font-size="22" font-weight="800">PDPA COMPLIANT</text>
+  </g>
+</svg>

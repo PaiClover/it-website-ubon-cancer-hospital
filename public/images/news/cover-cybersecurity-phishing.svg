@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#092724"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#FF9F1C" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#FF9F1C" stroke-opacity="0.2" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#FF9F1C"/>
+
+  <!-- Left copy -->
+  <rect x="84" y="176" width="248" height="34" fill="#FF9F1C"/>
+  <text x="102" y="199" fill="#092724" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.6">SECURITY ALERT · IT</text>
+
+  <text x="84" y="286" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="50" font-weight="800">เฝ้าระวัง Phishing</text>
+  <text x="84" y="348" fill="#FF9F1C" font-family="system-ui, sans-serif" font-size="44" font-weight="800">&amp; มัลแวร์เรียกค่าไถ่</text>
+  <text x="84" y="406" fill="#CBF3F0" font-family="system-ui, sans-serif" font-size="22">ตรวจชื่อผู้ส่งและลิงก์ก่อนคลิกทุกครั้ง ห้ามกรอกรหัสผ่านในลิงก์แปลกปลอม</text>
+
+  <line x1="84" y1="454" x2="640" y2="454" stroke="#FFBF69" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="84" y="494" fill="#FFBF69" font-family="monospace" font-size="16" font-weight="700">VERIFY SENDER · NO PASSWORD LINKS · CALL 8122</text>
+  <text x="84" y="528" fill="#CBF3F0" fill-opacity="0.75" font-family="system-ui, sans-serif" font-size="16">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat security shield & envelope alert -->
+  <g transform="translate(824, 174)">
+    <path d="M180 12 L344 74 V206 C344 304 274 368 180 404 C86 368 16 304 16 206 V74 Z" fill="#124E48" stroke="#2EC4B6" stroke-width="4"/>
+    <path d="M180 54 L302 100 V200 C302 274 250 326 180 354 C110 326 58 274 58 200 V100 Z" fill="#092724" stroke="#FF9F1C" stroke-width="3"/>
+    <!-- Alert mark -->
+    <rect x="167" y="126" width="26" height="106" fill="#FF9F1C"/>
+    <rect x="167" y="252" width="26" height="26" fill="#FFBF69"/>
+  </g>
+</svg>
