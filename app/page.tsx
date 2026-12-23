@@ -72,7 +72,7 @@ export default function HomePage() {
             <div>
               <h2
                 id="home-news-heading"
-                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
               >
                 ข่าวสารและประกาศล่าสุด
               </h2>
@@ -107,7 +107,7 @@ export default function HomePage() {
             <div>
               <h2
                 id="home-portfolio-heading"
-                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
               >
                 บอร์ดแสดงผลงานและนวัตกรรม IT
               </h2>
@@ -142,7 +142,7 @@ export default function HomePage() {
             <div className="max-w-2xl">
               <h2
                 id="home-documents-heading"
-                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
               >
                 เอกสารเผยแพร่
               </h2>
@@ -151,7 +151,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
               ทั้งหมด{" "}
               <span className="text-base font-bold text-medical-600 dark:text-medical-300">
                 {publicDocuments.length}
@@ -184,7 +184,7 @@ export default function HomePage() {
             <div className="max-w-2xl">
               <h2
                 id="home-manuals-heading"
-                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
               >
                 คู่มือการใช้งาน
               </h2>
@@ -193,7 +193,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
               ทั้งหมด{" "}
               <span className="text-base font-bold text-medical-600 dark:text-medical-300">
                 {USER_MANUALS.length}
@@ -223,7 +223,7 @@ export default function HomePage() {
             <div className="max-w-2xl">
               <h2
                 id="home-pr-media-heading"
-                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
               >
                 สื่อประชาสัมพันธ์
               </h2>
@@ -232,7 +232,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
               ทั้งหมด{" "}
               <span className="text-base font-bold text-medical-600 dark:text-medical-300">
                 {prMediaItems.length}

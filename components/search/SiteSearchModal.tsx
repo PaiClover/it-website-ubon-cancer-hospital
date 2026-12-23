@@ -175,7 +175,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                 }`}
               >
                 <span>{type}</span>
-                <span className="font-mono text-[10px] opacity-75">
+                <span className="text-[10px] opacity-75">
                   ({count})
                 </span>
               </button>
@@ -196,7 +196,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
             </div>
           ) : (
             <div>
-              <p className="pb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+              <p className="pb-2 text-xs font-medium text-slate-500 dark:text-slate-400">
                 {query.trim()
                   ? `พบผลลัพธ์ ${allMatchesForQuery.length} รายการ`
                   : "เนื้อหาแนะนำในเว็บไซต์"}
@@ -222,7 +222,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                         }`}
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-x-2 text-[11px]">
+                          <div className="flex flex-wrap items-center gap-x-2 text-xs">
                             <span className="font-bold text-medical-600 dark:text-medical-400">
                               {doc.type}
                             </span>
@@ -231,7 +231,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                               {doc.category}
                             </span>
                             {doc.meta && (
-                              <span className="font-mono text-[10px] text-slate-400">
+                              <span className="text-slate-500 dark:text-slate-400">
                                 · {doc.meta}
                               </span>
                             )}
@@ -271,7 +271,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
 
         {/* แถบคำแนะนำคีย์ลัดและลิงก์ไปหน้าค้นหาแบบเต็ม */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3.5 text-xs text-slate-500 sm:px-6 dark:border-dark-border dark:text-slate-400">
-          <div className="hidden items-center gap-4 font-mono text-[11px] sm:flex">
+          <div className="hidden items-center gap-4 text-xs sm:flex">
             <span>↑↓ เลือก</span>
             <span>Enter เปิดดู</span>
             <span>Esc ปิด</span>

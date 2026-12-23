@@ -189,11 +189,10 @@ function buildSearchIndex(): readonly SearchDocument[] {
       description: docItem.description,
       href: "/#home-documents",
       category: docItem.category,
-      meta: `${docItem.code} · ${docItem.publishedAtLabel}`,
+      meta: docItem.publishedAtLabel,
       keywords: docItem.tags,
       searchableText: normalizeText(
         [
-          docItem.code,
           docItem.title,
           docItem.description,
           docItem.category,
@@ -214,11 +213,10 @@ function buildSearchIndex(): readonly SearchDocument[] {
       description: form.description,
       href: "/#home-service-forms",
       category: "แบบฟอร์มขอใช้บริการ",
-      meta: `${form.code} · Google Forms`,
+      meta: "Google Forms",
       keywords: form.tags,
       searchableText: normalizeText(
         [
-          form.code,
           form.title,
           form.description,
           "แบบฟอร์มขอใช้บริการระบบสารสนเทศ Google Forms ออนไลน์",
@@ -237,11 +235,10 @@ function buildSearchIndex(): readonly SearchDocument[] {
       description: manual.description,
       href: "/#home-manuals",
       category: "คู่มือการใช้งาน",
-      meta: `${manual.code} · PDF`,
+      meta: "PDF",
       keywords: manual.tags,
       searchableText: normalizeText(
         [
-          manual.code,
           manual.title,
           manual.description,
           manual.category,

@@ -16,7 +16,6 @@ import type { PublicDocument } from "@/data/documents";
 export const USER_MANUALS: readonly PublicDocument[] = [
   {
     id: "manual-q-system",
-    code: "MAN-IT-001",
     title: "โปรแกรมคิว",
     description: "การตั้งค่าและใช้งานระบบ Q-System",
     category: "คู่มือการใช้งาน",
@@ -27,7 +26,6 @@ export const USER_MANUALS: readonly PublicDocument[] = [
   },
   {
     id: "manual-printer-oki-b412",
-    code: "MAN-IT-002",
     title: "Printer Oki B412",
     description: "แก้ไขปัญหาเบื้องต้นและการตั้งค่ากระดาษ",
     category: "คู่มือการใช้งาน",
@@ -45,7 +43,6 @@ export const USER_MANUALS: readonly PublicDocument[] = [
   },
   {
     id: "manual-gfmis",
-    code: "MAN-IT-003",
     title: "โปรแกรม GFMIS",
     description: "ขั้นตอนการติดตั้งและตั้งค่าการเชื่อมต่อ",
     category: "คู่มือการใช้งาน",
@@ -56,7 +53,6 @@ export const USER_MANUALS: readonly PublicDocument[] = [
   },
   {
     id: "manual-aya-printer",
-    code: "MAN-IT-004",
     title: "โปรแกรม AYA",
     description: "คู่มือการตั้งค่าเครื่องพิมพ์สำหรับ AYA",
     category: "คู่มือการใช้งาน",

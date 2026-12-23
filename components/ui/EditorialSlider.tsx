@@ -404,7 +404,7 @@ export function EditorialSlider({
                 />
               );
             })}
-            <span className="ml-2 font-mono text-[11px] text-slate-400">
+            <span className="ml-2 text-xs text-slate-500 dark:text-slate-400">
               {String(activePage + 1).padStart(2, "0")} /{" "}
               {String(pageCount).padStart(2, "0")}
             </span>

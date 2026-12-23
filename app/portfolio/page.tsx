@@ -36,7 +36,7 @@ export default function PortfolioPage() {
 
         <div className="animate-hero-in mt-6 flex flex-col gap-5 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
           <div className="max-w-3xl">
-            <h1 className="text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+            <h1 className="text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
               บอร์ดแสดงผลงาน IT
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -44,7 +44,7 @@ export default function PortfolioPage() {
             </p>
           </div>
 
-          <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
             ผลงานทั้งหมด{" "}
             <span className="text-lg font-bold text-medical-600 dark:text-medical-300">
               {projects.length}

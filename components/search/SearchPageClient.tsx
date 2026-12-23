@@ -84,7 +84,7 @@ export function SearchPageClient() {
                 }`}
               >
                 <span>{type}</span>
-                <span className="font-mono text-[11px] opacity-75">
+                <span className="text-[11px] opacity-75">
                   ({count})
                 </span>
               </button>
@@ -103,7 +103,7 @@ export function SearchPageClient() {
                 “{query.trim()}”
               </strong>{" "}
               — พบ{" "}
-              <span className="font-mono font-bold text-medical-600 dark:text-medical-300">
+              <span className="font-bold text-medical-600 dark:text-medical-300">
                 {filteredMatches.length}
               </span>{" "}
               รายการ
@@ -111,7 +111,7 @@ export function SearchPageClient() {
           ) : (
             <>
               แสดงข้อมูลทั้งหมดที่ค้นหาได้ในเว็บไซต์{" "}
-              <span className="font-mono font-bold text-medical-600 dark:text-medical-300">
+              <span className="font-bold text-medical-600 dark:text-medical-300">
                 {filteredMatches.length}
               </span>{" "}
               รายการ
@@ -147,7 +147,7 @@ export function SearchPageClient() {
                 className="group grid grid-cols-1 gap-3 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8"
               >
                 <div className="flex items-baseline gap-3 lg:col-span-3">
-                  <span className="font-mono text-xs font-bold text-slate-400">
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="text-xs">
@@ -169,7 +169,7 @@ export function SearchPageClient() {
                     <HighlightedText text={doc.description} query={query} />
                   </p>
                   {doc.keywords.length > 0 && (
-                    <p className="mt-2 font-mono text-[11px] text-slate-400">
+                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                       {doc.keywords.slice(0, 4).join(" · ")}
                     </p>
                   )}
@@ -177,7 +177,7 @@ export function SearchPageClient() {
 
                 <div className="flex items-center justify-between gap-2 lg:col-span-2 lg:justify-end">
                   {doc.meta && (
-                    <span className="font-mono text-[11px] text-slate-400 lg:hidden">
+                    <span className="text-xs text-slate-500 lg:hidden dark:text-slate-400">
                       {doc.meta}
                     </span>
                   )}

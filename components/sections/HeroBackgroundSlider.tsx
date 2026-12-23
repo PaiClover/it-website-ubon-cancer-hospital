@@ -114,7 +114,7 @@ export function HeroBackgroundSlider({
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-4 md:flex-row">
           <div className="hidden flex-1 md:block">
             {hasMultipleSlides && activeSlide?.caption && (
-              <p className="truncate font-mono text-[11px] tracking-wider text-slate-200/90">
+              <p className="truncate text-xs text-slate-200/90">
                 {activeSlide.caption}
               </p>
             )}
@@ -123,7 +123,7 @@ export function HeroBackgroundSlider({
           <a
             href="#home-news"
             aria-label="เลื่อนลงเพื่อดูเนื้อหาด้านล่าง"
-            className="group inline-flex items-center gap-1.5 text-xs font-medium tracking-wider text-slate-200 transition-colors hover:text-medical-300"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 transition-colors hover:text-medical-300"
           >
             <span>เลื่อนลง</span>
             <ChevronDownIcon className="animate-scroll-cue h-4 w-4 text-medical-300" />
@@ -167,7 +167,7 @@ export function HeroBackgroundSlider({
                   })}
                 </div>
 
-                <span className="font-mono text-[11px] text-slate-300">
+                <span className="text-[11px] text-slate-300">
                   0{safeIndex + 1} / 0{slideCount}
                 </span>
 

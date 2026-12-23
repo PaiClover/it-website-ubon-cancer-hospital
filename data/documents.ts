@@ -17,7 +17,6 @@ export type DocumentCategory =
 
 export interface PublicDocument {
   id: string;
-  code: string;
   title: string;
   description: string;
   category: DocumentCategory;
@@ -41,7 +40,6 @@ export const DOCUMENT_CATEGORIES: readonly DocumentCategory[] = [
 export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
   {
     id: "it-service-desk-guide",
-    code: "DOC-IT-001",
     title: "คู่มือการใช้งานระบบแจ้งซ่อมและบริการ IT Service Desk",
     description:
       "ขั้นตอนการแจ้งซ่อมคอมพิวเตอร์ เครือข่าย ระบบสารสนเทศ และการติดตามสถานะงาน",
@@ -53,7 +51,6 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
   },
   {
     id: "cybersecurity-pdpa-guideline",
-    code: "DOC-IT-002",
     title: "แนวปฏิบัติความมั่นคงปลอดภัยไซเบอร์และการคุ้มครองข้อมูลส่วนบุคคล (PDPA)",
     description:
       "แนวทางตั้งรหัสผ่าน ตรวจสอบฟิชชิง ปกป้องข้อมูลผู้ป่วย และแจ้งเหตุผิดปกติทางไซเบอร์",
@@ -65,7 +62,6 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
   },
   {
     id: "his-access-request-form",
-    code: "DOC-IT-003",
     title: "แบบฟอร์มขอเปิดสิทธิ์ใช้งานระบบสารสนเทศโรงพยาบาล (HIS / เครือข่าย)",
     description:
       "แบบคำขอเปิดบัญชี ปรับสิทธิ์ระบบ HIS, Wi-Fi ภายใน และอีเมลหน่วยงาน",
@@ -77,7 +73,6 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
   },
   {
     id: "digital-health-plan-2569",
-    code: "DOC-IT-004",
     title: "สรุปแผนพัฒนาโครงสร้างพื้นฐานดิจิทัลการแพทย์ ประจำปีงบประมาณ 2569",
     description:
       "ภาพรวมแผนยกระดับเครือข่าย 10 Gbps ระบบ Smart Cancer Service และความปลอดภัยไซเบอร์",

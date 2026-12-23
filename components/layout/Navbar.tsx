@@ -146,8 +146,10 @@ export function NavbarClient() {
               />
               <span className="hidden whitespace-nowrap sm:inline">ค้นหา</span>
               <span
-                className={`hidden font-mono text-[11px] md:inline ${
-                  isTransparent ? "text-white/65" : "text-slate-400"
+                className={`hidden text-xs md:inline ${
+                  isTransparent
+                    ? "text-white/75"
+                    : "text-slate-500 dark:text-slate-400"
                 }`}
               >
                 ⌘K
@@ -170,7 +172,7 @@ export function NavbarClient() {
             >
               {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
             </button>
-          </div>
+        </div>
         </div>
 
         {/* เมนูแบบลิ้นชักสำหรับมือถือและแท็บเล็ต แบ่งรายการด้วยเส้นคั่นบาง */}
@@ -223,7 +225,7 @@ export function NavbarClient() {
                         {item.description}
                       </span>
                     </div>
-                    <span className="font-mono text-xs text-slate-400">
+                    <span className="text-xs text-slate-500 dark:text-slate-400">
                       0{idx + 1}
                     </span>
                   </Link>
@@ -288,7 +290,7 @@ export function NavbarFallback() {
             aria-hidden="true"
             className="inline-flex h-9 w-9 sm:h-10 sm:w-10 lg:hidden"
           />
-        </div>
+      </div>
       </div>
     </header>
   );

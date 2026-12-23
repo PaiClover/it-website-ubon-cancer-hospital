@@ -91,7 +91,7 @@ export function NewsBoard({
                 }`}
               >
                 <span>{category}</span>
-                <span className="font-mono text-[11px] opacity-75">
+                <span className="text-[11px] opacity-75">
                   ({count})
                 </span>
               </button>
@@ -263,7 +263,7 @@ export function NewsBoard({
 
             <div className="animate-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
               <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4 sm:px-8 dark:border-dark-border">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+                <span className="text-xs font-semibold text-medical-600 dark:text-medical-400">
                   Quick Preview · {previewItem.category}
                 </span>
                 <button
@@ -298,7 +298,7 @@ export function NewsBoard({
 
                 <h3
                   id="news-preview-title"
-                  className="mt-3 text-2xl font-bold leading-snug tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100"
+                  className="mt-3 text-2xl font-bold leading-[1.32] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100"
                 >
                   {previewItem.title}
                 </h3>
@@ -308,7 +308,7 @@ export function NewsBoard({
                 </p>
 
                 <div className="mt-7 border-y border-slate-200 py-5 dark:border-dark-border">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+                  <p className="text-sm font-bold text-medical-600 dark:text-medical-400">
                     Key Highlights — สรุปประเด็นสำคัญ
                   </p>
                   <ul className="mt-3.5 space-y-2.5">
@@ -317,7 +317,7 @@ export function NewsBoard({
                         key={highlight}
                         className="flex items-baseline gap-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200"
                       >
-                        <span className="font-mono text-xs font-semibold text-medical-600 dark:text-medical-400">
+                        <span className="text-xs font-semibold text-medical-600 dark:text-medical-400">
                           0{idx + 1}
                         </span>
                         <span>{highlight}</span>

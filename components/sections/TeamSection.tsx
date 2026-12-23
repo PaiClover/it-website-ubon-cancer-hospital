@@ -119,7 +119,7 @@ export function TeamSection() {
           <div className="max-w-2xl">
             <h2
               id="team-section-heading"
-              className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
             >
               บุคลากรงานเทคโนโลยีสารสนเทศ
             </h2>
@@ -133,7 +133,7 @@ export function TeamSection() {
             </p>
           </div>
 
-          <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
             บุคลากรทั้งหมด{" "}
             <span className="text-base font-bold text-medical-600 dark:text-medical-300">
               {TEAM_MEMBERS.length}
@@ -156,11 +156,11 @@ export function TeamSection() {
 
             <div className="max-w-xl">
               {head.roleLabel && (
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+                <p className="text-xs font-semibold text-medical-600 sm:text-sm dark:text-medical-400">
                   {head.roleLabel}
                 </p>
               )}
-              <h3 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
+              <h3 className="mt-2 text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
                 {head.name}
               </h3>
               <p className="mt-2 text-base font-medium text-slate-600 dark:text-slate-300">

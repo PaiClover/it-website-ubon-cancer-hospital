@@ -129,19 +129,19 @@ export function CoverArtwork({
         <div className="relative flex h-full flex-col justify-between p-3 sm:p-5">
           <div className="flex items-baseline justify-between gap-2 border-b border-white/15 pb-1.5 sm:pb-2.5">
             <span
-              className={`truncate font-mono text-[9px] font-semibold uppercase tracking-[0.12em] sm:text-[11px] sm:tracking-[0.14em] ${style.accentText}`}
+              className={`truncate text-[9px] font-semibold uppercase tracking-[0.12em] sm:text-[11px] sm:tracking-[0.14em] ${style.accentText}`}
             >
               {badge}
             </span>
             {code && (
-              <span className="shrink-0 font-mono text-[9px] tracking-wider text-white/75 sm:text-[11px]">
+              <span className="shrink-0 text-[9px] tracking-wider text-white/75 sm:text-[11px]">
                 {code}
               </span>
             )}
           </div>
 
           <div className="flex items-end justify-between">
-            <span className="truncate font-mono text-[8px] uppercase tracking-[0.14em] text-white/60 sm:text-[10px] sm:tracking-[0.2em]">
+            <span className="truncate text-[8px] uppercase tracking-[0.14em] text-white/60 sm:text-[10px] sm:tracking-[0.2em]">
               IT · UBON RATCHATHANI CANCER HOSPITAL
             </span>
           </div>

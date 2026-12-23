@@ -98,8 +98,8 @@ async function PortfolioDetailContent({
       <div className="animate-hero-in">
         {/* ส่วนหัวกรณีศึกษา */}
         <header className="max-w-4xl">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-mono font-semibold uppercase tracking-[0.14em] text-medical-600 dark:text-medical-400">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+            <span className="font-semibold text-medical-600 dark:text-medical-400">
               {project.category}
             </span>
             {project.status && (
@@ -116,11 +116,11 @@ async function PortfolioDetailContent({
             </time>
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-navy-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
+          <h1 className="mt-4 text-3xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.26] lg:text-5xl lg:leading-[1.24] dark:text-slate-100">
             {project.title}
           </h1>
 
-          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-xl dark:text-slate-300">
+          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             {project.summary}
           </p>
         </header>
@@ -140,7 +140,7 @@ async function PortfolioDetailContent({
 
         {/* สรุปผลลัพธ์สำคัญคั่นด้วยเส้นแนวนอนบาง (รูปแบบเดียวกับหน้าข่าวสาร) */}
         <section className="mt-10 border-y border-slate-200 py-7 dark:border-dark-border">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
+          <h2 className="text-sm font-bold text-medical-600 sm:text-base dark:text-medical-400">
             Key Outcomes — ผลลัพธ์และประโยชน์ที่เกิดขึ้น
           </h2>
           <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
@@ -149,7 +149,7 @@ async function PortfolioDetailContent({
                 key={outcome}
                 className="flex items-baseline gap-3 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-200"
               >
-                <span className="font-mono text-xs font-bold text-medical-600 dark:text-medical-400">
+                <span className="text-xs font-bold text-medical-600 dark:text-medical-400">
                   0{idx + 1}
                 </span>
                 <span>{outcome}</span>
@@ -193,7 +193,7 @@ async function PortfolioDetailContent({
           <div className="flex items-end justify-between gap-4">
             <h2
               id="other-projects-heading"
-              className="text-2xl font-bold text-navy-900 dark:text-slate-100"
+              className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100"
             >
               ผลงานอื่นจากงานเทคโนโลยีสารสนเทศ
             </h2>
@@ -227,7 +227,7 @@ async function PortfolioDetailContent({
 
                 <div className="mt-4 flex flex-1 flex-col justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
                       <span className="font-semibold text-medical-600 dark:text-medical-400">
                         {item.category}
                       </span>

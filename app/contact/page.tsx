@@ -34,7 +34,7 @@ export default function ContactPage() {
 
         <div className="animate-hero-in mt-6 border-b border-slate-200 pb-8 dark:border-dark-border">
           <div className="max-w-3xl">
-            <h1 className="text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+            <h1 className="text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
               ติดต่อ {CONTACT_INFO.unitName}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -79,7 +79,7 @@ export default function ContactPage() {
                     <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                       เบอร์โทรศัพท์ภายใน
                     </p>
-                    <p className="mt-1 font-mono text-3xl font-bold tracking-wide text-medical-600 dark:text-medical-300">
+                    <p className="mt-1 text-3xl font-bold tracking-wide text-medical-600 dark:text-medical-300">
                       {CONTACT_INFO.phoneInternal}
                     </p>
                   </div>
@@ -90,7 +90,7 @@ export default function ContactPage() {
                     </p>
                     <a
                       href={`mailto:${CONTACT_INFO.email}`}
-                      className="mt-1 inline-block break-all border-b border-medical-600/50 pb-0.5 font-mono text-sm font-semibold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300/50 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                      className="mt-1 inline-block break-all border-b border-medical-600/50 pb-0.5 text-sm font-semibold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300/50 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                     >
                       {CONTACT_INFO.email}
                     </a>
@@ -121,7 +121,7 @@ export default function ContactPage() {
                       <dt className="text-sm font-semibold leading-relaxed text-navy-900 dark:text-slate-100">
                         {slot.label}
                       </dt>
-                      <dd className="shrink-0 whitespace-nowrap font-mono text-xs font-medium text-medical-600 dark:text-medical-300">
+                      <dd className="shrink-0 whitespace-nowrap text-xs font-medium text-medical-600 dark:text-medical-300">
                         {slot.time}
                       </dd>
                     </div>

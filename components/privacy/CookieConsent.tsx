@@ -123,7 +123,7 @@ export function CookieConsent() {
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
                 Cookie Notice · PDPA
               </p>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
@@ -178,7 +178,7 @@ export function CookieConsent() {
           <div className="animate-modal-panel relative z-10 w-full max-w-lg border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-5 dark:border-dark-border">
               <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
                   Privacy &amp; PDPA Settings
                 </p>
                 <h2
@@ -213,7 +213,7 @@ export function CookieConsent() {
                       ใช้บันทึกตัวเลือกคุกกี้และการทำงานพื้นฐานของเว็บไซต์
                     </p>
                   </div>
-                  <span className="shrink-0 font-mono text-[11px] font-semibold text-medical-600 dark:text-medical-300">
+                  <span className="shrink-0 text-xs font-semibold text-medical-600 dark:text-medical-300">
                     เปิดตลอดเวลา
                   </span>
                 </div>

@@ -166,7 +166,7 @@ export function PageSectionNav({
             className="flex w-full items-center justify-between gap-3 py-3 text-left"
           >
             <div className="flex min-w-0 items-baseline gap-2.5">
-              <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
+              <span className="shrink-0 text-xs font-semibold text-medical-600 dark:text-medical-400">
                 สารบัญ {activeIndex + 1}/{items.length}
               </span>
               <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
@@ -176,7 +176,7 @@ export function PageSectionNav({
                 {activeItem?.label}
               </span>
               {activeItem?.badge && (
-                <span className="shrink-0 font-mono text-[11px] text-slate-400">
+                <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                   ({activeItem.badge})
                 </span>
               )}
@@ -216,13 +216,13 @@ export function PageSectionNav({
                         }`}
                       >
                         <span className="flex items-baseline gap-3">
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span className="text-xs text-slate-500 dark:text-slate-400">
                             0{idx + 1}
                           </span>
                           <span>{item.label}</span>
                         </span>
                         {item.badge && (
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span className="text-xs text-slate-500 dark:text-slate-400">
                             ({item.badge})
                           </span>
                         )}
@@ -264,7 +264,7 @@ export function PageSectionNav({
         >
           <ChevronLeftIcon className="h-4 w-4 text-medical-600 transition-transform duration-200 group-hover:-translate-x-0.5 dark:text-medical-300" />
 
-          <span className="text-[11px] font-bold tracking-wider">สารบัญ</span>
+          <span className="text-xs font-bold">สารบัญ</span>
 
           <span
             aria-hidden="true"
@@ -285,7 +285,7 @@ export function PageSectionNav({
             })}
           </span>
 
-          <span className="font-mono text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             {activeIndex + 1}/{items.length}
           </span>
         </button>
@@ -339,10 +339,10 @@ export function PageSectionNav({
                     >
                       <span className="flex min-w-0 items-baseline gap-2.5">
                         <span
-                          className={`font-mono text-[11px] ${
+                          className={`text-xs ${
                             isActive
                               ? "font-bold text-medical-600 dark:text-medical-300"
-                              : "text-slate-400"
+                              : "text-slate-500 dark:text-slate-400"
                           }`}
                         >
                           0{idx + 1}
@@ -351,7 +351,7 @@ export function PageSectionNav({
                       </span>
 
                       {item.badge && (
-                        <span className="shrink-0 font-mono text-[11px] text-slate-400">
+                        <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                           ({item.badge})
                         </span>
                       )}

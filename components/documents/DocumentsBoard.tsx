@@ -102,7 +102,7 @@ export function DocumentsBoard({
                 }`}
               >
                 <span>{category}</span>
-                <span className="font-mono text-[11px] opacity-75">
+                <span className="text-[11px] opacity-75">
                   ({count})
                 </span>
               </button>
@@ -131,17 +131,12 @@ export function DocumentsBoard({
                 className="group flex h-full flex-col justify-between border-y border-slate-200 py-4 sm:py-6 dark:border-dark-border"
               >
                 <div>
-                  <div className="flex items-baseline justify-between gap-2 sm:gap-3">
-                    <div className="flex items-baseline gap-2 sm:gap-3">
-                      <span className="font-mono text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-navy-900 sm:text-[11px] dark:text-slate-200">
-                        {format.label}
-                      </span>
-                    </div>
-                    <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">
-                      {doc.code}
+                  <div className="flex items-baseline gap-2 sm:gap-3">
+                    <span className="text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-navy-900 sm:text-[11px] dark:text-slate-200">
+                      {format.label}
                     </span>
                   </div>
 
@@ -162,7 +157,7 @@ export function DocumentsBoard({
                   <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
                     {doc.description}
                   </p>
-                </div>
+                  </div>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-x-5 sm:pt-4 dark:border-dark-border">
                   {canPreview && (
@@ -214,7 +209,7 @@ export function DocumentsBoard({
             aria-labelledby="document-preview-title"
             className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
           >
-            <div
+          <div
               aria-hidden="true"
               onClick={() => setPreviewDoc(null)}
               className="animate-backdrop fixed inset-0 bg-navy-950/80"
@@ -224,9 +219,9 @@ export function DocumentsBoard({
               {/* ส่วนหัวหน้าต่างพรีวิว */}
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-dark-border">
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
-                    {previewFormat.label} · {previewDoc.code} ·{" "}
-                    {previewDoc.category} · {previewDoc.publishedAtLabel}
+                  <p className="text-xs font-semibold text-medical-600 dark:text-medical-400">
+                    {previewFormat.label} · {previewDoc.category} ·{" "}
+                    {previewDoc.publishedAtLabel}
                   </p>
                   <h3
                     id="document-preview-title"
@@ -263,7 +258,7 @@ export function DocumentsBoard({
                     <CloseIcon className="h-4 w-4" />
                   </button>
                 </div>
-              </div>
+                </div>
 
               {/* พื้นที่แสดงเนื้อหาเอกสาร (.pdf / รูปภาพ / .txt) */}
               <div className="relative flex-1 bg-slate-100 dark:bg-black">
@@ -302,10 +297,10 @@ export function DocumentsBoard({
                   ปิดหน้าต่าง
                 </button>
               </div>
-            </div>
+              </div>
           </div>,
           document.body
         )}
-    </div>
+              </div>
   );
 }

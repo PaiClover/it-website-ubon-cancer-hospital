@@ -49,7 +49,7 @@ export function ServiceFormsSection() {
           <div className="max-w-2xl">
             <h2
               id="home-service-forms-heading"
-              className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
             >
               แบบฟอร์มขอใช้บริการระบบสารสนเทศ
             </h2>
@@ -58,7 +58,7 @@ export function ServiceFormsSection() {
             </p>
           </div>
 
-          <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
             บริการออนไลน์{" "}
             <span className="text-base font-bold text-medical-600 dark:text-medical-300">
               {SERVICE_REQUEST_FORMS.length}
@@ -81,18 +81,13 @@ export function ServiceFormsSection() {
               className="group flex h-full flex-col justify-between border-y border-slate-200 py-4 transition-colors sm:py-6 dark:border-dark-border"
             >
               <div>
-                {/* ลำดับ ไอคอนไร้กรอบ และรหัสแบบฟอร์ม */}
-                <div className="flex items-center justify-between gap-2 sm:gap-3">
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <span className="font-mono text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className={ICON_COLOR_MAP[form.icon]}>
-                      <ServiceFormIcon icon={form.icon} />
-                    </span>
-                  </div>
-                  <span className="font-mono text-[10px] tracking-wider text-slate-400 sm:text-[11px]">
-                    {form.code}
+                {/* ลำดับและไอคอนไร้กรอบ */}
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <span className="text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className={ICON_COLOR_MAP[form.icon]}>
+                    <ServiceFormIcon icon={form.icon} />
                   </span>
                 </div>
 
@@ -104,11 +99,11 @@ export function ServiceFormsSection() {
                 <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-none sm:text-sm dark:text-slate-300">
                   {form.description}
                 </p>
-              </div>
+                </div>
 
               {/* แถบลิงก์เปิดแบบฟอร์มด้านล่าง */}
               <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-4 sm:pt-4 dark:border-dark-border">
-                <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">
+                <span className="hidden text-xs text-slate-500 sm:inline dark:text-slate-400">
                   Google Forms
                 </span>
                 <span className="inline-flex items-center gap-1 border-b border-navy-900/40 pb-0.5 text-[11px] font-bold text-navy-900 transition-colors group-hover:border-medical-600 group-hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:border-slate-400/50 dark:text-slate-100 dark:group-hover:border-medical-300 dark:group-hover:text-medical-300">

@@ -40,7 +40,7 @@ export default function SitemapPage() {
 
         <div className="animate-hero-in mt-6 flex flex-col gap-5 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
           <div className="max-w-3xl">
-            <h1 className="text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+            <h1 className="text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
               แผนผังเว็บไซต์ (Sitemap)
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -48,7 +48,7 @@ export default function SitemapPage() {
             </p>
           </div>
 
-          <p className="font-mono text-xs tracking-wider text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
             หน้าเว็บทั้งหมด{" "}
             <span className="text-lg font-bold text-medical-600 dark:text-medical-300">
               {totalUrls}
@@ -64,7 +64,7 @@ export default function SitemapPage() {
           {/* 01 · หน้าหลักและเครื่องมือ */}
           <ScrollReveal className="lg:col-span-5">
             <div>
-              <h2 className="text-2xl font-bold text-navy-900 dark:text-slate-100">
+              <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
                 หน้าหลักและเมนูนำทาง
               </h2>
 
@@ -83,7 +83,7 @@ export default function SitemapPage() {
                           {item.description}
                         </p>
                       </div>
-                      <span className="shrink-0 font-mono text-xs text-slate-400">
+                      <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                         {item.href}
                       </span>
                     </Link>
@@ -102,7 +102,7 @@ export default function SitemapPage() {
                         ค้นหาข่าวสาร ผลงาน เอกสาร และคู่มือ
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-xs text-slate-400">
+                    <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                       /search
                     </span>
                   </Link>
@@ -113,14 +113,14 @@ export default function SitemapPage() {
                 <div className="flex flex-wrap items-center gap-6">
                   <a
                     href="/sitemap.xml"
-                    className="inline-flex items-center gap-1.5 border-b border-navy-900/50 pb-0.5 font-mono text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
+                    className="inline-flex items-center gap-1.5 border-b border-navy-900/50 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
                   >
                     <span>/sitemap.xml</span>
                     <ArrowRightIcon className="h-3 w-3" />
                   </a>
                   <a
                     href="/robots.txt"
-                    className="inline-flex items-center gap-1.5 border-b border-navy-900/50 pb-0.5 font-mono text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
+                    className="inline-flex items-center gap-1.5 border-b border-navy-900/50 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
                   >
                     <span>/robots.txt</span>
                     <ArrowRightIcon className="h-3 w-3" />
@@ -135,7 +135,7 @@ export default function SitemapPage() {
             <ScrollReveal delayMs={70}>
               <div>
                 <div className="flex items-end justify-between gap-4">
-                  <h2 className="text-2xl font-bold text-navy-900 dark:text-slate-100">
+                  <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
                     ข่าวสารและประกาศทั้งหมด ({newsItems.length})
                   </h2>
                   <Link
@@ -156,7 +156,7 @@ export default function SitemapPage() {
                         <span className="text-sm font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-200 dark:group-hover:text-medical-300">
                           {item.title}
                         </span>
-                        <span className="shrink-0 font-mono text-xs text-slate-400">
+                        <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                           {item.publishedAtLabel}
                         </span>
                       </Link>
@@ -169,7 +169,7 @@ export default function SitemapPage() {
             <ScrollReveal delayMs={120}>
               <div>
                 <div className="flex items-end justify-between gap-4">
-                  <h2 className="text-2xl font-bold text-navy-900 dark:text-slate-100">
+                  <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
                     บอร์ดแสดงผลงาน IT ทั้งหมด ({portfolioItems.length})
                   </h2>
                   <Link
@@ -190,7 +190,7 @@ export default function SitemapPage() {
                         <span className="text-sm font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-200 dark:group-hover:text-medical-300">
                           {project.title}
                         </span>
-                        <span className="shrink-0 font-mono text-xs text-slate-400">
+                        <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                           {project.publishedAtLabel}
                         </span>
                       </Link>

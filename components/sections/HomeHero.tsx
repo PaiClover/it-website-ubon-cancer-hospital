@@ -23,7 +23,7 @@ export function HomeHero() {
       {/* หน้าปกนิตยสาร: เนื้อหาหลักจัดกึ่งกลางด้วยพื้นที่ว่าง ลำดับตัวอักษรชัดเจน และเส้นคั่นบาง */}
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <p className="animate-hero-in font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-frozen-water-500 sm:text-xs">
+          <p className="animate-hero-in text-xs font-semibold text-frozen-water-500 sm:text-sm">
             {SITE_CONFIG.groupName} · {SITE_CONFIG.missionName}
           </p>
 

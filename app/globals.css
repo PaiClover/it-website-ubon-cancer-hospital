@@ -116,9 +116,9 @@ html.dark {
   --color-slate-900: #111111;
   --color-slate-950: #000000;
 
-  /* Typography */
+  /* Typography — Anuphan ทั้งเว็บไซต์ */
   --font-sans: var(--font-anuphan), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-anuphan), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -130,6 +130,7 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
   transition: background-color 180ms ease, color 180ms ease;
 }

@@ -72,7 +72,7 @@ export function PrMediaBoard({ items }: PrMediaBoardProps) {
                   <span className="font-semibold text-medical-600 dark:text-medical-400">
                     {item.category}
                   </span>
-                  <time dateTime={item.publishedAt} className="font-mono text-[10px] sm:text-[11px]">
+                  <time dateTime={item.publishedAt} className="text-[11px] sm:text-xs">
                     {item.publishedAtLabel}
                   </time>
                 </div>

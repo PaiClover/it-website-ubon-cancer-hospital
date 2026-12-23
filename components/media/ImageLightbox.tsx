@@ -113,7 +113,7 @@ export function PureImageViewer({
         <span
           aria-live="polite"
           onClick={(event) => event.stopPropagation()}
-          className="fixed left-4 top-4 z-20 inline-flex h-10 items-center font-mono text-xs font-semibold tracking-widest text-white/85 sm:left-6 sm:top-6 sm:text-sm"
+          className="fixed left-4 top-4 z-20 inline-flex h-10 items-center text-xs font-semibold tracking-widest text-white/85 sm:left-6 sm:top-6 sm:text-sm"
         >
           {counterLabel}
         </span>

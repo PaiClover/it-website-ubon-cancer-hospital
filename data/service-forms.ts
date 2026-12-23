@@ -16,7 +16,6 @@ export type ServiceFormIconKey =
 
 export interface ServiceRequestForm {
   id: string;
-  code: string;
   title: string;
   description: string;
   formUrl: string;
@@ -28,7 +27,6 @@ export interface ServiceRequestForm {
 export const SERVICE_REQUEST_FORMS: readonly ServiceRequestForm[] = [
   {
     id: "hospital-email",
-    code: "FORM-01",
     title: "Email โรงพยาบาล",
     description:
       "ขอบัญชีอีเมลทางการของโรงพยาบาล ภายใต้โดเมน @uboncancer.go.th (สำหรับบุคลากรภายใน)",
@@ -39,7 +37,6 @@ export const SERVICE_REQUEST_FORMS: readonly ServiceRequestForm[] = [
   },
   {
     id: "gmail-google-workspace",
-    code: "FORM-02",
     title: "Gmail (Google Workspace)",
     description:
       "ขอบัญชี Gmail สำหรับหน่วยงานภายใน เพื่อใช้รับ-ส่งอีเมลและบริการของ Google",
@@ -50,7 +47,6 @@ export const SERVICE_REQUEST_FORMS: readonly ServiceRequestForm[] = [
   },
   {
     id: "internet-account",
-    code: "FORM-03",
     title: "Internet Account",
     description:
       "ขอบัญชีและรหัสผ่านสำหรับเชื่อมต่ออินเทอร์เน็ตเครือข่ายโรงพยาบาล (UBCH)",
@@ -61,7 +57,6 @@ export const SERVICE_REQUEST_FORMS: readonly ServiceRequestForm[] = [
   },
   {
     id: "nas-shared-storage",
-    code: "FORM-04",
     title: "NAS (พื้นที่เก็บข้อมูลส่วนกลาง)",
     description:
       "ขอพื้นที่จัดเก็บและแชร์ไฟล์ข้อมูลร่วมกันภายในหน่วยงานผ่านเครือข่ายโรงพยาบาล",
@@ -72,7 +67,6 @@ export const SERVICE_REQUEST_FORMS: readonly ServiceRequestForm[] = [
   },
   {
     id: "cloud-storage",
-    code: "FORM-05",
     title: "Cloud (พื้นที่เก็บข้อมูลออนไลน์)",
     description:
       "ขอพื้นที่จัดเก็บและสำรองข้อมูลออนไลน์ (Cloud Storage) สำหรับงานของหน่วยงาน",

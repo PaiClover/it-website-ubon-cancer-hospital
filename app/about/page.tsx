@@ -74,15 +74,15 @@ export default function AboutPage() {
 
         <div className="animate-hero-in mt-6 flex flex-col gap-6 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
           <div className="max-w-3xl">
-            <h1 className="text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+            <h1 className="text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
               {ABOUT_INTRO.heading}
             </h1>
-            <p className="mt-3 text-base font-medium text-slate-600 sm:text-lg dark:text-slate-300">
+            <p className="mt-3 text-base font-medium leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
               {ABOUT_INTRO.subheading}
             </p>
           </div>
 
-          <div className="text-left font-mono text-xs text-slate-500 lg:text-right dark:text-slate-400">
+          <div className="text-left text-xs text-slate-500 lg:text-right dark:text-slate-400">
             <p className="font-bold text-navy-900 dark:text-slate-200">
               {SITE_CONFIG.shortCode}
             </p>
@@ -105,11 +105,11 @@ export default function AboutPage() {
       >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <ScrollReveal className="lg:col-span-7">
-            <h2 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
+            <h2 className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
               บทบาทหน้าที่ของหน่วยงาน
             </h2>
 
-            <div className="mt-6 space-y-5 text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300">
+            <div className="mt-6 space-y-5 text-[15px] leading-[1.85] text-slate-700 sm:text-base sm:leading-[1.9] dark:text-slate-300">
               <p className="text-base font-semibold leading-relaxed text-navy-900 sm:text-lg dark:text-slate-100">
                 {ABOUT_INTRO.summary}
               </p>
@@ -139,17 +139,17 @@ export default function AboutPage() {
                     }`}
                   >
                     <span
-                      className={`font-mono text-xs font-bold ${
+                      className={`text-xs font-bold ${
                         node.highlight
                           ? "text-medical-600 dark:text-medical-300"
-                          : "text-slate-400"
+                          : "text-slate-500 dark:text-slate-400"
                       }`}
                     >
                       0{index + 1}
                     </span>
                     <div className="min-w-0 flex-1">
                       <p
-                        className={`text-[11px] font-medium ${
+                        className={`text-xs font-medium ${
                           node.highlight
                             ? "text-medical-600 dark:text-medical-400"
                             : "text-slate-500 dark:text-slate-400"
@@ -183,20 +183,20 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* วิสัยทัศน์ (Pull Quote) */}
           <ScrollReveal className="lg:col-span-5">
-            <h2 className="text-xl font-bold text-navy-900 dark:text-slate-100">
+            <h2 className="text-xl font-bold leading-snug text-navy-900 dark:text-slate-100">
               {ABOUT_INTRO.vision.title}
             </h2>
-            <blockquote className="mt-5 border-l-2 border-medical-600 pl-6 text-xl font-bold leading-relaxed text-navy-900 sm:text-2xl dark:border-medical-300 dark:text-slate-100">
+            <blockquote className="mt-5 border-l-2 border-medical-600 pl-6 text-xl font-bold leading-[1.6] text-navy-900 sm:text-2xl dark:border-medical-300 dark:text-slate-100">
               “{ABOUT_INTRO.vision.content}”
             </blockquote>
-            <p className="mt-6 font-mono text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
               — {SITE_CONFIG.groupName} · {SITE_CONFIG.hospitalName}
             </p>
           </ScrollReveal>
 
           {/* พันธกิจหลัก */}
           <ScrollReveal delayMs={90} className="lg:col-span-7">
-            <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl dark:text-slate-100">
+            <h2 className="text-2xl font-bold leading-[1.3] text-navy-900 sm:text-3xl dark:text-slate-100">
               พันธกิจหลักของหน่วยงาน
             </h2>
 
@@ -206,7 +206,7 @@ export default function AboutPage() {
                   key={mission}
                   className="flex items-baseline gap-4 py-4 sm:gap-6 sm:py-5"
                 >
-                  <span className="font-mono text-xs font-bold text-medical-600 dark:text-medical-400">
+                  <span className="text-xs font-bold text-medical-600 dark:text-medical-400">
                     0{idx + 1}
                   </span>
                   <p className="text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
@@ -229,7 +229,7 @@ export default function AboutPage() {
       >
         <ScrollReveal>
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100">
+            <h2 className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100">
               ขอบเขตภารกิจและงานบริการ
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -244,10 +244,10 @@ export default function AboutPage() {
               <article className="border-t border-slate-200 pt-6 dark:border-dark-border">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
                       0{index + 1} · {area.subtitle}
                     </p>
-                    <h3 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
+                    <h3 className="mt-1.5 text-lg font-bold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
                       {area.title}
                     </h3>
                   </div>
@@ -266,7 +266,7 @@ export default function AboutPage() {
                       key={point}
                       className="flex items-baseline gap-2.5 text-sm text-slate-700 dark:text-slate-300"
                     >
-                      <span className="font-mono text-xs text-medical-600 dark:text-medical-400">
+                      <span className="text-xs text-medical-600 dark:text-medical-400">
                         —
                       </span>
                       <span>{point}</span>
@@ -286,7 +286,7 @@ export default function AboutPage() {
       >
         <ScrollReveal>
           <div>
-            <h2 className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100">
+            <h2 className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100">
               มาตรฐานการดำเนินงาน
             </h2>
           </div>
@@ -294,7 +294,7 @@ export default function AboutPage() {
           <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 border-y border-slate-200 py-10 sm:grid-cols-2 lg:grid-cols-4 dark:border-dark-border">
             {DIGITAL_STANDARDS.map((std) => (
               <div key={std.code}>
-                <span className="font-mono text-xs font-bold tracking-wider text-medical-600 dark:text-medical-400">
+                <span className="text-xs font-bold tracking-wider text-medical-600 dark:text-medical-400">
                   {std.code}
                 </span>
                 <h3 className="mt-2 text-base font-bold text-navy-900 dark:text-slate-100">

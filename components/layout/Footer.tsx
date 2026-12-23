@@ -24,12 +24,12 @@ export function Footer() {
               <p className="mt-1">
                 {CONTACT_INFO.addressLine1} {CONTACT_INFO.addressLine2}
               </p>
-              <p className="mt-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                 โทร. {CONTACT_INFO.phoneMain} (ภายใน {CONTACT_INFO.phoneInternal})
                 {" · "}
                 <Link
                   href="/contact"
-                  className="font-sans font-semibold text-medical-600 underline underline-offset-4 transition-colors hover:text-navy-900 dark:text-medical-300 dark:hover:text-white"
+                  className="font-semibold text-medical-600 underline underline-offset-4 transition-colors hover:text-navy-900 dark:text-medical-300 dark:hover:text-white"
                 >
                   แผนที่ Google Map
                 </Link>
@@ -88,7 +88,7 @@ export function Footer() {
           <p>
             © {SITE_CONFIG.shortName} {SITE_CONFIG.hospitalName}
           </p>
-          <p className="font-mono text-[11px] tracking-wider text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             {SITE_CONFIG.shortCode} · {SITE_CONFIG.departmentName}
           </p>
         </div>

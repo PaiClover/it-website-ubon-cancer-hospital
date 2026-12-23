@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Anuphan, JetBrains_Mono } from "next/font/google";
+import { Anuphan } from "next/font/google";
 import { SITE_CONFIG } from "@/data/site";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { NavbarClient, NavbarFallback } from "@/components/layout/Navbar";
@@ -13,12 +13,6 @@ import "./globals.css";
 const anuphan = Anuphan({
   variable: "--font-anuphan",
   subsets: ["thai", "latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
   display: "swap",
 });
 
@@ -51,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="th"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${anuphan.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${anuphan.variable} h-full antialiased`}
     >
       <head>
         {/* ตั้งค่าธีมมืด/สว่างก่อนเบราว์เซอร์วาดหน้าเว็บเพื่อไม่ให้เกิดอาการจอกระพริบ */}

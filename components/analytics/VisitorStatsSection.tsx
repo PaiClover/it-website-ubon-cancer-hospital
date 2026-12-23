@@ -79,7 +79,7 @@ export function VisitorStatsSection() {
           สถิติการเข้าชมเว็บไซต์
         </h2>
 
-        <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
           <span
             className={`animate-pulse-soft h-1.5 w-1.5 rounded-full ${
               stats?.mode === "upstash"
@@ -98,7 +98,7 @@ export function VisitorStatsSection() {
           return (
             <div key={metric.key}>
               <dt
-                className={`text-[11px] ${
+                className={`text-xs ${
                   metric.emphasis
                     ? "font-semibold text-medical-600 dark:text-medical-300"
                     : "font-medium text-slate-500 dark:text-slate-400"
@@ -107,7 +107,7 @@ export function VisitorStatsSection() {
                 {metric.label}
               </dt>
               <dd
-                className={`mt-0.5 font-mono text-base font-bold tabular-nums tracking-tight sm:text-lg ${
+                className={`mt-0.5 text-base font-bold tracking-tight sm:text-lg ${
                   metric.emphasis
                     ? "text-medical-600 dark:text-medical-300"
                     : "text-navy-900 dark:text-slate-100"
@@ -128,7 +128,7 @@ export function VisitorStatsSection() {
       </dl>
 
       {justCounted && (
-        <p className="mt-3 flex items-center gap-1.5 text-[11px] text-medical-600 dark:text-medical-300">
+        <p className="mt-3 flex items-center gap-1.5 text-xs text-medical-600 dark:text-medical-300">
           <CheckCircleIcon className="h-3.5 w-3.5 shrink-0" />
           <span>บันทึกการเข้าชมครั้งแรกแล้ว</span>
         </p>
