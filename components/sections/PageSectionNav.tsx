@@ -301,14 +301,9 @@ export function PageSectionNav({
           }`}
         >
           <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-dark-border">
-            <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                On This Page
-              </p>
-              <p className="mt-0.5 text-sm font-bold text-navy-900 dark:text-slate-100">
-                สารบัญหัวข้อ
-              </p>
-            </div>
+            <p className="text-sm font-bold text-navy-900 dark:text-slate-100">
+              สารบัญหัวข้อ
+            </p>
 
             <button
               type="button"

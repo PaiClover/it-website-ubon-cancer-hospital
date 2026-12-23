@@ -44,17 +44,6 @@ export const SEARCH_TYPES: readonly SearchDocType[] = [
   "หน้าเว็บไซต์",
 ] as const;
 
-export const SUGGESTED_SEARCH_TERMS: readonly string[] = [
-  "PDPA",
-  "HIS",
-  "เครือข่าย",
-  "Cybersecurity",
-  "Telemedicine",
-  "แจ้งซ่อม",
-  "แดชบอร์ด",
-  "วิสัยทัศน์",
-] as const;
-
 function normalizeText(value: string): string {
   return value.toLowerCase().replace(/\s+/g, " ").trim();
 }
@@ -72,7 +61,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
         item.excerpt,
         ...item.previewHighlights,
         extractContentSearchText(item.content),
-        ...(item.gallery ?? []).map((img) => `${img.alt} ${img.caption ?? ""}`),
+        ...(item.gallery ?? []).map((img) => img.alt),
         item.publishedAtLabel,
         item.author,
       ].join(" ")
@@ -101,9 +90,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
         project.publishedAtLabel,
         project.summary,
         extractContentSearchText(project.content),
-        ...(project.gallery ?? []).map(
-          (img) => `${img.alt} ${img.caption ?? ""}`
-        ),
+        ...(project.gallery ?? []).map((img) => img.alt),
         ...project.outcomes,
       ].join(" ")
     );

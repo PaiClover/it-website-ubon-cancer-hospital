@@ -70,12 +70,9 @@ export default function HomePage() {
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                01 — Latest IT News
-              </p>
               <h2
                 id="home-news-heading"
-                className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
               >
                 ข่าวสารและประกาศล่าสุด
               </h2>
@@ -108,12 +105,9 @@ export default function HomePage() {
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                02 — IT Showcase Board
-              </p>
               <h2
                 id="home-portfolio-heading"
-                className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
               >
                 บอร์ดแสดงผลงานและนวัตกรรม IT
               </h2>
@@ -146,12 +140,9 @@ export default function HomePage() {
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                03 — Public Documents
-              </p>
               <h2
                 id="home-documents-heading"
-                className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
               >
                 เอกสารเผยแพร่
               </h2>
@@ -191,12 +182,9 @@ export default function HomePage() {
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                05 — User Manuals
-              </p>
               <h2
                 id="home-manuals-heading"
-                className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
               >
                 คู่มือการใช้งาน
               </h2>
@@ -233,12 +221,9 @@ export default function HomePage() {
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                06 — Public Relations Media
-              </p>
               <h2
                 id="home-pr-media-heading"
-                className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+                className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
               >
                 สื่อประชาสัมพันธ์
               </h2>

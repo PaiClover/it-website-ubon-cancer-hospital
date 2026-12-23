@@ -36,10 +36,7 @@ export default function NewsPage() {
 
         <div className="animate-hero-in mt-6 flex flex-col gap-5 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              News &amp; Announcements
-            </p>
-            <h1 className="mt-2.5 text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+            <h1 className="text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
               ข่าวสารและประกาศ
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">

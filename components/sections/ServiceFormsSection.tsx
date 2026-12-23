@@ -47,12 +47,9 @@ export function ServiceFormsSection() {
       <ScrollReveal>
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              04 — IT Service Forms
-            </p>
             <h2
               id="home-service-forms-heading"
-              className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+              className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
             >
               แบบฟอร์มขอใช้บริการระบบสารสนเทศ
             </h2>

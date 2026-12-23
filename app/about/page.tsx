@@ -74,10 +74,7 @@ export default function AboutPage() {
 
         <div className="animate-hero-in mt-6 flex flex-col gap-6 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              {ABOUT_INTRO.eyebrow}
-            </p>
-            <h1 className="mt-2.5 text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+            <h1 className="text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
               {ABOUT_INTRO.heading}
             </h1>
             <p className="mt-3 text-base font-medium text-slate-600 sm:text-lg dark:text-slate-300">
@@ -108,10 +105,7 @@ export default function AboutPage() {
       >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <ScrollReveal className="lg:col-span-7">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              01 — Unit Overview
-            </p>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
+            <h2 className="text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
               บทบาทหน้าที่ของหน่วยงาน
             </h2>
 
@@ -127,10 +121,7 @@ export default function AboutPage() {
 
           <ScrollReveal delayMs={90} className="lg:col-span-5">
             <aside className="border-t border-slate-200 pt-6 lg:border-t-0 lg:pt-0 dark:border-dark-border">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                Organization Structure
-              </p>
-              <h2 className="mt-2 text-xl font-bold text-navy-900 dark:text-slate-100">
+              <h2 className="text-xl font-bold text-navy-900 dark:text-slate-100">
                 โครงสร้างสังกัด
               </h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -192,10 +183,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* วิสัยทัศน์ (Pull Quote) */}
           <ScrollReveal className="lg:col-span-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              02 — Vision
-            </p>
-            <h2 className="mt-2.5 text-xl font-bold text-navy-900 dark:text-slate-100">
+            <h2 className="text-xl font-bold text-navy-900 dark:text-slate-100">
               {ABOUT_INTRO.vision.title}
             </h2>
             <blockquote className="mt-5 border-l-2 border-medical-600 pl-6 text-xl font-bold leading-relaxed text-navy-900 sm:text-2xl dark:border-medical-300 dark:text-slate-100">
@@ -208,10 +196,7 @@ export default function AboutPage() {
 
           {/* พันธกิจหลัก */}
           <ScrollReveal delayMs={90} className="lg:col-span-7">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              Missions
-            </p>
-            <h2 className="mt-2.5 text-2xl font-bold text-navy-900 sm:text-3xl dark:text-slate-100">
+            <h2 className="text-2xl font-bold text-navy-900 sm:text-3xl dark:text-slate-100">
               พันธกิจหลักของหน่วยงาน
             </h2>
 
@@ -244,10 +229,7 @@ export default function AboutPage() {
       >
         <ScrollReveal>
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              04 — Core Responsibilities
-            </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100">
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100">
               ขอบเขตภารกิจและงานบริการ
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -304,10 +286,7 @@ export default function AboutPage() {
       >
         <ScrollReveal>
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              05 — Operating Principles
-            </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100">
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100">
               มาตรฐานการดำเนินงาน
             </h2>
           </div>

@@ -41,12 +41,9 @@ export function Footer() {
 
           {/* คอลัมน์ที่ 2: สารบัญหน้าหลัก */}
           <div className="md:col-span-3">
-            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-              Directory
-            </h2>
-            <p className="mt-1 text-sm font-bold text-navy-900 dark:text-slate-100">
+            <h2 className="text-sm font-bold text-navy-900 dark:text-slate-100">
               เมนูหลัก
-            </p>
+            </h2>
             <ul className="mt-4 divide-y divide-slate-200/80 border-t border-slate-200 text-sm dark:divide-dark-border dark:border-dark-border">
               {PRIMARY_NAV_ITEMS.map((item) => (
                 <li key={item.href}>
@@ -63,12 +60,9 @@ export function Footer() {
 
           {/* คอลัมน์ที่ 3: เครื่องมือและนโยบาย */}
           <div className="md:col-span-4">
-            <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-              Resources &amp; Policy
-            </h2>
-            <p className="mt-1 text-sm font-bold text-navy-900 dark:text-slate-100">
+            <h2 className="text-sm font-bold text-navy-900 dark:text-slate-100">
               เครื่องมือและนโยบาย
-            </p>
+            </h2>
             <ul className="mt-4 divide-y divide-slate-200/80 border-t border-slate-200 text-sm dark:divide-dark-border dark:border-dark-border">
               {FOOTER_RESOURCE_LINKS.map((item) => (
                 <li key={item.href}>

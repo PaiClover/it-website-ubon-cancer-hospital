@@ -34,10 +34,7 @@ export default function ContactPage() {
 
         <div className="animate-hero-in mt-6 border-b border-slate-200 pb-8 dark:border-dark-border">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              Contact &amp; Location
-            </p>
-            <h1 className="mt-2.5 text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+            <h1 className="text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
               ติดต่อ {CONTACT_INFO.unitName}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -54,10 +51,7 @@ export default function ContactPage() {
           <div className="divide-y divide-slate-200 border-b border-slate-200 lg:col-span-5 lg:border-b-0 dark:divide-dark-border dark:border-dark-border">
             <ScrollReveal>
               <article className="pb-8">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                  01 — Address
-                </p>
-                <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
+                <h2 className="text-xl font-bold text-navy-900 dark:text-slate-100">
                   ที่อยู่และสถานที่ตั้ง
                 </h2>
                 <p className="mt-3 text-base font-bold text-navy-900 dark:text-slate-100">
@@ -79,10 +73,7 @@ export default function ContactPage() {
 
             <ScrollReveal delayMs={70}>
               <article className="py-8">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                  02 — Direct Channels
-                </p>
-                <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
+                <h2 className="text-xl font-bold text-navy-900 dark:text-slate-100">
                   ช่องทางการติดต่อประสานงาน
                 </h2>
 
@@ -128,10 +119,7 @@ export default function ContactPage() {
 
             <ScrollReveal delayMs={120}>
               <article className="py-8">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                  03 — Service Hours
-                </p>
-                <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
+                <h2 className="text-xl font-bold text-navy-900 dark:text-slate-100">
                   วันและเวลาให้บริการ
                 </h2>
                 <dl className="mt-4 divide-y divide-slate-200/80 border-t border-slate-200/80 dark:divide-dark-border dark:border-dark-border">
@@ -158,10 +146,7 @@ export default function ContactPage() {
             <article>
               <div className="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                    Location Map
-                  </p>
-                  <h2 className="mt-1 text-xl font-bold leading-snug text-navy-900 dark:text-slate-100">
+                  <h2 className="text-xl font-bold leading-snug text-navy-900 dark:text-slate-100">
                     {CONTACT_INFO.googleMap.title}
                   </h2>
                   <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
@@ -195,10 +180,7 @@ export default function ContactPage() {
 
             <ScrollReveal delayMs={100}>
               <article className="border-t border-slate-200 pt-8 dark:border-dark-border">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
-                  Coordination Guide
-                </p>
-                <h2 className="mt-1.5 text-xl font-bold text-navy-900 dark:text-slate-100">
+                <h2 className="text-xl font-bold text-navy-900 dark:text-slate-100">
                   แนวทางการติดต่อประสานงานด้านไอที
                 </h2>
                 <div className="mt-6 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">

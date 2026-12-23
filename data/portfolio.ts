@@ -9,7 +9,7 @@ import type { ContentBlock, MediaImage } from "@/data/media";
  * 2. ภาพปกการ์ด: ใส่พาธในฟิลด์ `coverImage: "/images/portfolio/ชื่อไฟล์.jpg"`
  * 3. รูปแทรกระหว่างย่อหน้าในเนื้อหา: ใส่ในฟิลด์ `content` เป็นออบเจ็กต์:
  *    { type: "image", src: "/images/portfolio/ชื่อไฟล์.jpg", alt: "คำอธิบายภาพ", caption: "คำบรรยายใต้ภาพ" }
- * 4. แกลเลอรีภาพหน้าจอ/ภาพผลงาน (คลิกขยายเต็มจอได้): ใส่ในฟิลด์ `gallery: [{ src, alt, caption }, ...]`
+ * 4. ภาพประกอบผลงาน (คลิกดูเต็มจอและเลื่อนดูภาพอื่นได้): ใส่ในฟิลด์ `gallery: [{ src, alt }, ...]`
  */
 
 export type PortfolioCategory =
@@ -30,7 +30,7 @@ export interface PortfolioItem {
   summary: string;
   /** เนื้อหาผลงานฉบับเต็ม: รองรับทั้งย่อหน้าข้อความและรูปภาพแทรกระหว่างย่อหน้า */
   content: readonly ContentBlock[];
-  /** แกลเลอรีภาพหน้าจอและภาพประกอบผลงาน (กดขยายดูเต็มจอได้) */
+  /** ภาพประกอบผลงานเพิ่มเติม (กดดูเต็มจอและเลื่อนดูภาพอื่นได้) */
   gallery?: readonly MediaImage[];
   outcomes: readonly string[];
 }
@@ -70,12 +70,10 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       {
         src: "/images/portfolio/dashboard-overview.svg",
         alt: "หน้าจอแดชบอร์ดภาพรวมบริการผู้ป่วยโรคมะเร็ง",
-        caption: "มุมมองผู้บริหาร: สรุปสถิติผู้รับบริการ เวลารอคอยเฉลี่ย และสถานะระบบหลัก",
       },
       {
         src: "/images/portfolio/dashboard-opd-queue.svg",
         alt: "หน้าจอติดตามคิวคัดกรอง ห้องตรวจแพทย์ และห้องยาแบบเรียลไทม์",
-        caption: "มุมมองจุดบริการ: ติดตามคิวคัดกรอง ห้องตรวจแพทย์เฉพาะทาง และห้องยา",
       },
     ],
     outcomes: [
@@ -109,7 +107,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       {
         src: "/images/portfolio/service-desk-flow.svg",
         alt: "แผนภาพขั้นตอนระบบแจ้งซ่อมและติดตามงานไอที UBCH",
-        caption: "ขั้นตอนรับแจ้ง จัดลำดับความเร่งด่วน ดำเนินการแก้ไข และสรุปรายงาน SLA",
       },
     ],
     outcomes: [
@@ -136,12 +133,10 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       {
         src: "/images/news/network-architecture.svg",
         alt: "สถาปัตยกรรมโครงข่าย Core Backbone 10 Gbps และเส้นทางสำรอง",
-        caption: "สถาปัตยกรรมโครงข่ายสายหลักแบบมีเส้นทางสำรอง (Redundant Link)",
       },
       {
         src: "/images/news/backup-321.svg",
         alt: "แผนภาพกลยุทธ์การสำรองข้อมูล 3-2-1",
-        caption: "กลยุทธ์การสำรองข้อมูล 3-2-1 พร้อมทดสอบกู้คืนข้อมูลตามแผน BCP",
       },
     ],
     outcomes: [
@@ -168,7 +163,6 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
       {
         src: "/images/news/cyber-checklist.svg",
         alt: "สื่อสร้างความตระหนักรู้ด้านความปลอดภัยไซเบอร์สำหรับบุคลากร",
-        caption: "สื่อประชาสัมพันธ์แนวทางป้องกัน Phishing และ Ransomware ประจำหน่วยงาน",
       },
     ],
     outcomes: [

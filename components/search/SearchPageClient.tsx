@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   SEARCH_TYPES,
-  SUGGESTED_SEARCH_TERMS,
   searchSite,
   type SearchDocType,
 } from "@/lib/search";
@@ -56,23 +55,6 @@ export function SearchPageClient() {
               <CloseIcon className="h-4 w-4" />
             </button>
           )}
-        </div>
-
-        {/* คำค้นแนะนำแบบข้อความคั่นจุด */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-          <span className="font-mono uppercase tracking-wider text-slate-400">
-            คำค้นแนะนำ:
-          </span>
-          {SUGGESTED_SEARCH_TERMS.map((term) => (
-            <button
-              key={term}
-              type="button"
-              onClick={() => setQuery(term)}
-              className="border-b border-transparent font-medium text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
-            >
-              {term}
-            </button>
-          ))}
         </div>
 
         {/* ตัวกรองแยกตามประเภทเนื้อหาแบบเส้นคั่นแนวนอน */}

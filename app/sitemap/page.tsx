@@ -40,10 +40,7 @@ export default function SitemapPage() {
 
         <div className="animate-hero-in mt-6 flex flex-col gap-5 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              Site Architecture &amp; Sitemap
-            </p>
-            <h1 className="mt-2.5 text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
+            <h1 className="text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl dark:text-slate-100">
               แผนผังเว็บไซต์ (Sitemap)
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -67,10 +64,7 @@ export default function SitemapPage() {
           {/* 01 · หน้าหลักและเครื่องมือ */}
           <ScrollReveal className="lg:col-span-5">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                01 — Core Pages
-              </p>
-              <h2 className="mt-1.5 text-2xl font-bold text-navy-900 dark:text-slate-100">
+              <h2 className="text-2xl font-bold text-navy-900 dark:text-slate-100">
                 หน้าหลักและเมนูนำทาง
               </h2>
 
@@ -116,10 +110,7 @@ export default function SitemapPage() {
               </ul>
 
               <div className="mt-8">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-                  Search Engine Index (SEO)
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-6">
+                <div className="flex flex-wrap items-center gap-6">
                   <a
                     href="/sitemap.xml"
                     className="inline-flex items-center gap-1.5 border-b border-navy-900/50 pb-0.5 font-mono text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-400/50 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
@@ -144,14 +135,9 @@ export default function SitemapPage() {
             <ScrollReveal delayMs={70}>
               <div>
                 <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                      02 — /news/[slug]
-                    </p>
-                    <h2 className="mt-1.5 text-2xl font-bold text-navy-900 dark:text-slate-100">
-                      ข่าวสารและประกาศทั้งหมด ({newsItems.length})
-                    </h2>
-                  </div>
+                  <h2 className="text-2xl font-bold text-navy-900 dark:text-slate-100">
+                    ข่าวสารและประกาศทั้งหมด ({newsItems.length})
+                  </h2>
                   <Link
                     href="/news"
                     className="border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
@@ -183,14 +169,9 @@ export default function SitemapPage() {
             <ScrollReveal delayMs={120}>
               <div>
                 <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                      03 — /portfolio/[slug]
-                    </p>
-                    <h2 className="mt-1.5 text-2xl font-bold text-navy-900 dark:text-slate-100">
-                      บอร์ดแสดงผลงาน IT ทั้งหมด ({portfolioItems.length})
-                    </h2>
-                  </div>
+                  <h2 className="text-2xl font-bold text-navy-900 dark:text-slate-100">
+                    บอร์ดแสดงผลงาน IT ทั้งหมด ({portfolioItems.length})
+                  </h2>
                   <Link
                     href="/portfolio"
                     className="border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"

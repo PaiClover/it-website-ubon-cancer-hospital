@@ -9,7 +9,7 @@ import type { ContentBlock, MediaImage } from "@/data/media";
  * 2. ภาพปกการ์ด: ใส่พาธในฟิลด์ `coverImage: "/images/news/ชื่อไฟล์.jpg"`
  * 3. รูปแทรกระหว่างย่อหน้าในเนื้อหา: ใส่ในฟิลด์ `content` เป็นออบเจ็กต์:
  *    { type: "image", src: "/images/news/ชื่อไฟล์.jpg", alt: "คำอธิบายภาพ", caption: "คำบรรยายใต้ภาพ" }
- * 4. แกลเลอรีหลายรูปท้ายข่าว (คลิกขยายเต็มจอได้): ใส่ในฟิลด์ `gallery: [{ src, alt, caption }, ...]`
+ * 4. ภาพประกอบท้ายข่าว (คลิกดูเต็มจอและเลื่อนดูภาพอื่นได้): ใส่ในฟิลด์ `gallery: [{ src, alt }, ...]`
  */
 
 export type NewsCategory =
@@ -34,7 +34,7 @@ export interface NewsItem {
   previewHighlights: readonly string[];
   /** เนื้อหาข่าวฉบับเต็ม: รองรับทั้งย่อหน้าข้อความและรูปภาพแทรกระหว่างย่อหน้า */
   content: readonly ContentBlock[];
-  /** แกลเลอรีภาพประกอบเพิ่มเติมท้ายข่าว (กดขยายดูเต็มจอได้) */
+  /** ภาพประกอบเพิ่มเติมท้ายข่าว (กดดูเต็มจอและเลื่อนดูภาพอื่นได้) */
   gallery?: readonly MediaImage[];
 }
 
@@ -78,12 +78,10 @@ export const NEWS_ITEMS: readonly NewsItem[] = [
       {
         src: "/images/news/network-architecture.svg",
         alt: "แผนผังโครงข่าย Core Backbone 10 Gbps และ VLAN แยกตามจุดบริการ",
-        caption: "โครงสร้าง Core Switch คู่สำรองและการแยกวงแลน (VLAN) เพื่อความปลอดภัย",
       },
       {
         src: "/images/news/backup-321.svg",
         alt: "แผนภาพมาตรฐานการสำรองข้อมูล 3-2-1 ของศูนย์คอมพิวเตอร์",
-        caption: "มาตรฐานการสำรองข้อมูลแบบ 3-2-1 รองรับการกู้คืนข้อมูลฉุกเฉินตามแผน BCP",
       },
     ],
   },

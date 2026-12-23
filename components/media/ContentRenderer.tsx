@@ -34,7 +34,6 @@ export function ContentRenderer({
       blocks.filter(isImageBlock).map((img) => ({
         src: img.src,
         alt: img.alt,
-        caption: img.caption,
       })),
     [blocks]
   );
@@ -106,6 +105,7 @@ export function ContentRenderer({
         images={inlineImages}
         activeIndex={activeImageIndex}
         onClose={() => setActiveImageIndex(null)}
+        onChangeIndex={setActiveImageIndex}
       />
     </>
   );

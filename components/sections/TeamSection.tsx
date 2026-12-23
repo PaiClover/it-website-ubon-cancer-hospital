@@ -117,12 +117,9 @@ export function TeamSection() {
       <ScrollReveal>
         <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-              03 — Our IT Team
-            </p>
             <h2
               id="team-section-heading"
-              className="mt-2.5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
+              className="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-slate-100"
             >
               บุคลากรงานเทคโนโลยีสารสนเทศ
             </h2>

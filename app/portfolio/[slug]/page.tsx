@@ -162,11 +162,11 @@ async function PortfolioDetailContent({
           <ContentRenderer blocks={project.content} />
         </div>
 
-        {/* แกลเลอรีภาพหน้าจอและภาพประกอบผลงาน */}
+        {/* ภาพประกอบผลงานเพิ่มเติมพร้อมตัวแสดงภาพขนาดเต็ม */}
         {project.gallery && project.gallery.length > 0 && (
           <ImageGallery
             images={project.gallery}
-            title="ภาพหน้าจอและภาพประกอบผลงาน"
+            title="ภาพประกอบ"
             subtitle="คลิกที่ภาพเพื่อขยายขนาดใหญ่"
           />
         )}
@@ -190,17 +190,12 @@ async function PortfolioDetailContent({
           className="mt-16 border-t border-slate-200 pt-12 dark:border-dark-border"
         >
           <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-medical-600 dark:text-medical-400">
-                More Projects
-              </p>
-              <h2
-                id="other-projects-heading"
-                className="mt-1.5 text-2xl font-bold text-navy-900 dark:text-slate-100"
-              >
-                ผลงานอื่นจากงานเทคโนโลยีสารสนเทศ
-              </h2>
-            </div>
+            <h2
+              id="other-projects-heading"
+              className="text-2xl font-bold text-navy-900 dark:text-slate-100"
+            >
+              ผลงานอื่นจากงานเทคโนโลยีสารสนเทศ
+            </h2>
             <Link
               href="/portfolio"
               className="group inline-flex items-center gap-1.5 border-b border-navy-900 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"

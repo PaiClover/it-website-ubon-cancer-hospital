@@ -54,7 +54,6 @@ export const ORG_HIERARCHY: readonly OrgHierarchyLevel[] = [
 ] as const;
 
 export const ABOUT_INTRO = {
-  eyebrow: "ABOUT IT UNIT",
   heading: "งานเทคโนโลยีสารสนเทศ",
   subheading:
     "กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี",

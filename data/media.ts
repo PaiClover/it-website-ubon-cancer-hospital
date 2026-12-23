@@ -13,12 +13,12 @@ export interface MediaImage {
   src: string;
   /** คำอธิบายภาพ (สำคัญต่อ SEO และการเข้าถึงข้อมูล) */
   alt: string;
-  /** คำบรรยายใต้ภาพ (ใส่หรือไม่ใส่ก็ได้) */
-  caption?: string;
 }
 
 export interface InlineImageBlock extends MediaImage {
   type: "image";
+  /** คำบรรยายใต้ภาพสำหรับรูปภาพแทรกระหว่างย่อหน้าในเนื้อหา (ใส่หรือไม่ใส่ก็ได้) */
+  caption?: string;
 }
 
 /** บล็อกเนื้อหา: เขียนเป็นข้อความย่อหน้าธรรมดา หรือแทรกออบเจ็กต์รูปภาพคั่นระหว่างย่อหน้าได้ทันที */

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   SEARCH_TYPES,
-  SUGGESTED_SEARCH_TERMS,
   searchSite,
   type SearchDocType,
 } from "@/lib/search";
@@ -184,37 +183,15 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
           })}
         </div>
 
-        {/* พื้นที่แสดงคำค้นแนะนำและผลลัพธ์ */}
+        {/* พื้นที่แสดงผลลัพธ์ */}
         <div className="overflow-y-auto px-5 py-4 sm:px-6">
-          {!query.trim() && (
-            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-slate-200/80 pb-4 text-xs dark:border-dark-border">
-              <span className="font-mono uppercase tracking-wider text-slate-400">
-                คำค้นแนะนำ:
-              </span>
-              {SUGGESTED_SEARCH_TERMS.map((term) => (
-                <button
-                  key={term}
-                  type="button"
-                  onClick={() => {
-                    setQuery(term);
-                    setActiveIndex(0);
-                    inputRef.current?.focus();
-                  }}
-                  className="font-medium text-navy-900 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-200 dark:hover:text-medical-300"
-                >
-                  {term}
-                </button>
-              ))}
-            </div>
-          )}
-
           {results.length === 0 ? (
             <div className="py-10 text-center">
               <p className="text-sm font-bold text-navy-900 dark:text-slate-100">
                 ไม่พบข้อมูลที่ตรงกับ “{query}”
               </p>
               <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-                ลองเปลี่ยนคำค้นหาให้สั้นลง หรือเลือกคำค้นแนะนำ เช่น PDPA, HIS, เครือข่าย
+                ลองเปลี่ยนคำค้นหาให้สั้นลง หรือลองค้นหาด้วยคำสำคัญอื่น
               </p>
             </div>
           ) : (
