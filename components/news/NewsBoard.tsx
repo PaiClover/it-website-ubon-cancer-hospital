@@ -309,7 +309,7 @@ export function NewsBoard({
 
                 <div className="mt-7 border-y border-slate-200 py-5 dark:border-dark-border">
                   <p className="text-sm font-bold text-medical-600 dark:text-medical-400">
-                    Key Highlights — สรุปประเด็นสำคัญ
+                    สรุปประเด็นสำคัญ
                   </p>
                   <ul className="mt-3.5 space-y-2.5">
                     {previewItem.previewHighlights.map((highlight, idx) => (

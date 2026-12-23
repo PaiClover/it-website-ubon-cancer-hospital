@@ -141,7 +141,7 @@ async function PortfolioDetailContent({
         {/* สรุปผลลัพธ์สำคัญคั่นด้วยเส้นแนวนอนบาง (รูปแบบเดียวกับหน้าข่าวสาร) */}
         <section className="mt-10 border-y border-slate-200 py-7 dark:border-dark-border">
           <h2 className="text-sm font-bold text-medical-600 sm:text-base dark:text-medical-400">
-            Key Outcomes — ผลลัพธ์และประโยชน์ที่เกิดขึ้น
+            ผลลัพธ์และประโยชน์ที่เกิดขึ้น
           </h2>
           <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
             {project.outcomes.map((outcome, idx) => (
@@ -179,7 +179,7 @@ async function PortfolioDetailContent({
             className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
           >
             <ArrowLeftIcon className="h-4 w-4" />
-            <span>กลับหน้าบอร์ดแสดงผลงาน</span>
+            <span>กลับหน้าผลงานและนวัตกรรม</span>
           </Link>
         </div>
       </div>
@@ -283,7 +283,7 @@ export default function PortfolioDetailPage({
               href="/portfolio"
               className="hover:text-navy-900 dark:hover:text-white"
             >
-              บอร์ดแสดงผลงาน
+              ผลงานและนวัตกรรม
             </Link>
             <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
             <Suspense

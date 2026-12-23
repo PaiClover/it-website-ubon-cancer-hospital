@@ -26,7 +26,7 @@ export default function HomePage() {
 
   const homeJumpItems: readonly SectionJumpItem[] = [
     { id: "home-news", label: "ข่าวสารและประกาศ" },
-    { id: "home-portfolio", label: "บอร์ดแสดงผลงาน IT" },
+    { id: "home-portfolio", label: "ผลงานและนวัตกรรม" },
     {
       id: "home-documents",
       label: "เอกสารเผยแพร่",
@@ -109,7 +109,7 @@ export default function HomePage() {
                 id="home-portfolio-heading"
                 className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
               >
-                บอร์ดแสดงผลงานและนวัตกรรม IT
+                ผลงานและนวัตกรรม
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
                 ผลงานพัฒนาระบบ โครงสร้างเครือข่าย และบริการดิจิทัล
@@ -120,7 +120,7 @@ export default function HomePage() {
               href="/portfolio"
               className="group inline-flex items-center gap-2 self-start border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:self-auto dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
             >
-              <span>ดูบอร์ดผลงานทั้งหมด</span>
+              <span>ดูผลงานทั้งหมด</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>

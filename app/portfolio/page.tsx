@@ -6,9 +6,9 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ChevronRightIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
-  title: "บอร์ดแสดงผลงาน",
+  title: "ผลงานและนวัตกรรม",
   description:
-    "บอร์ดแสดงผลงาน นวัตกรรม และโครงการพัฒนาระบบสารสนเทศของงานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
+    "ผลงานและนวัตกรรม โครงการพัฒนาระบบสารสนเทศของงานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
 };
 
 export default function PortfolioPage() {
@@ -30,14 +30,14 @@ export default function PortfolioPage() {
           </Link>
           <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
           <span className="font-semibold text-medical-600 dark:text-medical-300">
-            บอร์ดแสดงผลงาน
+            ผลงานและนวัตกรรม
           </span>
         </nav>
 
         <div className="animate-hero-in mt-6 flex flex-col gap-5 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
           <div className="max-w-3xl">
             <h1 className="text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
-              บอร์ดแสดงผลงาน IT
+              ผลงานและนวัตกรรม
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
               รวมผลงานพัฒนาระบบ บริการดิจิทัล โครงสร้างเครือข่าย และความปลอดภัยไซเบอร์

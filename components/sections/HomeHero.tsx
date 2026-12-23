@@ -56,7 +56,7 @@ export function HomeHero() {
               href="/portfolio"
               className="border-b border-white/40 pb-1.5 text-sm font-medium tracking-wide text-slate-200 transition-colors hover:border-medical-300 hover:text-white"
             >
-              บอร์ดแสดงผลงาน IT
+              ผลงานและนวัตกรรม
             </Link>
             <Link
               href="/news"

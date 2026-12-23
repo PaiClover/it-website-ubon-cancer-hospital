@@ -106,7 +106,7 @@ export function PortfolioBoard({
           ยังไม่มีรายการผลงานในหมวดหมู่นี้
         </p>
       ) : layout === "slider" ? (
-        <EditorialSlider ariaLabel="สไลเดอร์บอร์ดแสดงผลงานและนวัตกรรม IT">
+        <EditorialSlider key={selectedCategory} ariaLabel="สไลเดอร์ผลงานและนวัตกรรม">
           {filteredItems.map((project) => (
             <article
               key={project.slug}
@@ -323,7 +323,7 @@ export function PortfolioBoard({
 
                 <div className="mt-7 border-y border-slate-200 py-5 dark:border-dark-border">
                   <p className="text-sm font-bold text-medical-600 dark:text-medical-400">
-                    Key Outcomes — ผลลัพธ์และประโยชน์ที่เกิดขึ้น
+                    ผลลัพธ์และประโยชน์ที่เกิดขึ้น
                   </p>
                   <ul className="mt-3.5 space-y-2.5">
                     {previewItem.outcomes.map((outcome, idx) => (

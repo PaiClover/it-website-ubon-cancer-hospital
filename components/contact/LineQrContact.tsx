@@ -11,6 +11,7 @@ interface LineQrContactProps {
   qrAlt: string;
   linkLabel: string;
   url: string;
+  className?: string;
 }
 
 /**
@@ -23,6 +24,7 @@ export function LineQrContact({
   qrAlt,
   linkLabel,
   url,
+  className = "",
 }: LineQrContactProps) {
   const [isViewerOpen, setIsViewerOpen] = useState(false);
 
@@ -32,7 +34,7 @@ export function LineQrContact({
   }, []);
 
   return (
-    <div className="border-t border-slate-200/80 pt-5 dark:border-dark-border">
+    <div className={className}>
       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
         {label}
       </p>
@@ -42,14 +44,14 @@ export function LineQrContact({
         type="button"
         onClick={() => setIsViewerOpen(true)}
         aria-label={`คลิกเพื่อดูรูปภาพ ${qrAlt}`}
-        className="group/media relative mt-3 block w-full max-w-xs cursor-zoom-in overflow-hidden bg-white text-left"
+        className="group/media relative mt-3 block w-full max-w-[240px] cursor-zoom-in overflow-hidden bg-white text-left sm:max-w-[220px]"
       >
         <Image
           src={qrImage}
           alt={qrAlt}
           width={600}
           height={600}
-          sizes="(max-width: 640px) 85vw, 320px"
+          sizes="(max-width: 640px) 240px, 220px"
           unoptimized
           className="block h-auto w-full object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
         />

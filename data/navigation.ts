@@ -21,7 +21,7 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
     description: "ประกาศระบบ แจ้งเตือนความปลอดภัย และข่าวไอที",
   },
   {
-    label: "บอร์ดผลงาน",
+    label: "ผลงาน",
     href: "/portfolio",
     description: "ผลงานพัฒนาระบบและนวัตกรรมดิจิทัลการแพทย์",
   },

@@ -22,7 +22,7 @@ export interface PortfolioItem {
   slug: string;
   title: string;
   category: PortfolioCategory;
-  status?: "โครงการเด่น";
+  status?: "ผลงานเด่น";
   publishedAt: string;
   publishedAtLabel: string;
   coverImage?: string;
@@ -47,7 +47,7 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     slug: "smart-cancer-service-dashboard",
     title: "ระบบแดชบอร์ดติดตามภาพรวมบริการผู้ป่วยโรคมะเร็ง (Smart Service Dashboard)",
     category: "ระบบสารสนเทศคลินิก",
-    status: "โครงการเด่น",
+    status: "ผลงานเด่น",
     publishedAt: "2026-12-10",
     publishedAtLabel: "10 ธันวาคม 2569",
     coverImage: "/images/portfolio/cover-smart-dashboard.svg",
@@ -195,7 +195,7 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     slug: "ubch-it-static-web-portal",
     title: "พอร์ทัลเว็บไซต์งานเทคโนโลยีสารสนเทศแบบ Static-First ความเร็วสูง",
     category: "เว็บและบริการดิจิทัล",
-    status: "โครงการเด่น",
+    status: "ผลงานเด่น",
     publishedAt: "2026-12-01",
     publishedAtLabel: "1 ธันวาคม 2569",
     coverImage: "/images/portfolio/cover-static-web-portal.svg",

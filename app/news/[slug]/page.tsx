@@ -143,7 +143,7 @@ async function NewsDetailContent({
         {/* สรุปประเด็นสำคัญคั่นด้วยเส้นแนวนอนบาง */}
         <section className="mt-10 border-y border-slate-200 py-7 dark:border-dark-border">
           <h2 className="text-sm font-bold text-medical-600 sm:text-base dark:text-medical-400">
-            Key Highlights — สรุปประเด็นสำคัญ
+            สรุปประเด็นสำคัญ
           </h2>
           <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
             {article.previewHighlights.map((point, idx) => (
