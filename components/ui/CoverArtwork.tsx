@@ -11,6 +11,7 @@ interface CoverArtworkProps {
   code?: string;
   theme?: CoverTheme;
   aspectClassName?: string;
+  sizes?: string;
   /** ข้อความแสดงกลางภาพพร้อมเบลอพื้นหลังเมื่อชี้เมาส์หรือกดบนภาพปกที่คลิกได้ */
   hoverLabel?: string;
 }
@@ -66,6 +67,7 @@ export function CoverArtwork({
   code,
   theme = "navy",
   aspectClassName = "aspect-[16/9]",
+  sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   hoverLabel,
 }: CoverArtworkProps) {
   const interactiveBlurClass = hoverLabel
@@ -81,7 +83,7 @@ export function CoverArtwork({
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes={sizes}
           unoptimized={src.toLowerCase().endsWith(".svg")}
           className={`object-cover ${interactiveBlurClass}`}
         />

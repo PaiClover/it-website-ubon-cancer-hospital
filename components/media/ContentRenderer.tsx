@@ -64,21 +64,26 @@ export function ContentRenderer({
           return (
             <figure
               key={`img-${block.src}-${index}`}
-              className="my-8 border-b border-slate-200 pb-4 dark:border-dark-border"
+              className={`mx-auto my-8 w-full max-w-2xl text-center ${
+                block.caption
+                  ? "border-b border-slate-200 pb-4 dark:border-dark-border"
+                  : ""
+              }`}
             >
               <button
                 type="button"
                 onClick={() => setActiveImageIndex(lightBoxIdx)}
                 aria-label={`คลิกเพื่อดูรูปภาพ: ${block.alt}`}
-                className="group/media relative block aspect-[16/9] w-full cursor-zoom-in overflow-hidden bg-navy-950/5 text-left dark:bg-navy-950/40"
+                className="group/media relative mx-auto block w-full cursor-zoom-in overflow-hidden bg-navy-950/5 text-left dark:bg-navy-950/40"
               >
                 <Image
                   src={block.src}
                   alt={block.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 1180px"
+                  width={1600}
+                  height={900}
+                  sizes="(max-width: 768px) 100vw, 672px"
                   unoptimized={isSvg}
-                  className="object-cover transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
+                  className="block h-auto w-full object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
                 />
                 <span
                   aria-hidden="true"
@@ -92,7 +97,7 @@ export function ContentRenderer({
               </button>
 
               {block.caption && (
-                <figcaption className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                <figcaption className="mt-3 text-center text-xs leading-relaxed text-slate-500 sm:text-sm dark:text-slate-400">
                   {block.caption}
                 </figcaption>
               )}

@@ -12,43 +12,32 @@ export const CONTACT_INFO = {
   hospitalName: "โรงพยาบาลมะเร็งอุบลราชธานี",
   addressLine1: "405 ถนนคลังอาวุธ ตำบลขามใหญ่",
   addressLine2: "อำเภอเมืองอุบลราชธานี จังหวัดอุบลราชธานี 34000",
-  fullAddress:
-    "งานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ชั้น 4 อาคารบำบัดและส่งเสริมสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี 405 ถนนคลังอาวุธ ตำบลขามใหญ่ อำเภอเมืองอุบลราชธานี จังหวัดอุบลราชธานี 34000",
   officeLocationNote: "ชั้น 4 อาคารบำบัดและส่งเสริมสุขภาพ",
   phoneInternal: "8122",
   phoneMain: "045-319650 ถึง 59",
-  phoneHref: "tel:045319650",
-  phoneSecondary: "045-317133 – 34",
-  itExtensionNote: "ติดต่อจากภายนอก โทรหมายเลขกลาง แล้วแจ้งต่อ 8122",
   email: "it@uboncancer.go.th",
-  emailNote: "อีเมลประสานงานด้านเทคโนโลยีสารสนเทศ",
+  /**
+   * ช่องทาง LINE ทางการ
+   * วิธีเปลี่ยนเป็น QR Code จริง: นำไฟล์รูป (.png, .jpg, .webp) ไปวางใน public/images/contact/
+   * แล้วเปลี่ยนพาธในฟิลด์ `qrImage` ด้านล่าง
+   */
+  lineOfficial: {
+    label: "LINE ทางการ",
+    id: "@488rrkth",
+    qrImage: "/images/contact/line_it_official.png",
+    qrAlt: "QR Code LINE ทางการ งานเทคโนโลยีสารสนเทศ (@488rrkth)",
+    linkLabel: "ติดต่อเจ้าหน้าที่ผ่าน LINE",
+    url: "https://line.me/R/ti/p/@488rrkth",
+  },
   serviceHours: [
     {
-      label: "จันทร์ – ศุกร์ (วันราชการ)",
-      time: "08:30 – 16:30 น.",
-    },
-    {
-      label: "เฝ้าระวังโครงข่ายและเซิร์ฟเวอร์",
-      time: "ดูแลต่อเนื่อง 24 ชั่วโมง",
-    },
-  ],
-  coordinationGuides: [
-    {
-      title: "บุคลากรภายในโรงพยาบาล",
-      detail:
-        "แจ้งซ่อมคอมพิวเตอร์ เครือข่าย หรือขอสิทธิ์ระบบ HIS ผ่าน IT Service Desk หรือโทรภายใน 8122",
-    },
-    {
-      title: "หน่วยงานภายนอก",
-      detail:
-        "ประสานงานเชื่อมโยงข้อมูลสุขภาพ ระบบการแพทย์ทางไกล หรือข้อมูลด้านไอทีผ่านหมายเลขกลางและอีเมล",
+      label: "จันทร์ – ศุกร์ (ยกเว้นวันหยุดราชการและวันหยุดนักขัตฤกษ์)",
+      time: "08.00 – 16.00 น.",
     },
   ],
   googleMap: {
     title: "แผนที่ตั้ง โรงพยาบาลมะเร็งอุบลราชธานี",
     embedUrl:
       "https://www.google.com/maps?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%A1%E0%B8%B0%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5+405+%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%A7%E0%B8%B8%E0%B8%98+%E0%B8%82%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88+%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5&hl=th&z=16&output=embed",
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%A1%E0%B8%B0%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5+405+%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%A7%E0%B8%B8%E0%B8%98+%E0%B8%82%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88+%E0%B8%AD%E0%B8%B8%E0%B8%9A%E0%B8%A5%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5",
   },
 } as const;

@@ -284,7 +284,8 @@ export function NewsBoard({
                   badge={previewItem.category}
                   code="QUICK PREVIEW"
                   theme={previewItem.accentTheme}
-                  aspectClassName="aspect-[21/9]"
+                  aspectClassName="aspect-[16/9]"
+                  sizes="(max-width: 768px) 100vw, 768px"
                 />
 
                 <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">

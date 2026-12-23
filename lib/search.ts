@@ -300,6 +300,10 @@ function buildSearchIndex(): readonly SearchDocument[] {
               CONTACT_INFO.phoneMain,
               CONTACT_INFO.officeLocationNote,
               CONTACT_INFO.email,
+              CONTACT_INFO.lineOfficial.label,
+              CONTACT_INFO.lineOfficial.id,
+              "LINE",
+              "ไลน์",
               CONTACT_INFO.addressLine1,
               CONTACT_INFO.addressLine2,
             ]

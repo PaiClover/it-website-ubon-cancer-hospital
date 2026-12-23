@@ -50,7 +50,7 @@ function NewsDetailSkeleton() {
         <div className="h-4 w-48 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
         <div className="h-10 w-4/5 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
         <div className="h-5 w-3/4 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
-        <div className="aspect-[21/8] w-full animate-pulse bg-slate-200 dark:bg-dark-elevated" />
+        <div className="aspect-[16/9] w-full animate-pulse bg-slate-200 dark:bg-dark-elevated" />
         <div className="space-y-3 pt-4">
           <div className="h-4 w-full animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
           <div className="h-4 w-full animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
@@ -135,7 +135,8 @@ async function NewsDetailContent({
             badge={article.category}
             code={article.isUrgent ? "IMPORTANT NOTICE" : "IT NEWS"}
             theme={article.accentTheme}
-            aspectClassName="aspect-[21/8]"
+            aspectClassName="aspect-[16/9]"
+            sizes="(max-width: 1280px) 100vw, 1216px"
           />
         </div>
 

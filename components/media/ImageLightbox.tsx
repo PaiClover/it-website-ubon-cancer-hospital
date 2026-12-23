@@ -19,6 +19,7 @@ interface PureImageViewerProps {
   image: ViewableImage | null;
   onClose: () => void;
   showTitle?: boolean;
+  displayMode?: "default" | "qr";
   onPrev?: () => void;
   onNext?: () => void;
   counterLabel?: string;
@@ -32,6 +33,7 @@ export function PureImageViewer({
   image,
   onClose,
   showTitle = true,
+  displayMode = "default",
   onPrev,
   onNext,
   counterLabel,
@@ -68,6 +70,7 @@ export function PureImageViewer({
   }
 
   const isSvg = image.src.toLowerCase().endsWith(".svg");
+  const isQr = displayMode === "qr";
   const displayTitle = showTitle ? (image.title ?? image.alt) : undefined;
   const hasNavigation = Boolean(onPrev && onNext);
 
@@ -167,16 +170,20 @@ export function PureImageViewer({
           width={1600}
           height={1600}
           sizes="92vw"
-          unoptimized={isSvg}
+          unoptimized={isSvg || isQr}
           priority
           onClick={(event) => event.stopPropagation()}
-          className={`h-auto w-auto select-none object-contain ${
-            displayTitle
-              ? hasNavigation
-                ? "max-h-[calc(90vh-4rem)] max-w-[94vw] sm:max-w-[calc(100vw-10rem)]"
-                : "max-h-[calc(90vh-4rem)] max-w-[92vw]"
-              : "max-h-[86vh] max-w-[94vw] sm:max-h-[90vh] sm:max-w-[calc(100vw-10rem)]"
-          }`}
+          className={
+            isQr
+              ? "h-auto w-[min(86vw,70vh,420px)] max-h-[calc(90vh-4rem)] select-none bg-white object-contain"
+              : `h-auto w-auto select-none object-contain ${
+                  displayTitle
+                    ? hasNavigation
+                      ? "max-h-[calc(90vh-4rem)] max-w-[94vw] sm:max-w-[calc(100vw-10rem)]"
+                      : "max-h-[calc(90vh-4rem)] max-w-[92vw]"
+                    : "max-h-[86vh] max-w-[94vw] sm:max-h-[90vh] sm:max-w-[calc(100vw-10rem)]"
+                }`
+          }
         />
 
         {displayTitle && (
