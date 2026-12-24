@@ -27,6 +27,36 @@ export interface PrMediaItem {
 
 export const PR_MEDIA_ITEMS: readonly PrMediaItem[] = [
   {
+    id: "pr-service-level-agreement-sla",
+    title: "ข้อตกลงการให้บริการ (Service Level Agreement : SLA)",
+    description:
+      "มาตรฐานระยะเวลารับประกันการแก้ไขปัญหาเครื่องพิมพ์ คอมพิวเตอร์ ซอฟต์แวร์ เครือข่าย และบริการข้อมูลสถิติ โทร. ภายใน 8122",
+    category: "ประชาสัมพันธ์บริการ",
+    imageUrl: "/images/pr-media/sla.jpg",
+    publishedAt: "2026-12-24",
+    publishedAtLabel: "24 ธ.ค. 2569",
+  },
+  {
+    id: "pr-it-security-policy",
+    title: "ระเบียบปฏิบัติด้านความมั่นคงในระบบเทคโนโลยีสารสนเทศ",
+    description:
+      "แนวปฏิบัติ 7 ข้อในการรักษาความมั่นคงปลอดภัยสารสนเทศ การใช้รหัสผ่าน อีเมล LINE การล็อกหน้าจอ และการรักษาความลับผู้ป่วย",
+    category: "ความปลอดภัยไซเบอร์",
+    imageUrl: "/images/pr-media/policy.jpg",
+    publishedAt: "2026-12-23",
+    publishedAtLabel: "23 ธ.ค. 2569",
+  },
+  {
+    id: "pr-pdpa-overview-3p",
+    title: "รู้จัก PDPA (พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล) และหลัก 3P",
+    description:
+      "คำศัพท์สำคัญเกี่ยวกับนโยบายความเป็นส่วนตัว หลัก 3P (Personal, Privacy, Protection) และระดับการเข้าถึงและคุ้มครองข้อมูลส่วนบุคคล",
+    category: "มาตรฐานและนโยบาย",
+    imageUrl: "/images/pr-media/pdpa.jpg",
+    publishedAt: "2026-12-22",
+    publishedAtLabel: "22 ธ.ค. 2569",
+  },
+  {
     id: "pr-phishing-awareness",
     title: "รู้ทันภัยอีเมลปลอม (Phishing) และลิงก์อันตราย",
     description:

@@ -38,7 +38,7 @@ export function PrMediaBoard({ items }: PrMediaBoardProps) {
               key={item.id}
               className="group flex h-full flex-col border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
             >
-              {/* ภาพโปสเตอร์สื่อประชาสัมพันธ์แบบเต็มกรอบ (ใช้ลิงก์เพื่อให้ลากเมาส์ปัดสไลเดอร์ได้ลื่น) */}
+              {/* ภาพโปสเตอร์สื่อประชาสัมพันธ์แบบเต็มรูปไม่ครอป สัดส่วน A4 (ใช้ลิงก์เพื่อให้ลากเมาส์ปัดสไลเดอร์ได้ลื่น) */}
               <a
                 href={item.imageUrl}
                 onClick={(event) => {
@@ -46,7 +46,7 @@ export function PrMediaBoard({ items }: PrMediaBoardProps) {
                   setPreviewItem(item);
                 }}
                 aria-label={`คลิกเพื่อดูรูปภาพ ${item.title}`}
-                className="group/media relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-slate-100 dark:bg-dark-elevated"
+                className="group/media relative block aspect-[210/297] w-full cursor-zoom-in overflow-hidden bg-slate-50 dark:bg-dark-surface"
               >
                 <Image
                   src={item.imageUrl}
@@ -54,7 +54,7 @@ export function PrMediaBoard({ items }: PrMediaBoardProps) {
                   fill
                   sizes="(max-width: 1024px) 50vw, 33vw"
                   unoptimized={isSvg}
-                  className="object-cover transition-all duration-300 ease-out group-hover/media:scale-[1.04] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.04] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.04] group-active/media:blur-[3px]"
+                  className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
                 />
                 <span
                   aria-hidden="true"
