@@ -14,7 +14,6 @@ export const CONTACT_INFO = {
   addressLine2: "อำเภอเมืองอุบลราชธานี จังหวัดอุบลราชธานี 34000",
   officeLocationNote: "ชั้น 4 อาคารบำบัดและส่งเสริมสุขภาพ",
   phoneInternal: "8122",
-  phoneMain: "045-319650 ถึง 59",
   email: "it@uboncancer.go.th",
   /**
    * ช่องทาง LINE ทางการ

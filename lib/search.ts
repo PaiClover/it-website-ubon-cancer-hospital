@@ -294,7 +294,6 @@ function buildSearchIndex(): readonly SearchDocument[] {
               "ที่อยู่",
               "โทรศัพท์",
               CONTACT_INFO.phoneInternal,
-              CONTACT_INFO.phoneMain,
               CONTACT_INFO.officeLocationNote,
               CONTACT_INFO.email,
               CONTACT_INFO.lineOfficial.label,

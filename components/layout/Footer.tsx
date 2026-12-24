@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { FOOTER_RESOURCE_LINKS, PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { SITE_CONFIG } from "@/data/site";
-import { CONTACT_INFO } from "@/data/contact";
 import { ItLogo } from "@/components/ui/ItLogo";
 import { VisitorStatsSection } from "@/components/analytics/VisitorStatsSection";
 import { CookieSettingsButton } from "@/components/privacy/CookieSettingsButton";
@@ -11,30 +10,11 @@ export function Footer() {
     <footer className="mt-auto bg-[#F1F4F7] text-slate-600 dark:bg-[#181818] dark:text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          {/* คอลัมน์ที่ 1: หัวเรื่องหน่วยงาน ที่ตั้ง และสถิติการเข้าชม */}
+          {/* คอลัมน์ที่ 1: หัวเรื่องหน่วยงานและสถิติการเข้าชม */}
           <div className="space-y-5 md:col-span-5">
             <Link href="/" className="group inline-block">
               <ItLogo size="md" />
             </Link>
-
-            <div className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              <p className="font-medium text-navy-900 dark:text-slate-200">
-                {CONTACT_INFO.officeLocationNote}
-              </p>
-              <p className="mt-1">
-                {CONTACT_INFO.addressLine1} {CONTACT_INFO.addressLine2}
-              </p>
-              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                โทร. {CONTACT_INFO.phoneMain} (ภายใน {CONTACT_INFO.phoneInternal})
-                {" · "}
-                <Link
-                  href="/contact"
-                  className="font-semibold text-medical-600 underline underline-offset-4 transition-colors hover:text-navy-900 dark:text-medical-300 dark:hover:text-white"
-                >
-                  แผนที่ Google Map
-                </Link>
-              </p>
-            </div>
 
             <VisitorStatsSection />
           </div>
