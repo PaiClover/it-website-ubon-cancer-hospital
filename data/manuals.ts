@@ -16,7 +16,7 @@ export const USER_MANUALS: readonly PublicDocument[] = [
     title: "โปรแกรมคิว",
     description: "การตั้งค่าและใช้งานระบบ Q-System",
     category: "คู่มือการใช้งาน",
-    coverImage: "/images/manuals/group.png",
+    coverImage: "/images/manuals/icon_user_group.png",
     fileUrl: "/manuals/คู่มือการใช้งานระบบQ.pdf",
     publishedAt: "2026-12-15",
     publishedAtLabel: "15 ธ.ค. 2569",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   SERVICE_REQUEST_FORMS,
   type ServiceFormIconKey,
@@ -71,48 +72,81 @@ export function ServiceFormsSection() {
       {/* สไลเดอร์แบบฟอร์มทั้ง 5 รายการ แบบเรียบ ไร้การ์ด คั่นด้วยเส้นแนวนอนบาง */}
       <ScrollReveal delayMs={70}>
         <EditorialSlider ariaLabel="สไลเดอร์แบบฟอร์มขอใช้บริการระบบสารสนเทศ">
-          {SERVICE_REQUEST_FORMS.map((form, index) => (
-            <a
-              key={form.id}
-              href={form.formUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`เปิดแบบฟอร์มขอใช้บริการ ${form.title} (เปิดในแท็บใหม่)`}
-              className="group flex h-full flex-col justify-between border-y border-slate-200 py-4 transition-colors sm:py-6 dark:border-dark-border"
-            >
-              <div>
-                {/* ลำดับและไอคอนไร้กรอบ */}
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <span className="text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className={ICON_COLOR_MAP[form.icon]}>
-                    <ServiceFormIcon icon={form.icon} />
-                  </span>
+          {SERVICE_REQUEST_FORMS.map((form, index) => {
+            const isCoverSvg = form.coverImage
+              ? form.coverImage.toLowerCase().endsWith(".svg")
+              : false;
+
+            return (
+              <a
+                key={form.id}
+                href={form.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`เปิดแบบฟอร์มขอใช้บริการ ${form.title} (เปิดในแท็บใหม่)`}
+                className={`group flex h-full flex-col justify-between transition-colors ${
+                  form.coverImage
+                    ? "border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
+                    : "border-y border-slate-200 py-4 sm:py-6 dark:border-dark-border"
+                }`}
+              >
+                <div>
+                  {/* ภาพประกอบสี่เหลี่ยมจัตุรัส 1:1 (แสดงเมื่อระบุ coverImage) */}
+                  {form.coverImage && (
+                    <div className="relative mb-3 aspect-square w-full overflow-hidden bg-slate-50 sm:mb-5 dark:bg-dark-surface">
+                      <Image
+                        src={form.coverImage}
+                        alt={form.title}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 33vw"
+                        unoptimized={isCoverSvg}
+                        className="object-contain transition-all duration-300 ease-out group-hover:scale-[1.03] group-hover:blur-[3px] group-focus-visible:scale-[1.03] group-focus-visible:blur-[3px] group-active:scale-[1.03] group-active:blur-[3px]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 group-active:opacity-100"
+                      >
+                        <ExternalLinkIcon className="h-5 w-5 translate-y-1.5 transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 group-active:translate-y-0 sm:h-6 sm:w-6" />
+                        <span className="translate-y-1.5 border-b border-white/75 pb-0.5 text-[11px] font-semibold tracking-wide transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 group-active:translate-y-0 sm:text-xs">
+                          กรอกแบบฟอร์ม
+                        </span>
+                      </span>
+                    </div>
+                  )}
+
+                  {/* ลำดับและไอคอนไร้กรอบ */}
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <span className="text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className={ICON_COLOR_MAP[form.icon]}>
+                      <ServiceFormIcon icon={form.icon} />
+                    </span>
+                  </div>
+
+                  {/* ชื่อบริการและคำอธิบาย */}
+                  <h3 className="mt-3 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-4 sm:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
+                    {form.title}
+                  </h3>
+
+                  <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-none sm:text-sm dark:text-slate-300">
+                    {form.description}
+                  </p>
                 </div>
 
-                {/* ชื่อบริการและคำอธิบาย */}
-                <h3 className="mt-3 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-4 sm:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
-                  {form.title}
-                </h3>
-
-                <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-none sm:text-sm dark:text-slate-300">
-                  {form.description}
-                </p>
+                {/* แถบลิงก์เปิดแบบฟอร์มด้านล่าง */}
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-4 sm:pt-4 dark:border-dark-border">
+                  <span className="hidden text-xs text-slate-500 sm:inline dark:text-slate-400">
+                    Google Forms
+                  </span>
+                  <span className="inline-flex items-center gap-1 border-b border-navy-900/40 pb-0.5 text-[11px] font-bold text-navy-900 transition-colors group-hover:border-medical-600 group-hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:border-slate-400/50 dark:text-slate-100 dark:group-hover:border-medical-300 dark:group-hover:text-medical-300">
+                    <span>กรอกแบบฟอร์ม</span>
+                    <ExternalLinkIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
                 </div>
-
-              {/* แถบลิงก์เปิดแบบฟอร์มด้านล่าง */}
-              <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-4 sm:pt-4 dark:border-dark-border">
-                <span className="hidden text-xs text-slate-500 sm:inline dark:text-slate-400">
-                  Google Forms
-                </span>
-                <span className="inline-flex items-center gap-1 border-b border-navy-900/40 pb-0.5 text-[11px] font-bold text-navy-900 transition-colors group-hover:border-medical-600 group-hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:border-slate-400/50 dark:text-slate-100 dark:group-hover:border-medical-300 dark:group-hover:text-medical-300">
-                  <span>กรอกแบบฟอร์ม</span>
-                  <ExternalLinkIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </a>
-          ))}
+              </a>
+            );
+          })}
         </EditorialSlider>
       </ScrollReveal>
     </section>
