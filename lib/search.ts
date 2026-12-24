@@ -258,17 +258,15 @@ function buildSearchIndex(): readonly SearchDocument[] {
       description: media.description,
       href: "/#home-pr-media",
       category: `สื่อประชาสัมพันธ์ · ${media.category}`,
-      meta: `${media.code} · ${media.publishedAtLabel}`,
-      keywords: media.tags,
+      meta: media.publishedAtLabel,
+      keywords: [],
       searchableText: normalizeText(
         [
-          media.code,
           media.title,
           media.description,
           media.category,
           media.publishedAtLabel,
           "สื่อประชาสัมพันธ์ โปสเตอร์ อินโฟกราฟิก รูปภาพ",
-          ...media.tags,
         ].join(" ")
       ),
     });

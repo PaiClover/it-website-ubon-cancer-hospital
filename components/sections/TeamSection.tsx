@@ -209,6 +209,7 @@ export function TeamSection() {
               }
             : null
         }
+        displayMode="portrait"
         onClose={() => setPreviewMember(null)}
       />
     </section>

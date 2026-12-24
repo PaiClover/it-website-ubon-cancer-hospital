@@ -19,7 +19,7 @@ interface PureImageViewerProps {
   image: ViewableImage | null;
   onClose: () => void;
   showTitle?: boolean;
-  displayMode?: "default" | "qr";
+  displayMode?: "default" | "qr" | "portrait";
   onPrev?: () => void;
   onNext?: () => void;
   counterLabel?: string;
@@ -71,6 +71,7 @@ export function PureImageViewer({
 
   const isSvg = image.src.toLowerCase().endsWith(".svg");
   const isQr = displayMode === "qr";
+  const isPortrait = displayMode === "portrait";
   const displayTitle = showTitle ? (image.title ?? image.alt) : undefined;
   const hasNavigation = Boolean(onPrev && onNext);
 
@@ -169,20 +170,22 @@ export function PureImageViewer({
           alt={image.alt}
           width={1600}
           height={1600}
-          sizes="92vw"
+          sizes={isPortrait ? "(max-width: 640px) 86vw, 440px" : "92vw"}
           unoptimized={isSvg || isQr}
           priority
           onClick={(event) => event.stopPropagation()}
           className={
             isQr
               ? "h-auto w-[min(86vw,70vh,420px)] max-h-[calc(90vh-4rem)] select-none bg-white object-contain"
-              : `h-auto w-auto select-none object-contain ${
-                  displayTitle
-                    ? hasNavigation
-                      ? "max-h-[calc(90vh-4rem)] max-w-[94vw] sm:max-w-[calc(100vw-10rem)]"
-                      : "max-h-[calc(90vh-4rem)] max-w-[92vw]"
-                    : "max-h-[86vh] max-w-[94vw] sm:max-h-[90vh] sm:max-w-[calc(100vw-10rem)]"
-                }`
+              : isPortrait
+                ? "h-auto w-[min(86vw,58vh,440px)] max-h-[calc(90vh-4rem)] select-none object-contain"
+                : `h-auto w-auto select-none object-contain ${
+                    displayTitle
+                      ? hasNavigation
+                        ? "max-h-[calc(90vh-4rem)] max-w-[94vw] sm:max-w-[calc(100vw-10rem)]"
+                        : "max-h-[calc(90vh-4rem)] max-w-[92vw]"
+                      : "max-h-[86vh] max-w-[94vw] sm:max-h-[90vh] sm:max-w-[calc(100vw-10rem)]"
+                  }`
           }
         />
 

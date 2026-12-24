@@ -1,11 +1,14 @@
 interface HeroAnimatedBackdropProps {
-  /** ลดความเข้มของลายเส้นลงเมื่อซ้อนทับบนภาพถ่ายจริง */
+  /** ปรับระดับความโปร่งแสงเมื่อซ้อนทับบนภาพถ่ายจริง */
   subtle?: boolean;
 }
 
 /**
- * ภาพพื้นหลังแอนิเมชันเต็มหน้าจอสไตล์ดิจิทัลการแพทย์และโครงข่าย IT
- * พัฒนาด้วย Inline SVG + CSS GPU Keyframes (โหลดทันที 0ms ไม่เพิ่ม JavaScript)
+ * เลเยอร์ลายเส้นแอนิเมชันสไตล์ Responsive Smart-Grid & Orthogonal Data Pathways
+ * - ออกแบบแบบ Responsive-First ปรับตามสัดส่วนหน้าจอมือถือ แท็บเล็ต และคอมพิวเตอร์อัตโนมัติ (ไม่โดนตัดขอบ)
+ * - พื้นจุดพิกัดสถาปัตยกรรม SVG Pattern คงความคมชัด 1px ทุกความละเอียดหน้าจอ
+ * - เส้นใยนำแสงแนวตั้ง–แนวนอนพร้อมแพ็กเก็ตข้อมูลวิ่งสวนทาง (GPU translate3d ล้วน)
+ * - จุดตัดโครงข่ายพร้อมสัญลักษณ์กากบาทการแพทย์ (+) และคลื่นสัญญาณรับส่งข้อมูล (Flat Solid ไร้การไล่สี)
  */
 export function HeroAnimatedBackdrop({
   subtle = false,
@@ -14,117 +17,139 @@ export function HeroAnimatedBackdrop({
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden select-none ${
-        subtle ? "opacity-45" : "opacity-100"
+        subtle ? "opacity-75" : "opacity-100"
       }`}
     >
-      {/* ฉากโครงข่ายดิจิทัลการแพทย์เต็มหน้าจอ (Vector SVG สีพื้นเรียบคมชัด) */}
-      <svg
-        viewBox="0 0 1440 820"
-        fill="none"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
-      >
-        {/* วงแหวนศูนย์กลางโครงข่ายดิจิทัลกึ่งกลางหน้าจอ (หมุนช้าๆ นุ่มนวล) */}
-        <g transform="translate(720 385)">
-          <circle
-            r="260"
-            stroke="#CBF3F0"
-            strokeOpacity="0.16"
-            strokeWidth="1.2"
-            strokeDasharray="6 10"
-            className="hero-ring-spin"
-          />
-          <circle
-            r="205"
-            stroke="#2EC4B6"
-            strokeOpacity="0.22"
-            strokeWidth="1.4"
-            strokeDasharray="24 14 4 14"
-            className="hero-ring-spin-reverse"
-          />
-          <circle
-            r="142"
-            stroke="#FFBF69"
-            strokeOpacity="0.2"
-            strokeWidth="1"
-          />
-          {/* สัญลักษณ์กากบาทการแพทย์ดิจิทัลบางๆ ตรงศูนย์กลาง */}
-          <path
-            d="M0 -34V34M-34 0H34"
-            stroke="#CBF3F0"
-            strokeOpacity="0.22"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        </g>
-
-        {/* เส้นใยนำแสงโครงข่ายหลัก (ฐานคงที่) */}
-        <g stroke="#2EC4B6" strokeOpacity="0.26" strokeWidth="1.2">
-          <path d="M-40 180 H230 L310 260 H620 L710 190 H980 L1060 270" />
-          <path d="M-40 520 H190 L270 440 H540 L630 530 H920 L1060 390" />
-          <path d="M1480 150 H1220 L1140 230 H1060" />
-          <path d="M1480 610 H1190 L1110 530 H880 L810 600 H460 L380 520" />
-        </g>
-
-        {/* แสงสัญญาณข้อมูลไหลตามเส้นใยนำแสง */}
-        <path
-          d="M-40 180 H230 L310 260 H620 L710 190 H980 L1060 270"
-          stroke="#2EC4B6"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          className="hero-stream-line"
-        />
-        <path
-          d="M-40 520 H190 L270 440 H540 L630 530 H920 L1060 390"
-          stroke="#FF9F1C"
-          strokeWidth="2"
-          strokeLinecap="round"
-          className="hero-stream-line-slow"
-        />
-        <path
-          d="M1480 610 H1190 L1110 530 H880 L810 600 H460 L380 520"
-          stroke="#FFBF69"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          className="hero-stream-line"
-        />
-
-        {/* เส้นสัญญาณชีพดิจิทัลการแพทย์ (Digital Health Pulse Horizon) */}
-        <path
-          d="M0 688 H420 L446 688 L462 652 L480 718 L500 622 L520 704 L538 688 H890 L912 688 L926 664 L942 708 L958 648 L974 688 H1440"
-          stroke="#2EC4B6"
-          strokeOpacity="0.34"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
-        <path
-          d="M0 688 H420 L446 688 L462 652 L480 718 L500 622 L520 704 L538 688 H890 L912 688 L926 664 L942 708 L958 648 L974 688 H1440"
-          stroke="#FFBF69"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="hero-stream-line"
-        />
-
-        {/* โหนดเชื่อมต่อโครงข่ายเรืองแสงเป็นจังหวะนุ่มนวล */}
-        <g>
-          <circle cx="230" cy="180" r="4" fill="#2EC4B6" className="hero-node-glow" />
-          <circle cx="310" cy="260" r="5" fill="#FF9F1C" className="hero-node-glow" style={{ animationDelay: "0.9s" }} />
-          <circle cx="620" cy="260" r="4.5" fill="#CBF3F0" className="hero-node-glow" style={{ animationDelay: "1.6s" }} />
-          <circle cx="710" cy="190" r="4" fill="#FFBF69" className="hero-node-glow" style={{ animationDelay: "2.3s" }} />
-          <circle cx="270" cy="440" r="4.5" fill="#FF9F1C" className="hero-node-glow" style={{ animationDelay: "0.5s" }} />
-          <circle cx="630" cy="530" r="5" fill="#2EC4B6" className="hero-node-glow" style={{ animationDelay: "1.9s" }} />
-          <circle cx="880" cy="530" r="4" fill="#FFBF69" className="hero-node-glow" style={{ animationDelay: "2.8s" }} />
-          <circle cx="1140" cy="230" r="4.5" fill="#CBF3F0" className="hero-node-glow" style={{ animationDelay: "1.2s" }} />
-        </g>
-
-        {/* กรอบเรขาคณิตตกแต่งมุมซ้ายบน */}
-        <g stroke="#CBF3F0" strokeOpacity="0.24" strokeWidth="1">
-          <rect x="62" y="76" width="84" height="84" rx="16" />
-          <rect x="78" y="92" width="52" height="52" rx="10" />
-        </g>
+      {/* 1. พื้นจุดพิกัดไมโครสถาปัตยกรรม (Pattern คมชัดเท่ากันทุกขนาดจอ ไม่ยืด ไม่ครอป) */}
+      <svg className="absolute inset-0 h-full w-full" fill="none">
+        <defs>
+          <pattern
+            id="hero-tech-dot-grid"
+            width="44"
+            height="44"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="1" cy="1" r="1" fill="#CBF3F0" fillOpacity="0.22" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hero-tech-dot-grid)" />
       </svg>
+
+      {/* 2. เส้นทางข้อมูลแนวนอน (ปรับตามความกว้างจอจริง 100%) */}
+      {/* เส้นบนหลัก (แสดงทุกขนาดจอ) */}
+      <div className="absolute inset-x-0 top-[15%] h-px bg-frozen-water-500/20">
+        <span className="hero-packet-right absolute -left-20 top-0 h-[1.5px] w-16 bg-light-sea-green-500 sm:w-24" />
+      </div>
+
+      {/* เส้นล่างหลัก (แสดงทุกขนาดจอ เหนือแถบควบคุมด้านล่าง) */}
+      <div className="absolute inset-x-0 bottom-[16%] h-px bg-frozen-water-500/20">
+        <span
+          className="hero-packet-left absolute -right-20 top-0 h-[1.5px] w-16 bg-amber-glow-500 sm:w-24"
+          style={{ animationDelay: "-3.2s" }}
+        />
+      </div>
+
+      {/* เส้นแนวนอนเสริม (แสดงเฉพาะจอใหญ่ lg+ เพื่อสมดุลบนจอกว้าง) */}
+      <div className="absolute inset-x-0 top-[34%] hidden h-px bg-light-sea-green-500/14 lg:block">
+        <span
+          className="hero-packet-left absolute -right-20 top-0 h-[1.5px] w-20 bg-frozen-water-500"
+          style={{ animationDelay: "-6.4s" }}
+        />
+      </div>
+      <div className="absolute inset-x-0 bottom-[34%] hidden h-px bg-light-sea-green-500/14 lg:block">
+        <span
+          className="hero-packet-right absolute -left-20 top-0 h-[1.5px] w-20 bg-honey-bronze-500"
+          style={{ animationDelay: "-4.8s" }}
+        />
+      </div>
+
+      {/* 3. เส้นทางข้อมูลแนวตั้ง (ปรับตามความสูงจอจริง 100%) */}
+      {/* เส้นขอบซ้าย (แสดงทุกขนาดจอ) */}
+      <div className="absolute inset-y-0 left-[7%] w-px bg-frozen-water-500/20 sm:left-[9%]">
+        <span
+          className="hero-packet-down absolute -top-20 left-0 h-16 w-[1.5px] bg-light-sea-green-500 sm:h-24"
+          style={{ animationDelay: "-1.5s" }}
+        />
+      </div>
+
+      {/* เส้นขอบขวา (แสดงทุกขนาดจอ) */}
+      <div className="absolute inset-y-0 right-[7%] w-px bg-frozen-water-500/20 sm:right-[9%]">
+        <span
+          className="hero-packet-up absolute -bottom-20 left-0 h-16 w-[1.5px] bg-honey-bronze-500 sm:h-24"
+          style={{ animationDelay: "-5.1s" }}
+        />
+      </div>
+
+      {/* เส้นแนวตั้งด้านใน (แสดงเฉพาะแท็บเล็ตและคอมพิวเตอร์ md+) */}
+      <div className="absolute inset-y-0 left-[21%] hidden w-px bg-light-sea-green-500/14 md:block">
+        <span
+          className="hero-packet-up absolute -bottom-20 left-0 h-20 w-[1.5px] bg-frozen-water-500"
+          style={{ animationDelay: "-2.8s" }}
+        />
+      </div>
+      <div className="absolute inset-y-0 right-[21%] hidden w-px bg-light-sea-green-500/14 md:block">
+        <span
+          className="hero-packet-down absolute -top-20 left-0 h-20 w-[1.5px] bg-amber-glow-500"
+          style={{ animationDelay: "-6.9s" }}
+        />
+      </div>
+
+      {/* 4. จุดตัดโครงข่ายทั้ง 4 มุมหลัก (ตรงจุดตัดแกน X–Y พอดีทุกขนาดจอ) */}
+      {/* มุมซ้ายบน: กากบาทการแพทย์ (+) + โหนดสีเขียวน้ำทะเล */}
+      <div className="absolute left-[7%] top-[15%] flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:left-[9%]">
+        <span className="absolute h-3.5 w-px bg-frozen-water-500/70" />
+        <span className="absolute h-px w-3.5 bg-frozen-water-500/70" />
+        <span className="hero-node-breathe relative h-1.5 w-1.5 bg-light-sea-green-500" />
+      </div>
+
+      {/* มุมขวาบน: โหนดหลักพร้อมคลื่นสัญญาณแผ่ขยาย */}
+      <div className="absolute right-[7%] top-[15%] flex h-4 w-4 translate-x-1/2 -translate-y-1/2 items-center justify-center sm:right-[9%]">
+        <span className="hero-node-ping absolute h-4 w-4 border border-amber-glow-500" />
+        <span className="absolute h-3.5 w-px bg-amber-glow-500/75" />
+        <span className="absolute h-px w-3.5 bg-amber-glow-500/75" />
+        <span
+          className="hero-node-breathe relative h-1.5 w-1.5 bg-amber-glow-500"
+          style={{ animationDelay: "1.2s" }}
+        />
+      </div>
+
+      {/* มุมซ้ายล่าง: โหนดหลักพร้อมคลื่นสัญญาณแผ่ขยาย */}
+      <div className="absolute bottom-[16%] left-[7%] flex h-4 w-4 -translate-x-1/2 translate-y-1/2 items-center justify-center sm:left-[9%]">
+        <span
+          className="hero-node-ping absolute h-4 w-4 border border-light-sea-green-500"
+          style={{ animationDelay: "2.4s" }}
+        />
+        <span className="absolute h-3.5 w-px bg-light-sea-green-500/75" />
+        <span className="absolute h-px w-3.5 bg-light-sea-green-500/75" />
+        <span
+          className="hero-node-breathe relative h-1.5 w-1.5 bg-light-sea-green-500"
+          style={{ animationDelay: "2.4s" }}
+        />
+      </div>
+
+      {/* มุมขวาล่าง: กากบาทการแพทย์ (+) + โหนดสีอำพันอ่อน */}
+      <div className="absolute bottom-[16%] right-[7%] flex h-4 w-4 translate-x-1/2 translate-y-1/2 items-center justify-center sm:right-[9%]">
+        <span className="absolute h-3.5 w-px bg-frozen-water-500/70" />
+        <span className="absolute h-px w-3.5 bg-frozen-water-500/70" />
+        <span
+          className="hero-node-breathe relative h-1.5 w-1.5 bg-honey-bronze-500"
+          style={{ animationDelay: "0.6s" }}
+        />
+      </div>
+
+      {/* จุดตัดรองด้านใน (แสดงเฉพาะจอใหญ่ lg+) */}
+      <div className="absolute left-[21%] top-[34%] hidden -translate-x-1/2 -translate-y-1/2 lg:block">
+        <span
+          className="hero-node-breathe block h-1.5 w-1.5 bg-frozen-water-500"
+          style={{ animationDelay: "1.8s" }}
+        />
+      </div>
+      <div className="absolute bottom-[34%] right-[21%] hidden translate-x-1/2 translate-y-1/2 lg:block">
+        <span
+          className="hero-node-breathe block h-1.5 w-1.5 bg-amber-glow-500"
+          style={{ animationDelay: "3.1s" }}
+        />
+      </div>
     </div>
   );
 }

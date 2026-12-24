@@ -213,42 +213,98 @@ body {
   }
 }
 
-@keyframes ubch-stream-flow {
-  from {
-    stroke-dashoffset: 0;
+@keyframes ubch-packet-right {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
   }
-  to {
-    stroke-dashoffset: -240;
+  8% {
+    opacity: 0.95;
   }
-}
-
-@keyframes ubch-stream-reverse {
-  from {
-    stroke-dashoffset: 0;
+  90% {
+    opacity: 0.95;
   }
-  to {
-    stroke-dashoffset: 240;
-  }
-}
-
-@keyframes ubch-ring-rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
+  100% {
+    transform: translate3d(calc(100vw + 5rem), 0, 0);
+    opacity: 0;
   }
 }
 
-@keyframes ubch-node-glow {
+@keyframes ubch-packet-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(calc(-100vw - 5rem), 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ubch-packet-down {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, calc(100svh + 5rem), 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ubch-packet-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, calc(-100svh - 5rem), 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ubch-node-ping {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes ubch-node-breathe {
   0%,
   100% {
-    opacity: 0.35;
-    transform: scale(0.92);
+    opacity: 0.45;
+    transform: scale(0.9);
   }
   50% {
-    opacity: 0.95;
-    transform: scale(1.18);
+    opacity: 1;
+    transform: scale(1.25);
   }
 }
 
@@ -304,32 +360,28 @@ body {
   animation: ubch-circuit-flow 1.8s linear infinite;
 }
 
-.hero-stream-line {
-  stroke-dasharray: 14 226;
-  animation: ubch-stream-flow 9s linear infinite;
+.hero-packet-right {
+  animation: ubch-packet-right 8.5s linear infinite;
 }
 
-.hero-stream-line-slow {
-  stroke-dasharray: 18 222;
-  animation: ubch-stream-reverse 13s linear infinite;
+.hero-packet-left {
+  animation: ubch-packet-left 9.5s linear infinite;
 }
 
-.hero-ring-spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ubch-ring-rotate 48s linear infinite;
+.hero-packet-down {
+  animation: ubch-packet-down 9s linear infinite;
 }
 
-.hero-ring-spin-reverse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ubch-ring-rotate 64s linear infinite reverse;
+.hero-packet-up {
+  animation: ubch-packet-up 10s linear infinite;
 }
 
-.hero-node-glow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ubch-node-glow 4.2s ease-in-out infinite;
+.hero-node-ping {
+  animation: ubch-node-ping 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hero-node-breathe {
+  animation: ubch-node-breathe 3.8s ease-in-out infinite;
 }
 
 .animate-scroll-cue {
@@ -369,11 +421,12 @@ html.dark :focus-visible {
   .animate-drawer-in,
   .animate-pulse-soft,
   .group:hover .circuit-dash-flow,
-  .hero-stream-line,
-  .hero-stream-line-slow,
-  .hero-ring-spin,
-  .hero-ring-spin-reverse,
-  .hero-node-glow,
+  .hero-packet-right,
+  .hero-packet-left,
+  .hero-packet-down,
+  .hero-packet-up,
+  .hero-node-ping,
+  .hero-node-breathe,
   .animate-scroll-cue {
     animation: none !important;
   }
