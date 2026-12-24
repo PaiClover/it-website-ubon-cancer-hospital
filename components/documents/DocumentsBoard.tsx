@@ -124,13 +124,57 @@ export function DocumentsBoard({
           {filteredItems.map((doc, index) => {
             const format = getDocumentFormatInfo(doc.fileUrl);
             const canPreview = format.previewMode !== "download";
+            const isCoverSvg = doc.coverImage
+              ? doc.coverImage.toLowerCase().endsWith(".svg")
+              : false;
 
             return (
               <article
                 key={doc.id}
-                className="group flex h-full flex-col justify-between border-y border-slate-200 py-4 sm:py-6 dark:border-dark-border"
+                className={`group flex h-full flex-col justify-between ${
+                  doc.coverImage
+                    ? "border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
+                    : "border-y border-slate-200 py-4 sm:py-6 dark:border-dark-border"
+                }`}
               >
                 <div>
+                  {/* ภาพประกอบสี่เหลี่ยมจัตุรัส 1:1 (แสดงเมื่อระบุ coverImage เช่น คู่มือการใช้งาน) */}
+                  {doc.coverImage && (
+                    <a
+                      href={doc.fileUrl}
+                      target={canPreview ? undefined : "_blank"}
+                      rel={canPreview ? undefined : "noopener noreferrer"}
+                      onClick={
+                        canPreview
+                          ? (event) => {
+                              event.preventDefault();
+                              setPreviewDoc(doc);
+                            }
+                          : undefined
+                      }
+                      aria-label={`เปิดดูเอกสาร ${doc.title}`}
+                      className="group/media relative mb-3 block aspect-square w-full cursor-pointer overflow-hidden bg-slate-50 sm:mb-5 dark:bg-dark-surface"
+                    >
+                      <Image
+                        src={doc.coverImage}
+                        alt={doc.title}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 33vw"
+                        unoptimized={isCoverSvg}
+                        className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100 group-focus-visible/media:opacity-100 group-active/media:opacity-100"
+                      >
+                        <EyeIcon className="h-5 w-5 translate-y-1.5 transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0 sm:h-6 sm:w-6" />
+                        <span className="translate-y-1.5 border-b border-white/75 pb-0.5 text-[11px] font-semibold tracking-wide transition-transform duration-300 ease-out group-hover/media:translate-y-0 group-focus-visible/media:translate-y-0 group-active/media:translate-y-0 sm:text-xs">
+                          เปิดดูเอกสาร
+                        </span>
+                      </span>
+                    </a>
+                  )}
+
                   <div className="flex items-baseline gap-2 sm:gap-3">
                     <span className="text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
                       {String(index + 1).padStart(2, "0")}

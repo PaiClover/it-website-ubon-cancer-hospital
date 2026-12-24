@@ -125,6 +125,7 @@ export function PrMediaBoard({ items }: PrMediaBoardProps) {
             ? { src: previewItem.imageUrl, alt: previewItem.title }
             : null
         }
+        displayMode="poster"
         onClose={() => setPreviewItem(null)}
       />
     </div>

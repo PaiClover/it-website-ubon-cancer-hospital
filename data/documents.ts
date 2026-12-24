@@ -20,6 +20,8 @@ export interface PublicDocument {
   title: string;
   description: string;
   category: DocumentCategory;
+  /** รูปภาพประกอบสี่เหลี่ยมจัตุรัส 1:1 (ใส่หรือไม่ใส่ก็ได้ เช่น "/images/manuals/ชื่อไฟล์.jpg") */
+  coverImage?: string;
   /** พาธไฟล์ภายใน public/documents/ หรือลิงก์เอกสารภายนอก */
   fileUrl: string;
   /** วันที่เผยแพร่รูปแบบ ISO (YYYY-MM-DD) สำหรับเรียงลำดับ */

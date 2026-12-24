@@ -19,7 +19,7 @@ interface PureImageViewerProps {
   image: ViewableImage | null;
   onClose: () => void;
   showTitle?: boolean;
-  displayMode?: "default" | "qr" | "portrait";
+  displayMode?: "default" | "qr" | "portrait" | "poster";
   onPrev?: () => void;
   onNext?: () => void;
   counterLabel?: string;
@@ -72,6 +72,7 @@ export function PureImageViewer({
   const isSvg = image.src.toLowerCase().endsWith(".svg");
   const isQr = displayMode === "qr";
   const isPortrait = displayMode === "portrait";
+  const isPoster = displayMode === "poster";
   const displayTitle = showTitle ? (image.title ?? image.alt) : undefined;
   const hasNavigation = Boolean(onPrev && onNext);
 
@@ -170,7 +171,13 @@ export function PureImageViewer({
           alt={image.alt}
           width={1600}
           height={1600}
-          sizes={isPortrait ? "(max-width: 640px) 86vw, 440px" : "92vw"}
+          sizes={
+            isPoster
+              ? "(max-width: 640px) 92vw, 600px"
+              : isPortrait
+                ? "(max-width: 640px) 86vw, 440px"
+                : "92vw"
+          }
           unoptimized={isSvg || isQr}
           priority
           onClick={(event) => event.stopPropagation()}
@@ -179,13 +186,15 @@ export function PureImageViewer({
               ? "h-auto w-[min(86vw,70vh,420px)] max-h-[calc(90vh-4rem)] select-none bg-white object-contain"
               : isPortrait
                 ? "h-auto w-[min(86vw,58vh,440px)] max-h-[calc(90vh-4rem)] select-none object-contain"
-                : `h-auto w-auto select-none object-contain ${
-                    displayTitle
-                      ? hasNavigation
-                        ? "max-h-[calc(90vh-4rem)] max-w-[94vw] sm:max-w-[calc(100vw-10rem)]"
-                        : "max-h-[calc(90vh-4rem)] max-w-[92vw]"
-                      : "max-h-[86vh] max-w-[94vw] sm:max-h-[90vh] sm:max-w-[calc(100vw-10rem)]"
-                  }`
+                : isPoster
+                  ? "h-auto w-[min(92vw,62vh,600px)] max-h-[calc(90vh-4rem)] select-none object-contain"
+                  : `h-auto w-auto select-none object-contain ${
+                      displayTitle
+                        ? hasNavigation
+                          ? "max-h-[calc(90vh-4rem)] max-w-[94vw] sm:max-w-[calc(100vw-10rem)]"
+                          : "max-h-[calc(90vh-4rem)] max-w-[92vw]"
+                        : "max-h-[86vh] max-w-[94vw] sm:max-h-[90vh] sm:max-w-[calc(100vw-10rem)]"
+                    }`
           }
         />
 
