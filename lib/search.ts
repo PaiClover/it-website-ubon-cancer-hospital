@@ -13,8 +13,11 @@ import { TEAM_MEMBERS } from "@/data/team";
 
 export type SearchDocType =
   | "ข่าวสาร"
-  | "ผลงาน IT"
+  | "ผลงาน"
   | "เอกสารเผยแพร่"
+  | "แบบฟอร์มขอใช้บริการ"
+  | "คู่มือการใช้งาน"
+  | "สื่อประชาสัมพันธ์"
   | "ข้อมูลหน่วยงาน"
   | "หน้าเว็บไซต์";
 
@@ -38,8 +41,11 @@ export interface SearchResult {
 
 export const SEARCH_TYPES: readonly SearchDocType[] = [
   "ข่าวสาร",
-  "ผลงาน IT",
+  "ผลงาน",
   "เอกสารเผยแพร่",
+  "แบบฟอร์มขอใช้บริการ",
+  "คู่มือการใช้งาน",
+  "สื่อประชาสัมพันธ์",
   "ข้อมูลหน่วยงาน",
   "หน้าเว็บไซต์",
 ] as const;
@@ -80,7 +86,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
     });
   }
 
-  // 2. บอร์ดแสดงผลงาน IT (data/portfolio.ts)
+  // 2. ผลงานและนวัตกรรม (data/portfolio.ts)
   for (const project of PORTFOLIO_ITEMS) {
     const searchableText = normalizeText(
       [
@@ -97,7 +103,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
 
     docs.push({
       id: `portfolio:${project.slug}`,
-      type: "ผลงาน IT",
+      type: "ผลงาน",
       title: project.title,
       description: project.summary,
       href: `/portfolio/${project.slug}`,
@@ -208,12 +214,11 @@ function buildSearchIndex(): readonly SearchDocument[] {
   for (const form of SERVICE_REQUEST_FORMS) {
     docs.push({
       id: `form:${form.id}`,
-      type: "เอกสารเผยแพร่",
-      title: `แบบฟอร์มขอใช้บริการ ${form.title}`,
+      type: "แบบฟอร์มขอใช้บริการ",
+      title: form.title,
       description: form.description,
       href: "/#home-service-forms",
-      category: "แบบฟอร์มขอใช้บริการ",
-      meta: "Google Forms",
+      category: "Google Forms",
       keywords: form.tags,
       searchableText: normalizeText(
         [
@@ -230,12 +235,12 @@ function buildSearchIndex(): readonly SearchDocument[] {
   for (const manual of USER_MANUALS) {
     docs.push({
       id: `manual:${manual.id}`,
-      type: "เอกสารเผยแพร่",
-      title: `คู่มือการใช้งาน: ${manual.title}`,
+      type: "คู่มือการใช้งาน",
+      title: manual.title,
       description: manual.description,
       href: "/#home-manuals",
-      category: "คู่มือการใช้งาน",
-      meta: "PDF",
+      category: "เอกสาร PDF",
+      meta: manual.publishedAtLabel,
       keywords: manual.tags,
       searchableText: normalizeText(
         [
@@ -253,11 +258,11 @@ function buildSearchIndex(): readonly SearchDocument[] {
   for (const media of PR_MEDIA_ITEMS) {
     docs.push({
       id: `pr:${media.id}`,
-      type: "ข่าวสาร",
+      type: "สื่อประชาสัมพันธ์",
       title: media.title,
       description: media.description,
       href: "/#home-pr-media",
-      category: `สื่อประชาสัมพันธ์ · ${media.category}`,
+      category: media.category,
       meta: media.publishedAtLabel,
       keywords: [],
       searchableText: normalizeText(
@@ -383,8 +388,8 @@ export function searchSite(
       if (doc.searchableText.includes(token)) score += 5;
     }
 
-    // ดันข่าวสารและผลงาน IT ขึ้นก่อนเล็กน้อยเมื่อคะแนนเท่ากัน
-    if (doc.type === "ข่าวสาร" || doc.type === "ผลงาน IT") {
+    // ดันข่าวสารและผลงานขึ้นก่อนเล็กน้อยเมื่อคะแนนเท่ากัน
+    if (doc.type === "ข่าวสาร" || doc.type === "ผลงาน") {
       score += 2;
     }
 

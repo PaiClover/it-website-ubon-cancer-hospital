@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+} from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -11,6 +18,8 @@ import {
 import { HighlightedText } from "@/components/search/HighlightedText";
 import {
   ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   CloseIcon,
   SearchIcon,
 } from "@/components/ui/Icons";
@@ -23,22 +32,103 @@ interface SiteSearchModalProps {
 export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const resultsContainerRef = useRef<HTMLDivElement>(null);
+  const resultItemRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [query, setQuery] = useState("");
   const [selectedType, setSelectedType] = useState<SearchDocType | "ทั้งหมด">(
     "ทั้งหมด"
   );
   const [activeIndex, setActiveIndex] = useState(0);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [isDraggingTabs, setIsDraggingTabs] = useState(false);
+
+  const suppressTabClickRef = useRef(false);
+  const cleanupDragListenersRef = useRef<(() => void) | null>(null);
+
+  const updateTabScrollState = useCallback(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 2);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+  }, []);
+
+  const scrollTabs = (direction: "left" | "right") => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const step = Math.max(180, Math.round(el.clientWidth * 0.6));
+    el.scrollBy({
+      left: direction === "left" ? -step : step,
+      behavior: "smooth",
+    });
+  };
+
+  const handleTabsMouseDown = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    const el = tabsRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+
+    const startX = event.clientX;
+    const startScrollLeft = el.scrollLeft;
+    let didDrag = false;
+
+    const handleWindowMouseMove = (moveEvent: MouseEvent) => {
+      const dx = moveEvent.clientX - startX;
+      if (!didDrag && Math.abs(dx) >= 4) {
+        didDrag = true;
+        setIsDraggingTabs(true);
+      }
+
+      if (didDrag) {
+        el.scrollLeft = startScrollLeft - dx;
+        updateTabScrollState();
+      }
+    };
+
+    const cleanup = () => {
+      window.removeEventListener("mousemove", handleWindowMouseMove);
+      window.removeEventListener("mouseup", handleWindowMouseUp);
+      window.removeEventListener("blur", handleWindowMouseUp);
+      cleanupDragListenersRef.current = null;
+    };
+
+    const handleWindowMouseUp = () => {
+      cleanup();
+      setIsDraggingTabs(false);
+
+      if (!didDrag) return;
+
+      suppressTabClickRef.current = true;
+      window.setTimeout(() => {
+        suppressTabClickRef.current = false;
+      }, 60);
+    };
+
+    cleanupDragListenersRef.current?.();
+    cleanupDragListenersRef.current = cleanup;
+    window.addEventListener("mousemove", handleWindowMouseMove);
+    window.addEventListener("mouseup", handleWindowMouseUp);
+    window.addEventListener("blur", handleWindowMouseUp);
+  };
+
+  const handleTabsClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (suppressTabClickRef.current) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressTabClickRef.current = false;
+    }
+  };
 
   const allMatchesForQuery = useMemo(() => searchSite(query, "ทั้งหมด"), [query]);
 
-  const results = useMemo(() => {
-    const filtered =
+  const results = useMemo(
+    () =>
       selectedType === "ทั้งหมด"
         ? allMatchesForQuery
-        : allMatchesForQuery.filter((item) => item.doc.type === selectedType);
-
-    return query.trim() ? filtered.slice(0, 8) : filtered.slice(0, 6);
-  }, [allMatchesForQuery, selectedType, query]);
+        : allMatchesForQuery.filter((item) => item.doc.type === selectedType),
+    [allMatchesForQuery, selectedType]
+  );
 
   const clampedActiveIndex =
     results.length > 0 ? Math.min(activeIndex, results.length - 1) : 0;
@@ -59,13 +149,66 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const rafId = window.requestAnimationFrame(updateTabScrollState);
+    const el = tabsRef.current;
+
+    const handleWheel = (wheelEvent: WheelEvent) => {
+      if (!el || el.scrollWidth <= el.clientWidth) return;
+      if (Math.abs(wheelEvent.deltaY) > Math.abs(wheelEvent.deltaX)) {
+        wheelEvent.preventDefault();
+        el.scrollLeft += wheelEvent.deltaY;
+        updateTabScrollState();
+      }
+    };
+
+    el?.addEventListener("wheel", handleWheel, { passive: false });
+
+    if (typeof ResizeObserver !== "undefined" && el) {
+      const observer = new ResizeObserver(updateTabScrollState);
+      observer.observe(el);
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        el.removeEventListener("wheel", handleWheel);
+        observer.disconnect();
+        cleanupDragListenersRef.current?.();
+      };
+    }
+
+    window.addEventListener("resize", updateTabScrollState);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      el?.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("resize", updateTabScrollState);
+      cleanupDragListenersRef.current?.();
+    };
+  }, [isOpen, query, updateTabScrollState]);
+
   if (!isOpen) return null;
 
   const handleClose = () => {
+    cleanupDragListenersRef.current?.();
+    setIsDraggingTabs(false);
     setQuery("");
     setSelectedType("ทั้งหมด");
     setActiveIndex(0);
+    if (tabsRef.current) {
+      tabsRef.current.scrollLeft = 0;
+    }
+    if (resultsContainerRef.current) {
+      resultsContainerRef.current.scrollTop = 0;
+    }
     onClose();
+  };
+
+  const scrollResultIntoView = (index: number) => {
+    window.requestAnimationFrame(() => {
+      resultItemRefs.current[index]?.scrollIntoView({
+        block: "nearest",
+      });
+    });
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -79,10 +222,15 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
 
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActiveIndex((prev) => (prev + 1) % results.length);
+      const nextIndex = (clampedActiveIndex + 1) % results.length;
+      setActiveIndex(nextIndex);
+      scrollResultIntoView(nextIndex);
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setActiveIndex((prev) => (prev - 1 + results.length) % results.length);
+      const nextIndex =
+        (clampedActiveIndex - 1 + results.length) % results.length;
+      setActiveIndex(nextIndex);
+      scrollResultIntoView(nextIndex);
     } else if (event.key === "Enter") {
       const target = results[clampedActiveIndex];
       if (target) {
@@ -112,7 +260,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
 
       <div className="animate-modal-panel relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
         {/* ช่องกรอกคำค้น */}
-        <div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-dark-border">
+        <div className="flex shrink-0 items-center gap-3 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-dark-border">
           <SearchIcon className="h-5 w-5 shrink-0 text-medical-600 dark:text-medical-400" />
           <input
             ref={inputRef}
@@ -121,9 +269,12 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
             onChange={(event) => {
               setQuery(event.target.value);
               setActiveIndex(0);
+              if (resultsContainerRef.current) {
+                resultsContainerRef.current.scrollTop = 0;
+              }
             }}
             onKeyDown={handleKeyDown}
-            placeholder="ค้นหาข่าวสาร ผลงาน IT ข้อมูลหน่วยงาน เช่น PDPA, HIS, เครือข่าย..."
+            placeholder="ค้นหาข่าวสาร ผลงาน เอกสาร แบบฟอร์ม คู่มือ สื่อประชาสัมพันธ์..."
             aria-label="พิมพ์คำค้นหา"
             className="w-full bg-transparent text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none sm:text-base dark:text-slate-100 dark:placeholder:text-slate-500"
           />
@@ -133,6 +284,9 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
               onClick={() => {
                 setQuery("");
                 setActiveIndex(0);
+                if (resultsContainerRef.current) {
+                  resultsContainerRef.current.scrollTop = 0;
+                }
                 inputRef.current?.focus();
               }}
               className="text-xs font-semibold text-slate-500 transition-colors hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
@@ -150,41 +304,85 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
           </button>
         </div>
 
-        {/* แถบตัวกรองประเภทข้อมูลแบบเส้นใต้ */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-slate-200 px-5 pt-3 sm:px-6 dark:border-dark-border">
-          {(["ทั้งหมด", ...SEARCH_TYPES] as const).map((type) => {
-            const count =
-              type === "ทั้งหมด"
-                ? allMatchesForQuery.length
-                : allMatchesForQuery.filter((item) => item.doc.type === type)
-                    .length;
-            const active = selectedType === type;
+        {/* แถบตัวกรองประเภทข้อมูลแบบเส้นใต้ พร้อมปุ่มลูกศรเลื่อนซ้าย-ขวา */}
+        <div className="flex shrink-0 items-stretch border-b border-slate-200 dark:border-dark-border">
+          <button
+            type="button"
+            onClick={() => scrollTabs("left")}
+            disabled={!canScrollLeft}
+            aria-label="เลื่อนดูแท็บหมวดหมู่ทางซ้าย"
+            className="inline-flex shrink-0 items-center justify-center border-r border-slate-200 px-2.5 text-medical-600 transition-colors hover:text-navy-900 disabled:cursor-default disabled:text-slate-300 sm:px-3 dark:border-dark-border dark:text-medical-300 dark:hover:text-white dark:disabled:text-slate-700"
+          >
+            <ChevronLeftIcon className="h-4 w-4" />
+          </button>
 
-            return (
-              <button
-                key={type}
-                type="button"
-                onClick={() => {
-                  setSelectedType(type);
-                  setActiveIndex(0);
-                }}
-                className={`-mb-px inline-flex items-baseline gap-1 border-b-2 pb-2.5 text-xs transition-colors ${
-                  active
-                    ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
-                    : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
-                }`}
-              >
-                <span>{type}</span>
-                <span className="text-[10px] opacity-75">
-                  ({count})
-                </span>
-              </button>
-            );
-          })}
+          <div
+            ref={tabsRef}
+            onScroll={updateTabScrollState}
+            onMouseDown={handleTabsMouseDown}
+            onClickCapture={handleTabsClickCapture}
+            onDragStart={(event) => event.preventDefault()}
+            className={`no-scrollbar flex min-w-0 flex-1 select-none items-center gap-x-5 overflow-x-auto px-4 pt-3 ${
+              isDraggingTabs ? "cursor-grabbing" : "cursor-grab"
+            }`}
+          >
+            {(["ทั้งหมด", ...SEARCH_TYPES] as const).map((type) => {
+              const count =
+                type === "ทั้งหมด"
+                  ? allMatchesForQuery.length
+                  : allMatchesForQuery.filter((item) => item.doc.type === type)
+                      .length;
+              const active = selectedType === type;
+
+              return (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={(event) => {
+                    setSelectedType(type);
+                    setActiveIndex(0);
+                    if (resultsContainerRef.current) {
+                      resultsContainerRef.current.scrollTop = 0;
+                    }
+                    event.currentTarget.scrollIntoView({
+                      behavior: "smooth",
+                      block: "nearest",
+                      inline: "center",
+                    });
+                  }}
+                  className={`inline-flex shrink-0 items-baseline gap-1 whitespace-nowrap border-b-2 pb-2.5 text-xs transition-colors ${
+                    isDraggingTabs ? "cursor-grabbing" : "cursor-pointer"
+                  } ${
+                    active
+                      ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
+                      : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
+                  }`}
+                >
+                  <span>{type}</span>
+                  <span className="text-[11px] opacity-75">
+                    ({count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollTabs("right")}
+            disabled={!canScrollRight}
+            aria-label="เลื่อนดูแท็บหมวดหมู่ทางขวา"
+            className="inline-flex shrink-0 items-center justify-center border-l border-slate-200 px-2.5 text-medical-600 transition-colors hover:text-navy-900 disabled:cursor-default disabled:text-slate-300 sm:px-3 dark:border-dark-border dark:text-medical-300 dark:hover:text-white dark:disabled:text-slate-700"
+          >
+            <ChevronRightIcon className="h-4 w-4" />
+          </button>
         </div>
 
-        {/* พื้นที่แสดงผลลัพธ์ */}
-        <div className="overflow-y-auto px-5 py-4 sm:px-6">
+        {/* พื้นที่แสดงผลลัพธ์ทั้งหมดของหมวดที่เลือก เลื่อนขึ้น-ลงได้ */}
+        <div
+          ref={resultsContainerRef}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
+        >
           {results.length === 0 ? (
             <div className="py-10 text-center">
               <p className="text-sm font-bold text-navy-900 dark:text-slate-100">
@@ -198,8 +396,10 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
             <div>
               <p className="pb-2 text-xs font-medium text-slate-500 dark:text-slate-400">
                 {query.trim()
-                  ? `พบผลลัพธ์ ${allMatchesForQuery.length} รายการ`
-                  : "เนื้อหาแนะนำในเว็บไซต์"}
+                  ? `พบผลลัพธ์ ${results.length} รายการ`
+                  : selectedType === "ทั้งหมด"
+                    ? `ข้อมูลทั้งหมดในเว็บไซต์ (${results.length} รายการ)`
+                    : `${selectedType} (${results.length} รายการ)`}
               </p>
 
               <ul
@@ -210,7 +410,14 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                 {results.map(({ doc }, index) => {
                   const isActive = index === clampedActiveIndex;
                   return (
-                    <li key={doc.id} role="option" aria-selected={isActive}>
+                    <li
+                      key={doc.id}
+                      ref={(el) => {
+                        resultItemRefs.current[index] = el;
+                      }}
+                      role="option"
+                      aria-selected={isActive}
+                    >
                       <Link
                         href={doc.href}
                         onMouseEnter={() => setActiveIndex(index)}
@@ -270,7 +477,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
         </div>
 
         {/* แถบคำแนะนำคีย์ลัดและลิงก์ไปหน้าค้นหาแบบเต็ม */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3.5 text-xs text-slate-500 sm:px-6 dark:border-dark-border dark:text-slate-400">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3.5 text-xs text-slate-500 sm:px-6 dark:border-dark-border dark:text-slate-400">
           <div className="hidden items-center gap-4 text-xs sm:flex">
             <span>↑↓ เลือก</span>
             <span>Enter เปิดดู</span>

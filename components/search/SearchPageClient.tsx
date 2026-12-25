@@ -41,7 +41,7 @@ export function SearchPageClient() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="พิมพ์คำที่ต้องการค้นหา เช่น ข่าวสาร, HIS, PDPA, เครือข่าย, แจ้งซ่อม, แผนที่..."
+            placeholder="พิมพ์คำที่ต้องการค้นหา เช่น ข่าวสาร, ผลงาน, คู่มือ, แบบฟอร์ม, PDPA, HIS..."
             aria-label="ค้นหาข้อมูลในเว็บไซต์"
             className="w-full bg-transparent px-4 py-1 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none sm:text-xl dark:text-slate-100 dark:placeholder:text-slate-500"
           />
@@ -168,11 +168,6 @@ export function SearchPageClient() {
                   <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     <HighlightedText text={doc.description} query={query} />
                   </p>
-                  {doc.keywords.length > 0 && (
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                      {doc.keywords.slice(0, 4).join(" · ")}
-                    </p>
-                  )}
                 </div>
 
                 <div className="flex items-center justify-between gap-2 lg:col-span-2 lg:justify-end">
