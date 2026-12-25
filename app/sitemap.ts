@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
+import { getAllDocuments } from "@/data/documents";
 import { getAllManuals } from "@/data/manuals";
 import { getAllNews } from "@/data/news";
 import { getAllPortfolio } from "@/data/portfolio";
@@ -14,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.baseUrl.replace(/\/+$/, "");
   const newsItems = getAllNews();
   const portfolioItems = getAllPortfolio();
+  const publicDocuments = getAllDocuments();
   const serviceForms = getAllServiceForms();
   const manuals = getAllManuals();
   const prMediaItems = getAllPrMedia();
@@ -43,6 +45,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: latestNewsDate,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/documents`,
+      lastModified: publicDocuments[0]?.publishedAt ?? latestNewsDate,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/service-forms`,
@@ -96,6 +104,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
+  const documentRoutes: MetadataRoute.Sitemap = publicDocuments.map((item) => ({
+    url: `${baseUrl}/documents/${item.id}`,
+    lastModified: item.publishedAt,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
   const serviceFormRoutes: MetadataRoute.Sitemap = serviceForms.map((item) => ({
     url: `${baseUrl}/service-forms/${item.id}`,
     lastModified: latestNewsDate,
@@ -121,6 +136,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     ...newsRoutes,
     ...portfolioRoutes,
+    ...documentRoutes,
     ...serviceFormRoutes,
     ...manualRoutes,
     ...prMediaRoutes,

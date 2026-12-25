@@ -5,8 +5,9 @@
  * 1. นำไฟล์เอกสารไปวางในโฟลเดอร์ public/documents/ เช่น public/documents/my-guide.pdf
  * 2. เพิ่มหรือแก้ไขรายการใน PUBLIC_DOCUMENTS ด้านล่าง โดยระบุ fileUrl เป็น "/documents/ชื่อไฟล์.pdf"
  * 3. ระบบจะตรวจสอบนามสกุลไฟล์อัตโนมัติ:
- *    - ไฟล์ .pdf และไฟล์รูปภาพ (.png, .jpg, .webp, .svg) สามารถกด "พรีวิวเอกสาร" ในหน้าเว็บได้ทันที + เปิดแท็บใหม่ + ดาวน์โหลด
+ *    - ไฟล์ .pdf และไฟล์รูปภาพ (.png, .jpg, .webp, .svg) สามารถกด "เปิดดูเอกสาร" ในหน้าเว็บได้ทันที + เปิดแท็บใหม่ + ดาวน์โหลด
  *    - ไฟล์เอกสารสำนักงาน (.docx, .xlsx, .pptx, .zip ฯลฯ) จะแสดงป้ายประเภทไฟล์และปุ่มเปิด/ดาวน์โหลดให้อัตโนมัติ
+ * 4. เพิ่มหรือแก้ไขแล้ว หน้าแรก หน้า /documents หน้าเนื้อหา และระบบค้นหาจะอัปเดตให้อัตโนมัติ
  */
 
 export type DocumentCategory =
@@ -131,4 +132,8 @@ export function getAllDocuments(): readonly PublicDocument[] {
   return [...PUBLIC_DOCUMENTS].sort((a, b) =>
     b.publishedAt.localeCompare(a.publishedAt)
   );
+}
+
+export function getDocumentBySlug(slug: string): PublicDocument | undefined {
+  return PUBLIC_DOCUMENTS.find((item) => item.id === slug);
 }

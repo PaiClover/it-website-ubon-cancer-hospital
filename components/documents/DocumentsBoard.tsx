@@ -24,8 +24,10 @@ interface DocumentsBoardProps {
   showFilters?: boolean;
   /** รูปแบบการจัดวาง: แถบสไลเดอร์เลื่อนซ้าย-ขวา (slider) หรือตารางคอลัมน์ (grid) */
   layout?: "slider" | "grid";
-  /** เส้นทางหน้าเนื้อหาของแต่ละรายการ (เช่น "/manuals") เมื่อระบุจะเชื่อมชื่อเรื่องและปุ่มไปยังหน้าเนื้อหา */
+  /** เส้นทางหน้าเนื้อหาของแต่ละรายการ (เช่น "/documents" หรือ "/manuals") เมื่อระบุจะเชื่อมชื่อเรื่องและปุ่มไปยังหน้าเนื้อหา */
   detailBasePath?: string;
+  /** ข้อความปุ่มลิงก์ไปหน้าเนื้อหาในหน้าต่างพรีวิว */
+  detailLinkLabel?: string;
   /** คำอธิบายสำหรับโปรแกรมอ่านหน้าจอของแถบสไลเดอร์ */
   sliderAriaLabel?: string;
 }
@@ -35,6 +37,7 @@ export function DocumentsBoard({
   showFilters = true,
   layout = "slider",
   detailBasePath,
+  detailLinkLabel = "เปิดหน้าเนื้อหาเอกสาร",
   sliderAriaLabel = "สไลเดอร์เอกสารเผยแพร่",
 }: DocumentsBoardProps) {
   const [selectedCategory, setSelectedCategory] = useState<
@@ -446,7 +449,7 @@ export function DocumentsBoard({
                     onNavigate={() => setPreviewDoc(null)}
                     className="group inline-flex items-center gap-1.5 border-b-2 border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 sm:text-sm dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                   >
-                    <span>เปิดหน้าเนื้อหาคู่มือ</span>
+                    <span>{detailLinkLabel}</span>
                     <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 )}

@@ -62,6 +62,7 @@ export default function ManualsPage() {
             showFilters={false}
             layout="grid"
             detailBasePath="/manuals"
+            detailLinkLabel="เปิดหน้าเนื้อหาคู่มือ"
           />
         </ScrollReveal>
       </section>

@@ -193,7 +193,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
       type: "เอกสารเผยแพร่",
       title: docItem.title,
       description: docItem.description,
-      href: "/#home-documents",
+      href: `/documents/${docItem.id}`,
       category: docItem.category,
       meta: docItem.publishedAtLabel,
       keywords: docItem.tags,
@@ -201,6 +201,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
         [
           docItem.title,
           docItem.description,
+          ...(docItem.details ?? []),
           docItem.category,
           docItem.publishedAtLabel,
           "เอกสารเผยแพร่ ดาวน์โหลด คู่มือ PDF",
@@ -315,6 +316,12 @@ function buildSearchIndex(): readonly SearchDocument[] {
               ? ["ผลงาน", "โครงการ", "นวัตกรรม"]
               : [item.label],
     })),
+    {
+      href: "/documents",
+      label: "เอกสารเผยแพร่",
+      description: "นโยบาย มาตรฐาน แบบฟอร์ม และเอกสารประชาสัมพันธ์ (PDF)",
+      keywords: ["เอกสารเผยแพร่", "เอกสาร", "PDF", "นโยบาย", "ดาวน์โหลด"],
+    },
     {
       href: "/service-forms",
       label: "แบบฟอร์มขอใช้บริการระบบสารสนเทศ",
