@@ -4,6 +4,83 @@ export interface NavItem {
   description: string;
 }
 
+export interface NavbarLinkItem {
+  type: "link";
+  label: string;
+  href: string;
+}
+
+export interface NavbarDropdownLinkItem {
+  label: string;
+  href: string;
+}
+
+export interface NavbarDropdownItem {
+  type: "dropdown";
+  id: string;
+  label: string;
+  items: readonly NavbarDropdownLinkItem[];
+}
+
+export type NavbarItem = NavbarLinkItem | NavbarDropdownItem;
+
+/** โครงสร้างเมนูหลักบนแถบ Navbar (รองรับเมนูดรอปดาวน์) */
+export const NAVBAR_ITEMS: readonly NavbarItem[] = [
+  {
+    type: "link",
+    label: "หน้าแรก",
+    href: "/",
+  },
+  {
+    type: "link",
+    label: "เกี่ยวกับหน่วยงาน",
+    href: "/about",
+  },
+  {
+    type: "dropdown",
+    id: "pr",
+    label: "ประชาสัมพันธ์",
+    items: [
+      {
+        label: "ข่าวสาร",
+        href: "/news",
+      },
+      {
+        label: "สื่อประชาสัมพันธ์",
+        href: "/pr-media",
+      },
+      {
+        label: "ผลงาน",
+        href: "/portfolio",
+      },
+    ],
+  },
+  {
+    type: "dropdown",
+    id: "services",
+    label: "บริการและเอกสาร",
+    items: [
+      {
+        label: "คู่มือการใช้งาน",
+        href: "/manuals",
+      },
+      {
+        label: "เอกสารเผยแพร่",
+        href: "/documents",
+      },
+      {
+        label: "แบบฟอร์มขอใช้บริการ",
+        href: "/service-forms",
+      },
+    ],
+  },
+  {
+    type: "link",
+    label: "ติดต่อเรา",
+    href: "/contact",
+  },
+] as const;
+
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   {
     label: "หน้าแรก",

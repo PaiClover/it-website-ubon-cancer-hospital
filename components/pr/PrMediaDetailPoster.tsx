@@ -23,7 +23,7 @@ export function PrMediaDetailPoster({
   }, []);
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className="mx-auto w-full max-w-lg lg:max-w-xl">
       <button
         type="button"
         onClick={() => setViewerOpen(true)}
@@ -36,7 +36,7 @@ export function PrMediaDetailPoster({
           width={1200}
           height={1697}
           priority
-          sizes="(max-width: 768px) 100vw, 672px"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 512px, 576px"
           unoptimized={isSvg}
           className="mx-auto h-auto w-full object-contain transition-all duration-300 ease-out group-hover:scale-[1.01] group-hover:blur-[2px] group-focus-visible:scale-[1.01] group-focus-visible:blur-[2px]"
         />

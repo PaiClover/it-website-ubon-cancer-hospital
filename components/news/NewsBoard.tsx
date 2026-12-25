@@ -63,40 +63,47 @@ export function NewsBoard({
 
   return (
     <div>
-      {/* แถบตัวกรองหมวดหมู่ข่าวแบบเส้นคั่นแนวนอน (ไม่มีกล่องแคปซูล) */}
+      {/* แถบตัวกรองหมวดหมู่ข่าวแบบเส้นคั่นแนวนอน เลื่อนแนวนอนได้บนมือถือและเรียงเต็มบนจอใหญ่ */}
       {showFilters && (
-        <div
-          role="tablist"
-          aria-label="กรองข่าวตามหมวดหมู่"
-          className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200 dark:border-dark-border"
-        >
-          {(["ทั้งหมด", ...NEWS_CATEGORIES] as const).map((category) => {
-            const count =
-              category === "ทั้งหมด"
-                ? items.length
-                : items.filter((item) => item.category === category).length;
-            const active = selectedCategory === category;
+        <div className="mb-8 border-b border-slate-200 sm:mb-10 dark:border-dark-border">
+          <div
+            role="tablist"
+            aria-label="กรองข่าวตามหมวดหมู่"
+            className="no-scrollbar flex items-center gap-x-5 overflow-x-auto whitespace-nowrap sm:flex-wrap sm:gap-x-6 sm:gap-y-2 sm:overflow-visible"
+          >
+            {(["ทั้งหมด", ...NEWS_CATEGORIES] as const).map((category) => {
+              const count =
+                category === "ทั้งหมด"
+                  ? items.length
+                  : items.filter((item) => item.category === category).length;
+              const active = selectedCategory === category;
 
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedCategory(category)}
-                className={`relative -mb-px inline-flex items-baseline gap-1.5 border-b-2 pb-3 text-sm transition-colors ${
-                  active
-                    ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
-                    : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-slate-100"
-                }`}
-              >
-                <span>{category}</span>
-                <span className="text-[11px] opacity-75">
-                  ({count})
-                </span>
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={(event) => {
+                    setSelectedCategory(category);
+                    event.currentTarget.scrollIntoView({
+                      behavior: "smooth",
+                      block: "nearest",
+                      inline: "center",
+                    });
+                  }}
+                  className={`inline-flex shrink-0 items-baseline gap-1.5 border-b-2 pb-3 text-xs transition-colors sm:text-sm ${
+                    active
+                      ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
+                      : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-slate-100"
+                  }`}
+                >
+                  <span>{category}</span>
+                  <span className="text-[11px] opacity-75">({count})</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -177,11 +184,11 @@ export function NewsBoard({
           ))}
         </EditorialSlider>
       ) : (
-        <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2 sm:gap-y-11 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">
           {filteredItems.map((item) => (
             <article
               key={item.slug}
-              className="group flex flex-col border-b border-slate-200 pb-8 dark:border-dark-border"
+              className="group flex flex-col border-b border-slate-200 pb-6 sm:pb-8 dark:border-dark-border"
             >
               <Link href={`/news/${item.slug}`} className="group/cover block">
                 <CoverArtwork
@@ -190,12 +197,13 @@ export function NewsBoard({
                   badge={item.category}
                   code={item.isUrgent ? "ALERT" : undefined}
                   theme={item.accentTheme}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   hoverLabel="อ่านรายละเอียด"
                 />
               </Link>
 
-              <div className="mt-5 flex flex-1 flex-col">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+              <div className="mt-4 flex flex-1 flex-col sm:mt-5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 sm:gap-x-2.5 dark:text-slate-400">
                   <span className="font-semibold text-medical-600 dark:text-medical-400">
                     {item.category}
                   </span>
@@ -213,15 +221,15 @@ export function NewsBoard({
                   )}
                 </div>
 
-                <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                <h3 className="mt-2.5 line-clamp-2 text-base font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg lg:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
                   <Link href={`/news/${item.slug}`}>{item.title}</Link>
                 </h3>
 
-                <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-3 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
                   {item.excerpt}
                 </p>
 
-                <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-4 dark:border-dark-border">
+                <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-3.5 sm:mt-6 sm:pt-4 dark:border-dark-border">
                   <button
                     type="button"
                     onClick={() => setPreviewItem(item)}
@@ -253,7 +261,7 @@ export function NewsBoard({
             role="dialog"
             aria-modal="true"
             aria-labelledby="news-preview-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8"
           >
             <div
               aria-hidden="true"
@@ -261,23 +269,23 @@ export function NewsBoard({
               className="animate-backdrop fixed inset-0 bg-navy-950/75"
             />
 
-            <div className="animate-modal-panel relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
-              <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4 sm:px-8 dark:border-dark-border">
-                <span className="text-xs font-semibold text-medical-600 dark:text-medical-400">
+            <div className="animate-modal-panel relative z-10 flex max-h-[90svh] w-full max-w-3xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
+              <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 px-4 py-3.5 sm:px-8 sm:py-4 dark:border-dark-border">
+                <span className="truncate text-xs font-semibold text-medical-600 dark:text-medical-400">
                   Quick Preview · {previewItem.category}
                 </span>
                 <button
                   type="button"
                   onClick={() => setPreviewItem(null)}
                   aria-label="ปิดหน้าต่างพรีวิวข่าว"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-slate-600 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
                 >
                   <span>ปิด</span>
                   <CloseIcon className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-8 sm:py-8">
                 <CoverArtwork
                   src={previewItem.coverImage}
                   alt={previewItem.title}
@@ -288,7 +296,7 @@ export function NewsBoard({
                   sizes="(max-width: 768px) 100vw, 768px"
                 />
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 sm:mt-6 sm:gap-x-3 dark:text-slate-400">
                   <time dateTime={previewItem.publishedAt}>
                     {previewItem.publishedAtLabel}
                   </time>
@@ -298,20 +306,20 @@ export function NewsBoard({
 
                 <h3
                   id="news-preview-title"
-                  className="mt-3 text-2xl font-bold leading-[1.32] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100"
+                  className="mt-2.5 text-xl font-bold leading-[1.34] tracking-tight text-navy-900 sm:mt-3 sm:text-2xl lg:text-3xl dark:text-slate-100"
                 >
                   {previewItem.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+                <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:mt-4 sm:text-base dark:text-slate-300">
                   {previewItem.excerpt}
                 </p>
 
-                <div className="mt-7 border-y border-slate-200 py-5 dark:border-dark-border">
+                <div className="mt-6 border-y border-slate-200 py-4 sm:mt-7 sm:py-5 dark:border-dark-border">
                   <p className="text-sm font-bold text-medical-600 dark:text-medical-400">
                     สรุปประเด็นสำคัญ
                   </p>
-                  <ul className="mt-3.5 space-y-2.5">
+                  <ul className="mt-3 space-y-2 sm:mt-3.5 sm:space-y-2.5">
                     {previewItem.previewHighlights.map((highlight, idx) => (
                       <li
                         key={highlight}
@@ -327,7 +335,7 @@ export function NewsBoard({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-6 py-4 sm:px-8 dark:border-dark-border">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-4 py-3.5 sm:px-8 sm:py-4 dark:border-dark-border">
                 <button
                   type="button"
                   onClick={() => setPreviewItem(null)}
@@ -338,7 +346,7 @@ export function NewsBoard({
                 <Link
                   href={`/news/${previewItem.slug}`}
                   onNavigate={() => setPreviewItem(null)}
-                  className="group inline-flex items-center gap-2 border-b-2 border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                  className="group inline-flex items-center gap-2 border-b-2 border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 sm:text-sm dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                 >
                   <span>เปิดอ่านข่าวฉบับเต็ม</span>
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

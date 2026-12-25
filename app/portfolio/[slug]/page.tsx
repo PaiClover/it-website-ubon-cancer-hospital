@@ -45,7 +45,7 @@ export async function generateMetadata({
 
 function PortfolioDetailSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <div className="space-y-6">
         <div className="h-4 w-56 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
         <div className="h-10 w-3/4 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
@@ -71,7 +71,7 @@ async function PortfolioBreadcrumbTitle({
   if (!project) return null;
 
   return (
-    <span className="line-clamp-1 font-semibold text-medical-600 dark:text-medical-300">
+    <span className="min-w-0 truncate font-semibold text-medical-600 dark:text-medical-300">
       {project.title}
     </span>
   );
@@ -94,11 +94,11 @@ async function PortfolioDetailContent({
     .slice(0, 3);
 
   return (
-    <article className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+    <article className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
       <div className="animate-hero-in">
         {/* ส่วนหัวกรณีศึกษา */}
         <header className="max-w-4xl">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 sm:gap-x-3 sm:text-sm dark:text-slate-400">
             <span className="font-semibold text-medical-600 dark:text-medical-400">
               {project.category}
             </span>
@@ -116,17 +116,17 @@ async function PortfolioDetailContent({
             </time>
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.26] lg:text-5xl lg:leading-[1.24] dark:text-slate-100">
+          <h1 className="mt-3 text-2xl font-bold leading-[1.32] tracking-tight text-navy-900 sm:mt-4 sm:text-4xl sm:leading-[1.26] lg:text-5xl lg:leading-[1.24] dark:text-slate-100">
             {project.title}
           </h1>
 
-          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-base lg:text-lg dark:text-slate-300">
             {project.summary}
           </p>
         </header>
 
         {/* ภาพปกผลงาน */}
-        <div className="mt-8 sm:mt-10">
+        <div className="mt-6 sm:mt-10">
           <CoverArtwork
             src={project.coverImage}
             alt={project.title}
@@ -139,7 +139,7 @@ async function PortfolioDetailContent({
         </div>
 
         {/* สรุปผลลัพธ์สำคัญคั่นด้วยเส้นแนวนอนบาง (รูปแบบเดียวกับหน้าข่าวสาร) */}
-        <section className="mt-10 border-y border-slate-200 py-7 dark:border-dark-border">
+        <section className="mt-8 border-y border-slate-200 py-6 sm:mt-10 sm:py-7 dark:border-dark-border">
           <h2 className="text-sm font-bold text-medical-600 sm:text-base dark:text-medical-400">
             ผลลัพธ์และประโยชน์ที่เกิดขึ้น
           </h2>
@@ -159,7 +159,7 @@ async function PortfolioDetailContent({
         </section>
 
         {/* เนื้อหาผลงานแต่ละย่อหน้าพร้อมรูปภาพแทรกระหว่างย่อหน้า (รูปแบบเดียวกับหน้าข่าวสาร) */}
-        <div className="mt-10">
+        <div className="mt-8 sm:mt-10">
           <ContentRenderer blocks={project.content} />
         </div>
 
@@ -173,7 +173,7 @@ async function PortfolioDetailContent({
         )}
 
         {/* ลิงก์กลับหน้าบอร์ดแสดงผลงาน */}
-        <div className="mt-12 flex items-center justify-end border-t border-slate-200 pt-6 dark:border-dark-border">
+        <div className="mt-10 flex items-center justify-end border-t border-slate-200 pt-6 sm:mt-12 dark:border-dark-border">
           <Link
             href="/portfolio"
             className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
@@ -188,29 +188,29 @@ async function PortfolioDetailContent({
       <ScrollReveal>
         <section
           aria-labelledby="other-projects-heading"
-          className="mt-16 border-t border-slate-200 pt-12 dark:border-dark-border"
+          className="mt-14 border-t border-slate-200 pt-10 sm:mt-16 sm:pt-12 dark:border-dark-border"
         >
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
             <h2
               id="other-projects-heading"
-              className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100"
+              className="text-lg font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100"
             >
               ผลงานอื่นจากงานเทคโนโลยีสารสนเทศ
             </h2>
             <Link
               href="/portfolio"
-              className="group inline-flex items-center gap-1.5 border-b border-navy-900 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
+              className="group inline-flex shrink-0 items-center gap-1.5 border-b border-navy-900 pb-0.5 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
             >
               <span>ดูผลงานทั้งหมด</span>
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 border-t border-slate-200 pt-8 sm:grid-cols-3 dark:border-dark-border">
+          <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 border-t border-slate-200 pt-6 sm:mt-8 sm:grid-cols-2 sm:gap-y-10 sm:pt-8 lg:grid-cols-3 lg:gap-x-8 dark:border-dark-border">
             {otherProjects.map((item) => (
               <article
                 key={item.slug}
-                className="group flex flex-col border-b border-slate-200/80 pb-6 dark:border-dark-border"
+                className="group flex flex-col border-b border-slate-200/80 pb-5 sm:pb-6 dark:border-dark-border"
               >
                 <Link
                   href={`/portfolio/${item.slug}`}
@@ -221,11 +221,12 @@ async function PortfolioDetailContent({
                     alt={item.title}
                     badge={item.category}
                     theme={item.accentTheme}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     hoverLabel="อ่านรายละเอียด"
                   />
                 </Link>
 
-                <div className="mt-4 flex flex-1 flex-col justify-between">
+                <div className="mt-3.5 flex flex-1 flex-col justify-between sm:mt-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
                       <span className="font-semibold text-medical-600 dark:text-medical-400">
@@ -244,7 +245,7 @@ async function PortfolioDetailContent({
                       <Link href={`/portfolio/${item.slug}`}>{item.title}</Link>
                     </h3>
                   </div>
-                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-2.5 text-xs text-slate-500 sm:mt-3 dark:text-slate-400">
                     <time dateTime={item.publishedAt}>
                       {item.publishedAtLabel}
                     </time>
@@ -270,22 +271,22 @@ export default function PortfolioDetailPage({
         <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
           <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
-            className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
+            className="flex items-center gap-1.5 overflow-hidden text-xs text-slate-500 dark:text-slate-400"
           >
             <Link
               href="/"
-              className="hover:text-navy-900 dark:hover:text-white"
+              className="shrink-0 hover:text-navy-900 dark:hover:text-white"
             >
               หน้าแรก
             </Link>
-            <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
             <Link
               href="/portfolio"
-              className="hover:text-navy-900 dark:hover:text-white"
+              className="shrink-0 hover:text-navy-900 dark:hover:text-white"
             >
               ผลงานและนวัตกรรม
             </Link>
-            <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
             <Suspense
               fallback={
                 <span className="inline-block h-3.5 w-40 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
