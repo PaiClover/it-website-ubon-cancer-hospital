@@ -5,25 +5,28 @@ import { getAllManuals } from "@/data/manuals";
 import { getAllNews } from "@/data/news";
 import { getAllPortfolio } from "@/data/portfolio";
 import { getAllPrMedia } from "@/data/pr-media";
+import { getAllServiceForms } from "@/data/service-forms";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ArrowRightIcon, ChevronRightIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "แผนผังเว็บไซต์ (Sitemap)",
   description:
-    "แผนผังโครงสร้างหน้าทั้งหมด ข่าวสาร ผลงาน คู่มือการใช้งาน สื่อประชาสัมพันธ์ และข้อมูลสำคัญของเว็บไซต์งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
+    "แผนผังโครงสร้างหน้าทั้งหมด ข่าวสาร ผลงาน แบบฟอร์มขอใช้บริการ คู่มือการใช้งาน สื่อประชาสัมพันธ์ และข้อมูลสำคัญของเว็บไซต์งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
 };
 
 export default function SitemapPage() {
   const newsItems = getAllNews();
   const portfolioItems = getAllPortfolio();
+  const serviceForms = getAllServiceForms();
   const manuals = getAllManuals();
   const prMediaItems = getAllPrMedia();
   const totalUrls =
     PRIMARY_NAV_ITEMS.length +
-    4 +
+    5 +
     newsItems.length +
     portfolioItems.length +
+    serviceForms.length +
     manuals.length +
     prMediaItems.length;
 
@@ -98,6 +101,24 @@ export default function SitemapPage() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/service-forms"
+                    className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
+                  >
+                    <div>
+                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                        แบบฟอร์มขอใช้บริการระบบสารสนเทศ
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        ยื่นคำขอใช้บริการด้านไอทีออนไลน์สำหรับบุคลากรภายใน
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                      /service-forms
+                    </span>
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/manuals"
@@ -245,7 +266,41 @@ export default function SitemapPage() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delayMs={150}>
+            <ScrollReveal delayMs={140}>
+              <div>
+                <div className="flex items-end justify-between gap-4">
+                  <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
+                    แบบฟอร์มขอใช้บริการระบบสารสนเทศทั้งหมด ({serviceForms.length})
+                  </h2>
+                  <Link
+                    href="/service-forms"
+                    className="border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                  >
+                    ไปหน้าแบบฟอร์มขอใช้บริการ →
+                  </Link>
+                </div>
+
+                <ul className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
+                  {serviceForms.map((form) => (
+                    <li key={form.id} className="py-3.5">
+                      <Link
+                        href={`/service-forms/${form.id}`}
+                        className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
+                      >
+                        <span className="text-sm font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-200 dark:group-hover:text-medical-300">
+                          {form.title}
+                        </span>
+                        <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                          Google Forms
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delayMs={160}>
               <div>
                 <div className="flex items-end justify-between gap-4">
                   <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">

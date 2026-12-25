@@ -7,6 +7,7 @@
  * 3. เลือกไอคอน (icon): "mail" | "workspace" | "wifi" | "nas" | "cloud"
  * 4. วิธีเปลี่ยนรูปภาพประกอบ (แนะนำสัดส่วน 1:1 สี่เหลี่ยมจัตุรัส เช่น .jpg / .png / .webp):
  *    นำไฟล์รูปไปวางใน public/images/service-forms/ แล้วแก้พาธที่ฟิลด์ coverImage ในแต่ละรายการ
+ * 5. เพิ่มหรือแก้ไขแล้ว หน้าแรก หน้า /service-forms หน้าเนื้อหา และระบบค้นหาจะอัปเดตให้อัตโนมัติ
  */
 
 export type ServiceFormIconKey =
@@ -24,6 +25,8 @@ export interface ServiceRequestForm {
   icon: ServiceFormIconKey;
   /** รูปภาพประกอบสี่เหลี่ยมจัตุรัส 1:1 (ใส่หรือไม่ใส่ก็ได้ เช่น "/images/service-forms/ชื่อไฟล์.png") */
   coverImage?: string;
+  /** รายละเอียดเพิ่มเติมสำหรับแสดงในหน้าเนื้อหา (ใส่หรือไม่ใส่ก็ได้) */
+  details?: readonly string[];
   /** คำสำคัญสำหรับช่วยค้นหาข้อมูลในเว็บไซต์ */
   tags: readonly string[];
 }
@@ -85,3 +88,13 @@ export const SERVICE_REQUEST_FORMS: readonly ServiceRequestForm[] = [
     tags: ["Cloud", "Cloud Storage", "สำรองข้อมูล", "พื้นที่เก็บข้อมูลออนไลน์"],
   },
 ] as const;
+
+export function getAllServiceForms(): readonly ServiceRequestForm[] {
+  return SERVICE_REQUEST_FORMS;
+}
+
+export function getServiceFormBySlug(
+  slug: string
+): ServiceRequestForm | undefined {
+  return SERVICE_REQUEST_FORMS.find((item) => item.id === slug);
+}

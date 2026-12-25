@@ -217,13 +217,14 @@ function buildSearchIndex(): readonly SearchDocument[] {
       type: "แบบฟอร์มขอใช้บริการ",
       title: form.title,
       description: form.description,
-      href: "/#home-service-forms",
+      href: `/service-forms/${form.id}`,
       category: "Google Forms",
       keywords: form.tags,
       searchableText: normalizeText(
         [
           form.title,
           form.description,
+          ...(form.details ?? []),
           "แบบฟอร์มขอใช้บริการระบบสารสนเทศ Google Forms ออนไลน์",
           ...form.tags,
         ].join(" ")
@@ -314,6 +315,12 @@ function buildSearchIndex(): readonly SearchDocument[] {
               ? ["ผลงาน", "โครงการ", "นวัตกรรม"]
               : [item.label],
     })),
+    {
+      href: "/service-forms",
+      label: "แบบฟอร์มขอใช้บริการระบบสารสนเทศ",
+      description: "ยื่นคำขอใช้บริการด้านไอทีออนไลน์สำหรับบุคลากรภายใน",
+      keywords: ["แบบฟอร์มขอใช้บริการ", "แบบฟอร์ม", "Google Forms", "ออนไลน์"],
+    },
     {
       href: "/manuals",
       label: "คู่มือการใช้งาน",
