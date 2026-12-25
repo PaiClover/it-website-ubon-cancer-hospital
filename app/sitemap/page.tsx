@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
+import { getAllManuals } from "@/data/manuals";
 import { getAllNews } from "@/data/news";
 import { getAllPortfolio } from "@/data/portfolio";
 import { getAllPrMedia } from "@/data/pr-media";
@@ -10,18 +11,20 @@ import { ArrowRightIcon, ChevronRightIcon } from "@/components/ui/Icons";
 export const metadata: Metadata = {
   title: "แผนผังเว็บไซต์ (Sitemap)",
   description:
-    "แผนผังโครงสร้างหน้าทั้งหมด ข่าวสาร ผลงาน สื่อประชาสัมพันธ์ และข้อมูลสำคัญของเว็บไซต์งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
+    "แผนผังโครงสร้างหน้าทั้งหมด ข่าวสาร ผลงาน คู่มือการใช้งาน สื่อประชาสัมพันธ์ และข้อมูลสำคัญของเว็บไซต์งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
 };
 
 export default function SitemapPage() {
   const newsItems = getAllNews();
   const portfolioItems = getAllPortfolio();
+  const manuals = getAllManuals();
   const prMediaItems = getAllPrMedia();
   const totalUrls =
     PRIMARY_NAV_ITEMS.length +
-    3 +
+    4 +
     newsItems.length +
     portfolioItems.length +
+    manuals.length +
     prMediaItems.length;
 
   return (
@@ -95,6 +98,24 @@ export default function SitemapPage() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/manuals"
+                    className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
+                  >
+                    <div>
+                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                        คู่มือการใช้งาน
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        คู่มือติดตั้ง ตั้งค่า และแก้ไขปัญหาโปรแกรมและอุปกรณ์ (PDF)
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                      /manuals
+                    </span>
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/pr-media"
@@ -224,7 +245,41 @@ export default function SitemapPage() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delayMs={160}>
+            <ScrollReveal delayMs={150}>
+              <div>
+                <div className="flex items-end justify-between gap-4">
+                  <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
+                    คู่มือการใช้งานทั้งหมด ({manuals.length})
+                  </h2>
+                  <Link
+                    href="/manuals"
+                    className="border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                  >
+                    ไปหน้าคู่มือการใช้งาน →
+                  </Link>
+                </div>
+
+                <ul className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
+                  {manuals.map((manual) => (
+                    <li key={manual.id} className="py-3.5">
+                      <Link
+                        href={`/manuals/${manual.id}`}
+                        className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
+                      >
+                        <span className="text-sm font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-200 dark:group-hover:text-medical-300">
+                          {manual.title}
+                        </span>
+                        <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                          {manual.publishedAtLabel}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delayMs={180}>
               <div>
                 <div className="flex items-end justify-between gap-4">
                   <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">

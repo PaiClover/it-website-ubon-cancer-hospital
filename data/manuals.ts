@@ -7,7 +7,7 @@ import type { PublicDocument } from "@/data/documents";
  * 1. นำไฟล์ .pdf จริงไปวางในโฟลเดอร์ public/manuals/ แล้วแก้ค่า fileUrl ในรายการด้านล่าง
  * 2. วิธีเปลี่ยนรูปภาพประกอบคู่มือ (แนะนำสัดส่วน 1:1 สี่เหลี่ยมจัตุรัส เช่น .jpg / .png / .webp):
  *    นำไฟล์รูปไปวางใน public/images/manuals/ แล้วแก้พาธที่ฟิลด์ coverImage ในแต่ละรายการ
- * 3. อัปเดต publishedAtLabel ตามเอกสารจริงได้ทันที
+ * 3. อัปเดต publishedAtLabel ตามเอกสารจริงได้ทันที หน้าแรก หน้า /manuals หน้าเนื้อหา และระบบค้นหาจะอัปเดตให้อัตโนมัติ
  */
 
 export const USER_MANUALS: readonly PublicDocument[] = [
@@ -63,3 +63,13 @@ export const USER_MANUALS: readonly PublicDocument[] = [
     tags: ["AYA", "ตั้งค่าเครื่องพิมพ์", "Printer", "คู่มือการใช้งาน", "PDF"],
   },
 ] as const;
+
+export function getAllManuals(): readonly PublicDocument[] {
+  return [...USER_MANUALS].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
+}
+
+export function getManualBySlug(slug: string): PublicDocument | undefined {
+  return USER_MANUALS.find((item) => item.id === slug);
+}

@@ -28,6 +28,8 @@ export interface PublicDocument {
   publishedAt: string;
   /** วันที่เผยแพร่ภาษาไทยสำหรับแสดงผล */
   publishedAtLabel: string;
+  /** รายละเอียดเพิ่มเติมสำหรับแสดงในหน้าเนื้อหา (ใส่หรือไม่ใส่ก็ได้) */
+  details?: readonly string[];
   /** คำสำคัญสำหรับช่วยค้นหาข้อมูลในเว็บไซต์ */
   tags: readonly string[];
 }

@@ -238,7 +238,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
       type: "คู่มือการใช้งาน",
       title: manual.title,
       description: manual.description,
-      href: "/#home-manuals",
+      href: `/manuals/${manual.id}`,
       category: "เอกสาร PDF",
       meta: manual.publishedAtLabel,
       keywords: manual.tags,
@@ -246,6 +246,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
         [
           manual.title,
           manual.description,
+          ...(manual.details ?? []),
           manual.category,
           "คู่มือการใช้งาน PDF ตั้งค่า ติดตั้ง",
           ...manual.tags,
@@ -313,6 +314,12 @@ function buildSearchIndex(): readonly SearchDocument[] {
               ? ["ผลงาน", "โครงการ", "นวัตกรรม"]
               : [item.label],
     })),
+    {
+      href: "/manuals",
+      label: "คู่มือการใช้งาน",
+      description: "คู่มือติดตั้ง ตั้งค่า และแก้ไขปัญหาโปรแกรมและอุปกรณ์ (PDF)",
+      keywords: ["คู่มือการใช้งาน", "คู่มือ", "PDF", "ติดตั้ง", "ตั้งค่า"],
+    },
     {
       href: "/pr-media",
       label: "สื่อประชาสัมพันธ์",
