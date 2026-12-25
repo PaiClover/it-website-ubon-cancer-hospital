@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
 import { getAllNews } from "@/data/news";
 import { getAllPortfolio } from "@/data/portfolio";
+import { getAllPrMedia } from "@/data/pr-media";
 import { SITE_CONFIG } from "@/data/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.baseUrl.replace(/\/+$/, "");
   const newsItems = getAllNews();
   const portfolioItems = getAllPortfolio();
+  const prMediaItems = getAllPrMedia();
   const latestNewsDate = newsItems[0]?.publishedAt ?? "2026-12-09";
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -37,6 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: latestNewsDate,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/pr-media`,
+      lastModified: prMediaItems[0]?.publishedAt ?? latestNewsDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/contact`,
@@ -72,5 +80,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...newsRoutes, ...portfolioRoutes];
+  const prMediaRoutes: MetadataRoute.Sitemap = prMediaItems.map((item) => ({
+    url: `${baseUrl}/pr-media/${item.id}`,
+    lastModified: item.publishedAt,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...newsRoutes, ...portfolioRoutes, ...prMediaRoutes];
 }

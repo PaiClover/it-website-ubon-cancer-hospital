@@ -5,7 +5,7 @@
  * 1. นำไฟล์รูปภาพจริงไปวางในโฟลเดอร์ public/images/pr-media/
  *    เช่น public/images/pr-media/poster-01.jpg
  * 2. แก้ไขค่า imageUrl, title, description, category และ publishedAtLabel ในรายการด้านล่าง
- * 3. เพิ่มหรือลบรายการได้ทันที หน้าแรกจะอัปเดตสไลเดอร์และหน้าต่างพรีวิวให้อัตโนมัติ
+ * 3. เพิ่มหรือลบรายการได้ทันที หน้าแรก หน้า /pr-media หน้าเนื้อหา และระบบค้นหาจะอัปเดตให้อัตโนมัติ
  */
 
 export type PrMediaCategory =
@@ -13,6 +13,13 @@ export type PrMediaCategory =
   | "มาตรฐานและนโยบาย"
   | "ประชาสัมพันธ์บริการ"
   | "เกร็ดความรู้ไอที";
+
+export const PR_MEDIA_CATEGORIES: readonly PrMediaCategory[] = [
+  "ความปลอดภัยไซเบอร์",
+  "มาตรฐานและนโยบาย",
+  "ประชาสัมพันธ์บริการ",
+  "เกร็ดความรู้ไอที",
+] as const;
 
 export interface PrMediaItem {
   id: string;
@@ -23,6 +30,8 @@ export interface PrMediaItem {
   imageUrl: string;
   publishedAt: string;
   publishedAtLabel: string;
+  /** รายละเอียดเพิ่มเติมสำหรับแสดงในหน้าเนื้อหาสื่อประชาสัมพันธ์ (ใส่หรือไม่ใส่ก็ได้) */
+  details?: readonly string[];
 }
 
 export const PR_MEDIA_ITEMS: readonly PrMediaItem[] = [
@@ -122,4 +131,8 @@ export function getAllPrMedia(): readonly PrMediaItem[] {
   return [...PR_MEDIA_ITEMS].sort((a, b) =>
     b.publishedAt.localeCompare(a.publishedAt)
   );
+}
+
+export function getPrMediaBySlug(slug: string): PrMediaItem | undefined {
+  return PR_MEDIA_ITEMS.find((item) => item.id === slug);
 }

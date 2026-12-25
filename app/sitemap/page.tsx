@@ -3,20 +3,26 @@ import Link from "next/link";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { getAllNews } from "@/data/news";
 import { getAllPortfolio } from "@/data/portfolio";
+import { getAllPrMedia } from "@/data/pr-media";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ArrowRightIcon, ChevronRightIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "แผนผังเว็บไซต์ (Sitemap)",
   description:
-    "แผนผังโครงสร้างหน้าทั้งหมด ข่าวสาร บอร์ดแสดงผลงาน และข้อมูลสำคัญของเว็บไซต์งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
+    "แผนผังโครงสร้างหน้าทั้งหมด ข่าวสาร ผลงาน สื่อประชาสัมพันธ์ และข้อมูลสำคัญของเว็บไซต์งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
 };
 
 export default function SitemapPage() {
   const newsItems = getAllNews();
   const portfolioItems = getAllPortfolio();
+  const prMediaItems = getAllPrMedia();
   const totalUrls =
-    PRIMARY_NAV_ITEMS.length + 2 + newsItems.length + portfolioItems.length;
+    PRIMARY_NAV_ITEMS.length +
+    3 +
+    newsItems.length +
+    portfolioItems.length +
+    prMediaItems.length;
 
   return (
     <div className="flex flex-col">
@@ -89,6 +95,24 @@ export default function SitemapPage() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/pr-media"
+                    className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
+                  >
+                    <div>
+                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                        สื่อประชาสัมพันธ์
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        โปสเตอร์ อินโฟกราฟิก และสื่อความรู้ด้านเทคโนโลยีสารสนเทศ
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                      /pr-media
+                    </span>
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/search"
@@ -192,6 +216,40 @@ export default function SitemapPage() {
                         </span>
                         <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                           {project.publishedAtLabel}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delayMs={160}>
+              <div>
+                <div className="flex items-end justify-between gap-4">
+                  <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
+                    สื่อประชาสัมพันธ์ทั้งหมด ({prMediaItems.length})
+                  </h2>
+                  <Link
+                    href="/pr-media"
+                    className="border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                  >
+                    ไปหน้าสื่อประชาสัมพันธ์ →
+                  </Link>
+                </div>
+
+                <ul className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
+                  {prMediaItems.map((media) => (
+                    <li key={media.id} className="py-3.5">
+                      <Link
+                        href={`/pr-media/${media.id}`}
+                        className="group flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
+                      >
+                        <span className="text-sm font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-200 dark:group-hover:text-medical-300">
+                          {media.title}
+                        </span>
+                        <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                          {media.publishedAtLabel}
                         </span>
                       </Link>
                     </li>

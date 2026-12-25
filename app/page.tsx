@@ -232,18 +232,18 @@ export default function HomePage() {
               </p>
             </div>
 
-            <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-              ทั้งหมด{" "}
-              <span className="text-base font-bold text-medical-600 dark:text-medical-300">
-                {prMediaItems.length}
-              </span>{" "}
-              รายการ
-            </p>
+            <Link
+              href="/pr-media"
+              className="group inline-flex items-center gap-2 self-start border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:self-auto dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
+            >
+              <span>ดูสื่อประชาสัมพันธ์ทั้งหมด</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
           </div>
         </ScrollReveal>
 
         <ScrollReveal delayMs={80}>
-          <PrMediaBoard items={prMediaItems} />
+          <PrMediaBoard items={prMediaItems} layout="slider" />
         </ScrollReveal>
       </section>
     </div>

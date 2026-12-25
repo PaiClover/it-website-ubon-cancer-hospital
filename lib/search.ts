@@ -261,7 +261,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
       type: "สื่อประชาสัมพันธ์",
       title: media.title,
       description: media.description,
-      href: "/#home-pr-media",
+      href: `/pr-media/${media.id}`,
       category: media.category,
       meta: media.publishedAtLabel,
       keywords: [],
@@ -269,6 +269,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
         [
           media.title,
           media.description,
+          ...(media.details ?? []),
           media.category,
           media.publishedAtLabel,
           "สื่อประชาสัมพันธ์ โปสเตอร์ อินโฟกราฟิก รูปภาพ",
@@ -312,6 +313,12 @@ function buildSearchIndex(): readonly SearchDocument[] {
               ? ["ผลงาน", "โครงการ", "นวัตกรรม"]
               : [item.label],
     })),
+    {
+      href: "/pr-media",
+      label: "สื่อประชาสัมพันธ์",
+      description: "โปสเตอร์ อินโฟกราฟิก และสื่อความรู้ด้านเทคโนโลยีสารสนเทศ",
+      keywords: ["สื่อประชาสัมพันธ์", "โปสเตอร์", "อินโฟกราฟิก", "SLA", "PDPA"],
+    },
     {
       href: "/sitemap",
       label: "แผนผังเว็บไซต์ (Sitemap)",
