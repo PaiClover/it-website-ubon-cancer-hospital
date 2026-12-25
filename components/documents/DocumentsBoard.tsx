@@ -10,6 +10,7 @@ import {
   type DocumentCategory,
   type PublicDocument,
 } from "@/data/documents";
+import { CategoryFilterTabs } from "@/components/ui/CategoryFilterTabs";
 import { EditorialSlider } from "@/components/ui/EditorialSlider";
 import {
   ArrowRightIcon,
@@ -79,6 +80,8 @@ export function DocumentsBoard({
       ? items
       : items.filter((item) => item.category === selectedCategory);
 
+  const hasCoverImages = filteredItems.some((item) => Boolean(item.coverImage));
+
   const previewFormat = previewDoc
     ? getDocumentFormatInfo(previewDoc.fileUrl)
     : null;
@@ -96,6 +99,7 @@ export function DocumentsBoard({
     const detailHref = detailBasePath
       ? `${detailBasePath}/${doc.id}`
       : undefined;
+    const compactMobile = isSlider || hasCoverImages;
 
     return (
       <article
@@ -104,12 +108,8 @@ export function DocumentsBoard({
           isSlider ? "h-full" : ""
         } ${
           doc.coverImage
-            ? `border-b border-slate-200 dark:border-dark-border ${
-                isSlider ? "pb-5 sm:pb-8" : "pb-8"
-              }`
-            : `border-y border-slate-200 dark:border-dark-border ${
-                isSlider ? "py-4 sm:py-6" : "py-6"
-              }`
+            ? "border-b border-slate-200 pb-5 sm:pb-7 lg:pb-8 dark:border-dark-border"
+            : "border-y border-slate-200 py-5 sm:py-6 dark:border-dark-border"
         }`}
       >
         <div>
@@ -128,18 +128,16 @@ export function DocumentsBoard({
                   : undefined
               }
               aria-label={`เปิดดูเอกสาร ${doc.title}`}
-              className={`group/media relative block aspect-square w-full cursor-pointer overflow-hidden bg-slate-50 dark:bg-dark-surface ${
-                isSlider ? "mb-3 sm:mb-5" : "mb-5"
-              }`}
+              className="group/media relative mb-3 block aspect-square w-full cursor-pointer overflow-hidden bg-slate-50 sm:mb-4 lg:mb-5 dark:bg-dark-surface"
             >
               <Image
                 src={doc.coverImage}
                 alt={doc.title}
                 fill
                 sizes={
-                  isSlider
-                    ? "(max-width: 1024px) 50vw, 33vw"
-                    : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  compactMobile
+                    ? "(max-width: 768px) 50vw, 33vw"
+                    : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 }
                 unoptimized={isCoverSvg}
                 className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
@@ -167,9 +165,9 @@ export function DocumentsBoard({
 
           <div
             className={`flex flex-wrap items-center gap-y-0.5 text-slate-500 dark:text-slate-400 ${
-              isSlider
-                ? "mt-2.5 gap-x-1.5 text-[11px] sm:mt-4 sm:gap-x-2 sm:text-xs"
-                : "mt-4 gap-x-2 text-xs"
+              compactMobile
+                ? "mt-2 gap-x-1.5 text-[11px] sm:mt-3.5 sm:gap-x-2 sm:text-xs"
+                : "mt-3 gap-x-2 text-xs sm:mt-4"
             }`}
           >
             <span className="font-semibold text-medical-600 dark:text-medical-400">
@@ -181,9 +179,9 @@ export function DocumentsBoard({
 
           <h3
             className={`line-clamp-2 font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300 ${
-              isSlider
-                ? "mt-1.5 text-sm sm:mt-2.5 sm:text-lg"
-                : "mt-3 text-lg sm:text-xl"
+              compactMobile
+                ? "mt-1.5 text-sm sm:mt-2.5 sm:text-base lg:text-lg"
+                : "mt-2.5 text-base sm:mt-3 sm:text-lg lg:text-xl"
             }`}
           >
             {detailHref ? (
@@ -195,9 +193,9 @@ export function DocumentsBoard({
 
           <p
             className={`leading-relaxed text-slate-600 dark:text-slate-300 ${
-              isSlider
-                ? "mt-1.5 line-clamp-2 text-xs sm:mt-2.5 sm:line-clamp-3 sm:text-sm"
-                : "mt-3 line-clamp-3 text-sm"
+              compactMobile
+                ? "mt-1.5 line-clamp-2 text-xs sm:mt-2 sm:line-clamp-3 sm:text-sm"
+                : "mt-2 line-clamp-2 text-xs sm:mt-3 sm:line-clamp-3 sm:text-sm"
             }`}
           >
             {doc.description}
@@ -207,12 +205,12 @@ export function DocumentsBoard({
         <div
           className={`flex flex-wrap items-center border-t border-slate-200/80 dark:border-dark-border ${
             detailHref
-              ? isSlider
-                ? "mt-4 justify-between gap-x-2 gap-y-1.5 pt-3 sm:mt-6 sm:gap-4 sm:pt-4"
-                : "mt-6 justify-between gap-4 pt-4"
-              : isSlider
-                ? "mt-4 gap-x-3 gap-y-2 pt-3 sm:mt-6 sm:gap-x-5 sm:pt-4"
-                : "mt-6 gap-x-5 gap-y-2 pt-4"
+              ? compactMobile
+                ? "mt-3.5 justify-between gap-x-2 gap-y-1.5 pt-3 sm:mt-5 sm:gap-4 sm:pt-4"
+                : "mt-5 justify-between gap-4 pt-3.5 sm:mt-6 sm:pt-4"
+              : compactMobile
+                ? "mt-3.5 gap-x-3 gap-y-2 pt-3 sm:mt-5 sm:gap-x-5 sm:pt-4"
+                : "mt-5 gap-x-5 gap-y-2 pt-3.5 sm:mt-6 sm:pt-4"
           }`}
         >
           {canPreview && (
@@ -224,14 +222,14 @@ export function DocumentsBoard({
                   ? "text-slate-600 underline-offset-4 hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
                   : "border-b border-medical-600 pb-0.5 font-bold text-medical-600 hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
               } ${
-                isSlider
+                compactMobile
                   ? "gap-1 text-[11px] sm:gap-1.5 sm:text-xs"
                   : "gap-1.5 text-xs"
               }`}
             >
-              <EyeIcon className="h-3.5 w-3.5" />
+              <EyeIcon className="h-3.5 w-3.5 shrink-0" />
               <span>
-                {isSlider ? (
+                {compactMobile ? (
                   <>
                     เปิดดู<span className="hidden sm:inline">เอกสาร</span>
                   </>
@@ -246,13 +244,13 @@ export function DocumentsBoard({
             <Link
               href={detailHref}
               className={`inline-flex items-center font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300 ${
-                isSlider
+                compactMobile
                   ? "gap-1 text-[11px] sm:gap-1.5 sm:text-xs"
                   : "gap-1.5 text-xs"
               }`}
             >
               <span>
-                {isSlider ? (
+                {compactMobile ? (
                   <>
                     ดู<span className="hidden sm:inline">รายละเอียด</span>
                   </>
@@ -260,7 +258,7 @@ export function DocumentsBoard({
                   "ดูรายละเอียด"
                 )}
               </span>
-              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           ) : (
             <>
@@ -291,39 +289,23 @@ export function DocumentsBoard({
 
   return (
     <div>
-      {/* แถบตัวกรองหมวดหมู่เอกสารแบบเส้นคั่นแนวนอน */}
+      {/* แถบตัวกรองหมวดหมู่เอกสารแบบเส้นคั่นแนวนอน พร้อมลูกศรเลื่อนซ้าย-ขวาและลากเมาส์ */}
       {showFilters && availableCategories.length > 1 && (
-        <div
-          role="tablist"
-          aria-label="กรองเอกสารเผยแพร่ตามหมวดหมู่"
-          className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200 dark:border-dark-border"
-        >
-          {(["ทั้งหมด", ...availableCategories] as const).map((category) => {
-            const count =
-              category === "ทั้งหมด"
-                ? items.length
-                : items.filter((item) => item.category === category).length;
-            const active = selectedCategory === category;
-
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedCategory(category)}
-                className={`relative -mb-px inline-flex items-baseline gap-1.5 border-b-2 pb-3 text-sm transition-colors ${
-                  active
-                    ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
-                    : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-slate-100"
-                }`}
-              >
-                <span>{category}</span>
-                <span className="text-[11px] opacity-75">({count})</span>
-              </button>
-            );
-          })}
-        </div>
+        <CategoryFilterTabs
+          ariaLabel="กรองเอกสารเผยแพร่ตามหมวดหมู่"
+          selected={selectedCategory}
+          onSelect={setSelectedCategory}
+          options={(["ทั้งหมด", ...availableCategories] as const).map(
+            (category) => ({
+              value: category,
+              label: category,
+              count:
+                category === "ทั้งหมด"
+                  ? items.length
+                  : items.filter((item) => item.category === category).length,
+            })
+          )}
+        />
       )}
 
       {/* รายการเอกสารแบบสไลเดอร์หรือแบบตารางคอลัมน์ */}
@@ -336,7 +318,13 @@ export function DocumentsBoard({
           {filteredItems.map((doc, index) => renderCard(doc, index, true))}
         </EditorialSlider>
       ) : (
-        <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={
+            hasCoverImages
+              ? "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-11 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:gap-x-10 lg:gap-y-14"
+              : "grid grid-cols-1 gap-x-7 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12"
+          }
+        >
           {filteredItems.map((doc, index) => renderCard(doc, index, false))}
         </div>
       )}
@@ -358,38 +346,42 @@ export function DocumentsBoard({
               className="animate-backdrop fixed inset-0 bg-navy-950/80"
             />
 
-            <div className="animate-modal-panel relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
+            <div className="animate-modal-panel relative z-10 flex max-h-[90svh] w-full max-w-5xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
               {/* ส่วนหัวหน้าต่างพรีวิว */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-dark-border">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 dark:border-dark-border">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-medical-600 dark:text-medical-400">
+                  <p className="truncate text-[11px] font-semibold text-medical-600 sm:text-xs dark:text-medical-400">
                     {previewFormat.label} · {previewDoc.category} ·{" "}
                     {previewDoc.publishedAtLabel}
                   </p>
                   <h3
                     id="document-preview-title"
-                    className="mt-1 truncate text-sm font-bold text-navy-900 sm:text-base dark:text-slate-100"
+                    className="mt-0.5 truncate text-sm font-bold text-navy-900 sm:mt-1 sm:text-base dark:text-slate-100"
                   >
                     {previewDoc.title}
                   </h3>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-4 text-xs">
+                <div className="flex shrink-0 items-center gap-3.5 text-xs sm:gap-4">
                   <a
                     href={previewDoc.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="เปิดแท็บใหม่"
+                    title="เปิดแท็บใหม่"
                     className="inline-flex items-center gap-1 font-medium text-slate-600 transition-colors hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
                   >
-                    <ExternalLinkIcon className="h-3.5 w-3.5" />
+                    <ExternalLinkIcon className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                     <span className="hidden sm:inline">เปิดแท็บใหม่</span>
                   </a>
                   <a
                     href={previewDoc.fileUrl}
                     download
+                    aria-label="ดาวน์โหลดเอกสาร"
+                    title="ดาวน์โหลดเอกสาร"
                     className="inline-flex items-center gap-1 border-b border-medical-600 pb-0.5 font-bold text-medical-600 transition-colors hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:text-white"
                   >
-                    <DownloadIcon className="h-3.5 w-3.5" />
+                    <DownloadIcon className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                     <span className="hidden sm:inline">ดาวน์โหลด</span>
                   </a>
                   <button
@@ -404,9 +396,9 @@ export function DocumentsBoard({
               </div>
 
               {/* พื้นที่แสดงเนื้อหาเอกสาร (.pdf / รูปภาพ / .txt) */}
-              <div className="relative flex-1 bg-slate-100 dark:bg-black">
+              <div className="relative min-h-0 flex-1 bg-slate-100 dark:bg-black">
                 {previewFormat.previewMode === "image" ? (
-                  <div className="relative h-[68vh] min-h-[340px] w-full p-4">
+                  <div className="relative h-[62svh] min-h-[300px] w-full p-4 sm:h-[68svh]">
                     <Image
                       src={previewDoc.fileUrl}
                       alt={previewDoc.title}
@@ -425,14 +417,14 @@ export function DocumentsBoard({
                         : previewDoc.fileUrl
                     }
                     title={previewDoc.title}
-                    className="h-[68vh] min-h-[380px] w-full border-0 bg-white dark:bg-navy-950"
+                    className="h-[62svh] min-h-[320px] w-full border-0 bg-white sm:h-[68svh] sm:min-h-[380px] dark:bg-navy-950"
                   />
                 )}
               </div>
 
               {/* แถบด้านล่างของหน้าต่างพรีวิว */}
               <div
-                className={`flex flex-wrap items-center gap-4 border-t border-slate-200 px-5 py-3.5 sm:px-6 dark:border-dark-border ${
+                className={`flex shrink-0 flex-wrap items-center gap-4 border-t border-slate-200 px-4 py-3.5 sm:px-6 dark:border-dark-border ${
                   detailBasePath ? "justify-between" : "justify-end"
                 }`}
               >

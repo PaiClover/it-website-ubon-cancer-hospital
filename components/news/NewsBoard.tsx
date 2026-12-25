@@ -9,6 +9,7 @@ import {
   type NewsItem,
 } from "@/data/news";
 import { CoverArtwork } from "@/components/ui/CoverArtwork";
+import { CategoryFilterTabs } from "@/components/ui/CategoryFilterTabs";
 import { EditorialSlider } from "@/components/ui/EditorialSlider";
 import {
   ArrowRightIcon,
@@ -63,48 +64,23 @@ export function NewsBoard({
 
   return (
     <div>
-      {/* แถบตัวกรองหมวดหมู่ข่าวแบบเส้นคั่นแนวนอน เลื่อนแนวนอนได้บนมือถือและเรียงเต็มบนจอใหญ่ */}
+      {/* แถบตัวกรองหมวดหมู่ข่าวแบบเส้นคั่นแนวนอน พร้อมลูกศรเลื่อนซ้าย-ขวาและลากเมาส์ */}
       {showFilters && (
-        <div className="mb-8 border-b border-slate-200 sm:mb-10 dark:border-dark-border">
-          <div
-            role="tablist"
-            aria-label="กรองข่าวตามหมวดหมู่"
-            className="no-scrollbar flex items-center gap-x-5 overflow-x-auto whitespace-nowrap sm:flex-wrap sm:gap-x-6 sm:gap-y-2 sm:overflow-visible"
-          >
-            {(["ทั้งหมด", ...NEWS_CATEGORIES] as const).map((category) => {
-              const count =
+        <CategoryFilterTabs
+          ariaLabel="กรองข่าวตามหมวดหมู่"
+          selected={selectedCategory}
+          onSelect={setSelectedCategory}
+          options={(["ทั้งหมด", ...NEWS_CATEGORIES] as const).map(
+            (category) => ({
+              value: category,
+              label: category,
+              count:
                 category === "ทั้งหมด"
                   ? items.length
-                  : items.filter((item) => item.category === category).length;
-              const active = selectedCategory === category;
-
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={(event) => {
-                    setSelectedCategory(category);
-                    event.currentTarget.scrollIntoView({
-                      behavior: "smooth",
-                      block: "nearest",
-                      inline: "center",
-                    });
-                  }}
-                  className={`inline-flex shrink-0 items-baseline gap-1.5 border-b-2 pb-3 text-xs transition-colors sm:text-sm ${
-                    active
-                      ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
-                      : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-slate-100"
-                  }`}
-                >
-                  <span>{category}</span>
-                  <span className="text-[11px] opacity-75">({count})</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  : items.filter((item) => item.category === category).length,
+            })
+          )}
+        />
       )}
 
       {/* รายการข่าวสารสไตล์คอลัมน์นิตยสาร (ไร้การ์ด ไร้เงา แบ่งด้วยพื้นที่ว่างและเส้นคั่นบาง) */}

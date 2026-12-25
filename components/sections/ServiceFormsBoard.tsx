@@ -79,12 +79,8 @@ export function ServiceFormsBoard({
           isSlider ? "h-full" : ""
         } ${
           form.coverImage
-            ? `border-b border-slate-200 dark:border-dark-border ${
-                isSlider ? "pb-5 sm:pb-8" : "pb-8"
-              }`
-            : `border-y border-slate-200 dark:border-dark-border ${
-                isSlider ? "py-4 sm:py-6" : "py-6"
-              }`
+            ? "border-b border-slate-200 pb-5 sm:pb-7 lg:pb-8 dark:border-dark-border"
+            : "border-y border-slate-200 py-5 sm:py-6 dark:border-dark-border"
         }`}
       >
         <div>
@@ -95,19 +91,13 @@ export function ServiceFormsBoard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`เปิดแบบฟอร์มขอใช้บริการ ${form.title} (เปิดในแท็บใหม่)`}
-              className={`group/media relative block aspect-square w-full overflow-hidden bg-slate-50 dark:bg-dark-surface ${
-                isSlider ? "mb-3 sm:mb-5" : "mb-5"
-              }`}
+              className="group/media relative mb-3 block aspect-square w-full overflow-hidden bg-slate-50 sm:mb-4 lg:mb-5 dark:bg-dark-surface"
             >
               <Image
                 src={form.coverImage}
                 alt={form.title}
                 fill
-                sizes={
-                  isSlider
-                    ? "(max-width: 1024px) 50vw, 33vw"
-                    : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                }
+                sizes="(max-width: 768px) 50vw, 33vw"
                 unoptimized={isCoverSvg}
                 className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
               />
@@ -124,7 +114,7 @@ export function ServiceFormsBoard({
           )}
 
           {/* ลำดับและไอคอนไร้กรอบ */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-x-3">
             <span className="text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -137,75 +127,37 @@ export function ServiceFormsBoard({
           </div>
 
           {/* ชื่อบริการและคำอธิบาย */}
-          <h3
-            className={`line-clamp-2 font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300 ${
-              isSlider
-                ? "mt-2.5 text-sm sm:mt-4 sm:text-lg"
-                : "mt-4 text-lg sm:text-xl"
-            }`}
-          >
+          <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-base lg:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
             <Link href={detailHref}>{form.title}</Link>
           </h3>
 
-          <p
-            className={`leading-relaxed text-slate-600 dark:text-slate-300 ${
-              isSlider
-                ? "mt-1.5 line-clamp-2 text-xs sm:mt-2.5 sm:line-clamp-3 sm:text-sm"
-                : "mt-3 line-clamp-3 text-sm"
-            }`}
-          >
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 sm:mt-2 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
             {form.description}
           </p>
         </div>
 
         {/* แถบลิงก์กรอกแบบฟอร์มและดูรายละเอียดด้านล่าง */}
-        <div
-          className={`flex flex-wrap items-center justify-between border-t border-slate-200/80 dark:border-dark-border ${
-            isSlider
-              ? "mt-4 gap-x-2 gap-y-1.5 pt-3 sm:mt-6 sm:gap-4 sm:pt-4"
-              : "mt-6 gap-4 pt-4"
-          }`}
-        >
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-t border-slate-200/80 pt-3 sm:mt-5 sm:gap-4 sm:pt-4 dark:border-dark-border">
           <a
             href={form.formUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300 ${
-              isSlider
-                ? "gap-1 text-[11px] sm:gap-1.5 sm:text-xs"
-                : "gap-1.5 text-xs"
-            }`}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-xs dark:text-slate-300 dark:hover:text-medical-300"
           >
-            <ExternalLinkIcon className="h-3.5 w-3.5" />
+            <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
             <span>
-              {isSlider ? (
-                <>
-                  กรอก<span className="hidden sm:inline">แบบฟอร์ม</span>
-                </>
-              ) : (
-                "กรอกแบบฟอร์ม"
-              )}
+              กรอก<span className="hidden sm:inline">แบบฟอร์ม</span>
             </span>
           </a>
 
           <Link
             href={detailHref}
-            className={`inline-flex items-center font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300 ${
-              isSlider
-                ? "gap-1 text-[11px] sm:gap-1.5 sm:text-xs"
-                : "gap-1.5 text-xs"
-            }`}
+            className="inline-flex items-center gap-1 text-[11px] font-bold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:text-slate-100 dark:hover:text-medical-300"
           >
             <span>
-              {isSlider ? (
-                <>
-                  ดู<span className="hidden sm:inline">รายละเอียด</span>
-                </>
-              ) : (
-                "ดูรายละเอียด"
-              )}
+              ดู<span className="hidden sm:inline">รายละเอียด</span>
             </span>
-            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
       </article>
@@ -221,7 +173,7 @@ export function ServiceFormsBoard({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-11 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:gap-x-10 lg:gap-y-14">
       {items.map((form, index) => renderCard(form, index, false))}
     </div>
   );
