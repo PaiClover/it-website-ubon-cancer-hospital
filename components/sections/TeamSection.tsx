@@ -31,7 +31,7 @@ function MemberAvatar({
         type="button"
         onClick={onPreview}
         aria-label={`คลิกเพื่อดูรูปภาพของ ${member.name}`}
-        className={`group/media relative block cursor-zoom-in overflow-hidden bg-slate-100 dark:bg-dark-elevated ${frameClass}`}
+        className={`group/media relative isolate block cursor-zoom-in overflow-hidden rounded-lg bg-slate-100 sm:rounded-xl dark:bg-dark-elevated ${frameClass}`}
       >
         <Image
           src={member.photo}
@@ -61,7 +61,7 @@ function MemberAvatar({
   return (
     <div
       aria-label={`กรอบรอใส่รูปถ่ายของ ${member.name}`}
-      className={`relative flex items-center justify-center overflow-hidden ${frameClass} ${
+      className={`relative flex items-center justify-center overflow-hidden rounded-lg sm:rounded-xl ${frameClass} ${
         isHead
           ? "bg-navy-900 text-medical-300"
           : "bg-slate-100 text-slate-400 dark:bg-dark-elevated dark:text-slate-400"
@@ -166,7 +166,7 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
               <h3 className="mt-2 text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
                 {head.name}
               </h3>
-              <p className="mt-2 text-pretty text-base font-medium text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-pretty text-base font-normal text-slate-600 sm:text-lg dark:text-slate-300">
                 {head.position}
               </p>
             </div>
@@ -187,10 +187,10 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
               />
 
               <div className="mt-3.5 text-center">
-                <h3 className="text-balance text-sm font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-100 dark:group-hover:text-medical-300">
+                <h3 className="text-balance text-[15px] font-semibold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-100 dark:group-hover:text-medical-300">
                   {member.name}
                 </h3>
-                <p className="mt-1 text-pretty text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+                <p className="mt-1 text-pretty text-xs font-normal leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
                   {member.position}
                 </p>
               </div>

@@ -54,7 +54,7 @@ function PrMediaDetailSkeleton() {
           <div className="h-5 w-3/4 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
         </div>
         <div className="lg:col-span-7">
-          <div className="mx-auto aspect-[210/297] w-full max-w-lg animate-pulse bg-slate-200 lg:max-w-xl dark:bg-dark-elevated" />
+          <div className="mx-auto aspect-[210/297] w-full max-w-lg animate-pulse rounded-lg bg-slate-200 sm:rounded-xl lg:max-w-xl dark:bg-dark-elevated" />
         </div>
       </div>
     </div>
@@ -187,16 +187,19 @@ async function PrMediaDetailContent({
                 >
                   <Link
                     href={`/pr-media/${item.id}`}
-                    className="group/media relative block aspect-[210/297] w-full overflow-hidden bg-slate-50 dark:bg-dark-surface"
+                    className="group/media relative isolate block aspect-[210/297] w-full overflow-hidden rounded-lg bg-slate-50 sm:rounded-xl dark:bg-dark-surface"
                   >
-                    <Image
-                      src={item.imageUrl}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 640px) 50vw, 33vw"
-                      unoptimized={isSvg}
-                      className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[2px]"
-                    />
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.title}
+                        width={1200}
+                        height={1697}
+                        sizes="(max-width: 640px) 50vw, 33vw"
+                        unoptimized={isSvg}
+                        className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[2px] sm:rounded-xl"
+                      />
+                    </span>
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 flex items-center justify-center bg-navy-950/40 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100"

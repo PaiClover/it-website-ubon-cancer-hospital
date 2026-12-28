@@ -173,9 +173,9 @@ export function PureImageViewer({
           height={1600}
           sizes={
             isPoster
-              ? "(max-width: 640px) 92vw, 600px"
+              ? "(max-width: 640px) 92vw, 750px"
               : isPortrait
-                ? "(max-width: 640px) 86vw, 440px"
+                ? "(max-width: 640px) 86vw, 480px"
                 : "92vw"
           }
           unoptimized={isSvg || isQr}
@@ -183,17 +183,21 @@ export function PureImageViewer({
           onClick={(event) => event.stopPropagation()}
           className={
             isQr
-              ? "h-auto w-[min(86vw,70vh,420px)] max-h-[calc(90vh-4rem)] select-none bg-white object-contain"
+              ? "block h-auto w-auto max-h-[calc(100svh-9rem)] max-w-[min(86vw,420px)] shrink-0 select-none rounded-lg bg-white sm:rounded-xl"
               : isPortrait
-                ? "h-auto w-[min(86vw,58vh,440px)] max-h-[calc(90vh-4rem)] select-none object-contain"
+                ? "block h-auto w-auto max-h-[calc(100svh-9rem)] max-w-[min(86vw,460px)] shrink-0 select-none rounded-lg sm:rounded-xl"
                 : isPoster
-                  ? "h-auto w-[min(92vw,62vh,600px)] max-h-[calc(90vh-4rem)] select-none object-contain"
-                  : `h-auto w-auto select-none object-contain ${
+                  ? `block h-auto w-auto max-w-[min(92vw,680px)] shrink-0 select-none rounded-lg sm:rounded-xl ${
+                      displayTitle
+                        ? "max-h-[calc(100svh-9rem)]"
+                        : "max-h-[calc(100svh-5.5rem)]"
+                    }`
+                  : `block h-auto w-auto shrink-0 select-none rounded-lg sm:rounded-xl ${
                       displayTitle
                         ? hasNavigation
-                          ? "max-h-[calc(90vh-4rem)] max-w-[94vw] sm:max-w-[calc(100vw-10rem)]"
-                          : "max-h-[calc(90vh-4rem)] max-w-[92vw]"
-                        : "max-h-[86vh] max-w-[94vw] sm:max-h-[90vh] sm:max-w-[calc(100vw-10rem)]"
+                          ? "max-h-[calc(100svh-10rem)] max-w-[94vw] sm:max-h-[calc(100svh-9rem)] sm:max-w-[calc(100vw-10rem)]"
+                          : "max-h-[calc(100svh-9rem)] max-w-[92vw]"
+                        : "max-h-[calc(100svh-8rem)] max-w-[94vw] sm:max-h-[calc(100svh-5.5rem)] sm:max-w-[calc(100vw-10rem)]"
                     }`
           }
         />

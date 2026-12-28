@@ -77,20 +77,23 @@ export function PrMediaBoard({
             setPreviewItem(item);
           }}
           aria-label={`คลิกเพื่อดูรูปภาพ ${item.title}`}
-          className="group/media relative block aspect-[210/297] w-full cursor-zoom-in overflow-hidden bg-slate-50 dark:bg-dark-surface"
+          className="group/media relative isolate block aspect-[210/297] w-full cursor-zoom-in overflow-hidden rounded-lg bg-slate-50 sm:rounded-xl dark:bg-dark-surface"
         >
-          <Image
-            src={item.imageUrl}
-            alt={item.title}
-            fill
-            sizes={
-              isSlider
-                ? "(max-width: 1024px) 50vw, 33vw"
-                : "(max-width: 768px) 50vw, 33vw"
-            }
-            unoptimized={isSvg}
-            className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
-          />
+          <span className="absolute inset-0 flex items-center justify-center">
+            <Image
+              src={item.imageUrl}
+              alt={item.title}
+              width={1200}
+              height={1697}
+              sizes={
+                isSlider
+                  ? "(max-width: 1024px) 50vw, 33vw"
+                  : "(max-width: 768px) 50vw, 33vw"
+              }
+              unoptimized={isSvg}
+              className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px] sm:rounded-xl"
+            />
+          </span>
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100 group-focus-visible/media:opacity-100 group-active/media:opacity-100"
@@ -103,20 +106,20 @@ export function PrMediaBoard({
         </a>
 
         <div className="mt-3 flex flex-1 flex-col sm:mt-4 lg:mt-5">
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs text-slate-500 sm:text-[13px] dark:text-slate-400">
             <span className="font-semibold text-medical-600 dark:text-medical-400">
               {item.category}
             </span>
-            <time dateTime={item.publishedAt} className="text-[11px] sm:text-xs">
+            <time dateTime={item.publishedAt}>
               {item.publishedAtLabel}
             </time>
           </div>
 
-          <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-2.5 sm:text-base lg:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
+          <h3 className="mt-2 line-clamp-2 text-[15px] font-semibold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-2.5 sm:text-base lg:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
             <Link href={detailHref}>{item.title}</Link>
           </h3>
 
-          <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-2 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
+          <p className="mt-1.5 line-clamp-2 flex-1 text-[13px] leading-relaxed text-slate-600 sm:mt-2 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
             {item.description}
           </p>
 
@@ -124,7 +127,7 @@ export function PrMediaBoard({
             <button
               type="button"
               onClick={() => setPreviewItem(item)}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-xs dark:text-slate-300 dark:hover:text-medical-300"
+              className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-[13px] dark:text-slate-300 dark:hover:text-medical-300"
             >
               <ZoomInIcon className="h-3.5 w-3.5 shrink-0" />
               <span>ดูภาพเต็ม</span>
@@ -132,7 +135,7 @@ export function PrMediaBoard({
 
             <Link
               href={detailHref}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:text-slate-100 dark:hover:text-medical-300"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-[13px] dark:text-slate-100 dark:hover:text-medical-300"
             >
               <span>
                 ดู<span className="hidden sm:inline">รายละเอียด</span>

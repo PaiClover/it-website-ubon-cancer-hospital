@@ -56,7 +56,7 @@ export function ImageGallery({
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-label={`คลิกเพื่อดูรูปภาพที่ ${index + 1}: ${img.alt}`}
-              className="group/media relative block w-full cursor-zoom-in overflow-hidden bg-navy-950/5 text-left dark:bg-navy-950/40"
+              className="group/media relative isolate block w-full cursor-zoom-in overflow-hidden rounded-lg bg-navy-950/5 text-left sm:rounded-xl dark:bg-navy-950/40"
             >
               <Image
                 src={img.src}
@@ -69,7 +69,7 @@ export function ImageGallery({
                     : "(max-width: 1024px) 50vw, 33vw"
                 }
                 unoptimized={isSvg}
-                className="block h-auto w-full object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.04] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.04] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.04] group-active/media:blur-[3px]"
+                className="block h-auto w-full rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.04] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.04] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.04] group-active/media:blur-[3px] sm:rounded-xl"
               />
               <span
                 aria-hidden="true"

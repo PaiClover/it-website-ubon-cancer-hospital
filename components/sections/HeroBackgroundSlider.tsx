@@ -167,7 +167,7 @@ export function HeroBackgroundSlider({
                   })}
                 </div>
 
-                <span className="text-[11px] text-white/90">
+                <span className="text-xs font-medium text-white/90">
                   0{safeIndex + 1} / 0{slideCount}
                 </span>
 

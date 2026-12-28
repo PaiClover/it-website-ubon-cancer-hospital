@@ -105,14 +105,15 @@ async function DocumentDetailContent({
         {/* ส่วนหัวเอกสารสไตล์นิตยสาร */}
         <header className="flex items-start gap-4 sm:gap-6 lg:gap-8">
           {doc.coverImage && (
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-slate-50 sm:h-24 sm:w-24 dark:bg-dark-surface">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-50 p-1.5 sm:h-24 sm:w-24 sm:p-2 dark:bg-dark-surface">
               <Image
                 src={doc.coverImage}
                 alt={doc.title}
-                fill
+                width={192}
+                height={192}
                 sizes="(max-width: 640px) 64px, 96px"
                 unoptimized={isCoverSvg}
-                className="object-contain p-1.5 sm:p-2"
+                className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-md object-contain"
                 priority
               />
             </div>
@@ -176,14 +177,15 @@ async function DocumentDetailContent({
         {canEmbed && (
           <div className="mt-6 border border-slate-200 bg-slate-100 sm:mt-8 dark:border-dark-border dark:bg-black">
             {format.previewMode === "image" ? (
-              <div className="relative h-[62svh] min-h-[340px] w-full p-4 sm:h-[70svh]">
+              <div className="flex h-[62svh] min-h-[340px] w-full items-center justify-center p-4 sm:h-[70svh]">
                 <Image
                   src={doc.fileUrl}
                   alt={doc.title}
-                  fill
+                  width={1600}
+                  height={1600}
                   sizes="(max-width: 1280px) 100vw, 1216px"
                   unoptimized={format.ext === "svg"}
-                  className="object-contain p-4"
+                  className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-lg object-contain sm:rounded-xl"
                   priority
                 />
               </div>
@@ -260,16 +262,19 @@ async function DocumentDetailContent({
                     {item.coverImage && (
                       <Link
                         href={`/documents/${item.id}`}
-                        className="group/media relative mb-4 block aspect-square w-full overflow-hidden bg-slate-50 dark:bg-dark-surface"
+                        className="group/media relative isolate mb-4 block aspect-square w-full overflow-hidden rounded-lg bg-slate-50 sm:rounded-xl dark:bg-dark-surface"
                       >
-                        <Image
-                          src={item.coverImage}
-                          alt={item.title}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          unoptimized={isItemSvg}
-                          className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[2px]"
-                        />
+                        <span className="absolute inset-0 flex items-center justify-center">
+                          <Image
+                            src={item.coverImage}
+                            alt={item.title}
+                            width={800}
+                            height={800}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            unoptimized={isItemSvg}
+                            className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[2px] sm:rounded-xl"
+                          />
+                        </span>
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 flex items-center justify-center bg-navy-950/40 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100"

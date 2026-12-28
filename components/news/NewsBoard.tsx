@@ -116,7 +116,7 @@ export function NewsBoard({
               key={item.slug}
               className="group flex h-full flex-col border-b border-slate-200 pb-5 sm:pb-8 dark:border-dark-border"
             >
-              <Link href={`/news/${item.slug}`} className="group/cover block">
+              <Link href={`/news/${item.slug}`} className="group/cover block rounded-lg sm:rounded-xl">
                 <CoverArtwork
                   src={item.coverImage}
                   alt={item.title}
@@ -128,7 +128,7 @@ export function NewsBoard({
               </Link>
 
               <div className="mt-3 flex flex-1 flex-col sm:mt-5">
-                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 sm:gap-x-2.5 sm:gap-y-1 sm:text-xs dark:text-slate-400">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-500 sm:gap-x-2.5 sm:gap-y-1 sm:text-[13px] dark:text-slate-400">
                   <span className="font-semibold text-medical-600 dark:text-medical-400">
                     {item.category}
                   </span>
@@ -139,18 +139,18 @@ export function NewsBoard({
                   {item.isUrgent && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                      <span className="font-semibold text-amber-glow-300 dark:text-amber-glow-500">
                         สำคัญ
                       </span>
                     </>
                   )}
                 </div>
 
-                <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg md:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                <h3 className="mt-2 line-clamp-2 text-[15px] font-semibold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg md:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
                   <Link href={`/news/${item.slug}`}>{item.title}</Link>
                 </h3>
 
-                <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-3 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
+                <p className="mt-1.5 line-clamp-2 flex-1 text-[13px] leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
                   {item.excerpt}
                 </p>
 
@@ -158,7 +158,7 @@ export function NewsBoard({
                   <button
                     type="button"
                     onClick={() => setPreviewItem(item)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-xs dark:text-slate-300 dark:hover:text-medical-300"
+                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-[13px] dark:text-slate-300 dark:hover:text-medical-300"
                   >
                     <EyeIcon className="h-3.5 w-3.5" />
                     <span>
@@ -168,7 +168,7 @@ export function NewsBoard({
 
                   <Link
                     href={`/news/${item.slug}`}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:text-slate-100 dark:hover:text-medical-300"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-[13px] dark:text-slate-100 dark:hover:text-medical-300"
                   >
                     <span>
                       อ่าน<span className="hidden sm:inline">ข่าวเต็ม</span>
@@ -188,7 +188,7 @@ export function NewsBoard({
                 key={item.slug}
                 className="group flex flex-col border-b border-slate-200 pb-6 sm:pb-8 dark:border-dark-border"
               >
-                <Link href={`/news/${item.slug}`} className="group/cover block">
+                <Link href={`/news/${item.slug}`} className="group/cover block rounded-lg sm:rounded-xl">
                   <CoverArtwork
                     src={item.coverImage}
                     alt={item.title}
@@ -201,7 +201,7 @@ export function NewsBoard({
                 </Link>
 
                 <div className="mt-4 flex flex-1 flex-col sm:mt-5">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 sm:gap-x-2.5 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 sm:gap-x-2.5 sm:text-[13px] dark:text-slate-400">
                     <span className="font-semibold text-medical-600 dark:text-medical-400">
                       {item.category}
                     </span>
@@ -212,18 +212,18 @@ export function NewsBoard({
                     {item.isUrgent && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                        <span className="font-semibold text-amber-glow-300 dark:text-amber-glow-500">
                           สำคัญ
                         </span>
                       </>
                     )}
                   </div>
 
-                  <h3 className="mt-2.5 line-clamp-2 text-base font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg lg:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                  <h3 className="mt-2.5 line-clamp-2 text-base font-semibold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg lg:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
                     <Link href={`/news/${item.slug}`}>{item.title}</Link>
                   </h3>
 
-                  <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-3 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
+                  <p className="mt-2 line-clamp-2 flex-1 text-[13px] leading-relaxed text-slate-600 sm:mt-2.5 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
                     {item.excerpt}
                   </p>
 
@@ -231,7 +231,7 @@ export function NewsBoard({
                     <button
                       type="button"
                       onClick={() => setPreviewItem(item)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
+                      className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:text-[13px] dark:text-slate-300 dark:hover:text-medical-300"
                     >
                       <EyeIcon className="h-3.5 w-3.5" />
                       <span>พรีวิวข่าว</span>
@@ -239,7 +239,7 @@ export function NewsBoard({
 
                     <Link
                       href={`/news/${item.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 transition-colors hover:text-medical-600 sm:text-[13px] dark:text-slate-100 dark:hover:text-medical-300"
                     >
                       <span>อ่านข่าวเต็ม</span>
                       <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />

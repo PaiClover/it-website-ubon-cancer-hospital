@@ -210,16 +210,16 @@ export function CategoryFilterTabs<T extends string>({
                   inline: "center",
                 });
               }}
-              className={`inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap border-b-2 pb-3 text-xs transition-colors sm:text-sm ${
+              className={`inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap border-b-2 pb-3 text-[13px] transition-colors sm:text-sm ${
                 isDragging ? "cursor-grabbing" : "cursor-pointer"
               } ${
                 active
-                  ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
+                  ? "border-medical-600 font-semibold text-medical-600 dark:border-medical-300 dark:text-medical-300"
                   : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-slate-100"
               }`}
             >
               <span>{option.label}</span>
-              <span className="text-[11px] opacity-90">({option.count})</span>
+              <span className="text-xs opacity-90">({option.count})</span>
             </button>
           );
         })}

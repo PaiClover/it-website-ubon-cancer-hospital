@@ -74,7 +74,7 @@ export function ContentRenderer({
                 type="button"
                 onClick={() => setActiveImageIndex(lightBoxIdx)}
                 aria-label={`คลิกเพื่อดูรูปภาพ: ${block.alt}`}
-                className="group/media relative mx-auto block w-full cursor-zoom-in overflow-hidden bg-navy-950/5 text-left dark:bg-navy-950/40"
+                className="group/media relative isolate mx-auto block w-full cursor-zoom-in overflow-hidden rounded-lg bg-navy-950/5 text-left sm:rounded-xl dark:bg-navy-950/40"
               >
                 <Image
                   src={block.src}
@@ -83,7 +83,7 @@ export function ContentRenderer({
                   height={900}
                   sizes="(max-width: 768px) 100vw, 672px"
                   unoptimized={isSvg}
-                  className="block h-auto w-full object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
+                  className="block h-auto w-full rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px] sm:rounded-xl"
                 />
                 <span
                   aria-hidden="true"

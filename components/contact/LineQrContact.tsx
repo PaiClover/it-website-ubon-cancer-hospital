@@ -37,7 +37,7 @@ export function LineQrContact({
     <div
       className={`flex flex-col items-center text-center sm:items-start sm:text-left ${className}`}
     >
-      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+      <p className="text-xs font-medium text-slate-500 sm:text-[13px] dark:text-slate-400">
         {label}
       </p>
 
@@ -46,7 +46,7 @@ export function LineQrContact({
         type="button"
         onClick={() => setIsViewerOpen(true)}
         aria-label={`คลิกเพื่อดูรูปภาพ ${qrAlt}`}
-        className="group/media relative mt-3 block w-full max-w-[240px] cursor-zoom-in overflow-hidden bg-white text-left sm:max-w-[220px]"
+        className="group/media relative isolate mt-3 block w-full max-w-[240px] cursor-zoom-in overflow-hidden rounded-lg bg-white text-left sm:max-w-[220px] sm:rounded-xl"
       >
         <Image
           src={qrImage}
@@ -55,7 +55,7 @@ export function LineQrContact({
           height={600}
           sizes="(max-width: 640px) 240px, 220px"
           unoptimized
-          className="block h-auto w-full object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
+          className="block h-auto w-full rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px] sm:rounded-xl"
         />
         <span
           aria-hidden="true"
@@ -74,7 +74,7 @@ export function LineQrContact({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 border-b-2 border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 border-b-2 border-medical-600 pb-0.5 text-sm font-semibold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
         >
           <span>{linkLabel}</span>
           <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />

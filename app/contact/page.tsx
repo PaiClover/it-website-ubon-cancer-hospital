@@ -46,13 +46,13 @@ export default function ContactPage() {
           <div className="divide-y divide-slate-200 border-b border-slate-200 pb-8 sm:pb-10 lg:col-span-6 lg:border-b-0 lg:pb-0 dark:divide-dark-border dark:border-dark-border">
             <ScrollReveal>
               <article className="pb-8">
-                <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
+                <h2 className="text-xl font-semibold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
                   ที่อยู่และสถานที่ตั้ง
                 </h2>
-                <p className="mt-4 text-balance text-base font-bold text-navy-900 sm:text-lg dark:text-slate-100">
+                <p className="mt-4 text-balance text-base font-semibold text-navy-900 sm:text-lg dark:text-slate-100">
                   {CONTACT_INFO.unitName} {CONTACT_INFO.hospitalName}
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-medical-600 sm:text-base dark:text-medical-300">
+                <p className="mt-1.5 text-sm font-medium text-medical-600 sm:text-base dark:text-medical-300">
                   {CONTACT_INFO.officeLocationNote}
                 </p>
                 <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -65,7 +65,7 @@ export default function ContactPage() {
 
             <ScrollReveal delayMs={70}>
               <article className="pt-8">
-                <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
+                <h2 className="text-xl font-semibold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
                   วันและเวลาให้บริการ
                 </h2>
                 <dl className="mt-4 divide-y divide-slate-200/80 dark:divide-dark-border">
@@ -74,10 +74,10 @@ export default function ContactPage() {
                       key={slot.label}
                       className="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-baseline sm:gap-6"
                     >
-                      <dt className="text-sm font-semibold leading-relaxed text-navy-900 sm:text-base dark:text-slate-100">
+                      <dt className="text-sm font-medium leading-relaxed text-navy-900 sm:text-base dark:text-slate-100">
                         {slot.label}
                       </dt>
-                      <dd className="shrink-0 whitespace-nowrap text-sm font-bold text-medical-600 dark:text-medical-300">
+                      <dd className="shrink-0 whitespace-nowrap text-sm font-semibold text-medical-600 sm:text-base dark:text-medical-300">
                         {slot.time}
                       </dd>
                     </div>
@@ -91,7 +91,7 @@ export default function ContactPage() {
           <div className="lg:col-span-6 lg:border-l lg:border-slate-200 lg:pl-12 dark:lg:border-dark-border">
             <ScrollReveal delayMs={90}>
               <article>
-                <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
+                <h2 className="text-xl font-semibold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
                   ช่องทางการติดต่อประสานงาน
                 </h2>
 
@@ -99,16 +99,16 @@ export default function ContactPage() {
                   {/* โทรศัพท์ภายในและอีเมลติดต่อ */}
                   <div className="space-y-7 sm:col-span-6">
                     <div>
-                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-medium text-slate-500 sm:text-[13px] dark:text-slate-400">
                         เบอร์โทรศัพท์ภายใน
                       </p>
-                      <p className="mt-1.5 text-4xl font-bold tracking-wide text-medical-600 dark:text-medical-300">
+                      <p className="mt-1.5 text-4xl font-bold tracking-wide text-medical-600 sm:text-[2.75rem] dark:text-medical-300">
                         {CONTACT_INFO.phoneInternal}
                       </p>
                     </div>
 
                     <div>
-                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-medium text-slate-500 sm:text-[13px] dark:text-slate-400">
                         อีเมลติดต่อ
                       </p>
                       <a
@@ -140,7 +140,7 @@ export default function ContactPage() {
       <section className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-24">
         <ScrollReveal delayMs={100}>
           <article>
-            <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
+            <h2 className="text-xl font-semibold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
               {CONTACT_INFO.googleMap.title}
             </h2>
 

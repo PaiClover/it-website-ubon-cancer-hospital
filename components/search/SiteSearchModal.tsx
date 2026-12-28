@@ -350,16 +350,16 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                       inline: "center",
                     });
                   }}
-                  className={`inline-flex shrink-0 items-baseline gap-1 whitespace-nowrap border-b-2 pb-2.5 text-xs transition-colors ${
+                  className={`inline-flex shrink-0 items-baseline gap-1 whitespace-nowrap border-b-2 pb-2.5 text-[13px] transition-colors ${
                     isDraggingTabs ? "cursor-grabbing" : "cursor-pointer"
                   } ${
                     active
-                      ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
+                      ? "border-medical-600 font-semibold text-medical-600 dark:border-medical-300 dark:text-medical-300"
                       : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
                   }`}
                 >
                   <span>{type}</span>
-                  <span className="text-[11px] opacity-90">
+                  <span className="text-xs opacity-90">
                     ({count})
                   </span>
                 </button>
@@ -444,7 +444,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                             )}
                           </div>
                           <p
-                            className={`mt-1 truncate text-sm font-bold ${
+                            className={`mt-1 truncate text-sm font-semibold ${
                               isActive
                                 ? "text-medical-600 dark:text-medical-300"
                                 : "text-navy-900 dark:text-slate-100"
@@ -452,7 +452,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                           >
                             <HighlightedText text={doc.title} query={query} />
                           </p>
-                          <p className="mt-0.5 line-clamp-1 text-xs text-slate-600 dark:text-slate-300">
+                          <p className="mt-0.5 line-clamp-1 text-[13px] text-slate-600 dark:text-slate-300">
                             <HighlightedText
                               text={doc.description}
                               query={query}

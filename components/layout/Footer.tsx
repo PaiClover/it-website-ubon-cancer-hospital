@@ -33,7 +33,7 @@ export function Footer() {
                   key={group.title}
                   className={isLastGroup ? "col-span-2 sm:col-span-1" : undefined}
                 >
-                  <h2 className="text-sm font-bold tracking-tight text-navy-900 dark:text-slate-100">
+                  <h2 className="text-sm font-semibold tracking-tight text-navy-900 sm:text-[15px] dark:text-slate-100">
                     {group.title}
                   </h2>
                   <ul
@@ -63,14 +63,14 @@ export function Footer() {
 
       {/* แถบ Colophon ลิขสิทธิ์ นโยบายคุ้มครองข้อมูลส่วนบุคคล และการตั้งค่าคุกกี้ */}
       <div className="bg-[#E4EBF1] text-slate-700 dark:bg-[#111111] dark:text-slate-300">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-center text-xs sm:px-6 lg:flex-row lg:items-center lg:py-4 lg:text-left lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3.5 px-4 py-5 text-center text-xs sm:px-6 sm:text-[13px] lg:px-8 xl:flex-row xl:items-center xl:py-4 xl:text-left">
           <p className="text-balance leading-relaxed">
             © <CopyrightYear /> {SITE_CONFIG.copyrightHolder}
           </p>
 
           <nav
             aria-label="นโยบายและความเป็นส่วนตัว"
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4 lg:justify-end"
+            className="flex flex-col items-center gap-y-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-3.5 sm:gap-y-1.5 xl:shrink-0 xl:justify-end"
           >
             {FOOTER_LEGAL_LINKS.map((item) => (
               <Fragment key={item.href}>
@@ -78,15 +78,15 @@ export function Footer() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-700 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
+                  className="whitespace-nowrap text-slate-700 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
                 >
                   {item.label}
                 </a>
                 <span
                   aria-hidden="true"
-                  className="text-slate-500 dark:text-slate-500"
+                  className="hidden select-none text-slate-400 sm:inline dark:text-slate-500"
                 >
-                  ·
+                  |
                 </span>
               </Fragment>
             ))}

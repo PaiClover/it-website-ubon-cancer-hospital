@@ -179,7 +179,7 @@ export function SearchPageClient() {
                   </div>
 
                   <div className="min-w-0 lg:col-span-7">
-                    <h2 className="text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
+                    <h2 className="text-base font-semibold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
                       <HighlightedText text={doc.title} query={query} />
                     </h2>
                     <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -193,7 +193,7 @@ export function SearchPageClient() {
                         {doc.meta}
                       </span>
                     )}
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-200 dark:group-hover:text-medical-300">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-navy-900 transition-colors group-hover:text-medical-600 sm:text-[13px] dark:text-slate-200 dark:group-hover:text-medical-300">
                       <span>เปิดดู</span>
                       <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </span>

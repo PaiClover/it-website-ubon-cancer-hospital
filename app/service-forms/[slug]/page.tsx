@@ -105,14 +105,15 @@ async function ServiceFormDetailContent({
         {/* ส่วนหัวแบบฟอร์มสไตล์นิตยสารพร้อมภาพประกอบ 1:1 */}
         <header className="flex items-start gap-4 sm:gap-6 lg:gap-8">
           {form.coverImage && (
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-slate-50 sm:h-24 sm:w-24 lg:h-28 lg:w-28 dark:bg-dark-surface">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-50 p-1.5 sm:h-24 sm:w-24 sm:rounded-xl sm:p-2.5 lg:h-28 lg:w-28 dark:bg-dark-surface">
               <Image
                 src={form.coverImage}
                 alt={form.title}
-                fill
+                width={224}
+                height={224}
                 sizes="(max-width: 640px) 64px, (max-width: 1024px) 96px, 112px"
                 unoptimized={isCoverSvg}
-                className="object-contain p-1.5 sm:p-2.5"
+                className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-md object-contain"
                 priority
               />
             </div>
@@ -246,16 +247,19 @@ async function ServiceFormDetailContent({
                   {item.coverImage && (
                     <Link
                       href={`/service-forms/${item.id}`}
-                      className="group/media relative block aspect-square w-full overflow-hidden bg-slate-50 dark:bg-dark-surface"
+                      className="group/media relative isolate block aspect-square w-full overflow-hidden rounded-lg bg-slate-50 sm:rounded-xl dark:bg-dark-surface"
                     >
-                      <Image
-                        src={item.coverImage}
-                        alt={item.title}
-                        fill
-                        sizes="(max-width: 640px) 50vw, 33vw"
-                        unoptimized={isItemSvg}
-                        className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[2px]"
-                      />
+                      <span className="absolute inset-0 flex items-center justify-center">
+                        <Image
+                          src={item.coverImage}
+                          alt={item.title}
+                          width={800}
+                          height={800}
+                          sizes="(max-width: 640px) 50vw, 33vw"
+                          unoptimized={isItemSvg}
+                          className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[2px] sm:rounded-xl"
+                        />
+                      </span>
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 flex items-center justify-center bg-navy-950/40 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100"

@@ -93,7 +93,7 @@ export default function AboutPage() {
             </h2>
 
             <div className="mt-5 space-y-5 text-pretty text-[15px] leading-[1.85] text-slate-700 sm:mt-6 sm:text-base sm:leading-[1.9] dark:text-slate-300">
-              <p className="text-base font-semibold leading-relaxed text-navy-900 sm:text-lg dark:text-slate-100">
+              <p className="text-base font-medium leading-relaxed text-navy-900 sm:text-lg dark:text-slate-100">
                 {ABOUT_INTRO.summary}
               </p>
               {ABOUT_INTRO.paragraphs.map((paragraph) => (
@@ -166,7 +166,7 @@ export default function AboutPage() {
             <h2 className="text-xl font-bold leading-snug text-navy-900 dark:text-slate-100">
               {ABOUT_INTRO.vision.title}
             </h2>
-            <blockquote className="mt-5 border-l-2 border-medical-600 pl-5 text-balance text-lg font-bold leading-[1.65] text-navy-900 sm:pl-6 sm:text-2xl sm:leading-[1.6] dark:border-medical-300 dark:text-slate-100">
+            <blockquote className="mt-5 border-l-2 border-medical-600 pl-5 text-balance text-lg font-semibold leading-[1.65] text-navy-900 sm:pl-6 sm:text-2xl sm:leading-[1.6] dark:border-medical-300 dark:text-slate-100">
               “{ABOUT_INTRO.vision.content}”
             </blockquote>
           </ScrollReveal>
@@ -212,7 +212,7 @@ export default function AboutPage() {
             <ScrollReveal key={area.id} delayMs={index * 60}>
               <article className="border-t border-slate-200 pt-6 dark:border-dark-border">
                 <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-balance text-lg font-bold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
+                  <h3 className="text-balance text-lg font-semibold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
                     {area.title}
                   </h3>
                   <span className="shrink-0 text-medical-600 dark:text-medical-400">
@@ -258,7 +258,7 @@ export default function AboutPage() {
           <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
             {DIGITAL_STANDARDS.map((std) => (
               <div key={std.title}>
-                <h3 className="text-balance text-base font-bold text-navy-900 dark:text-slate-100">
+                <h3 className="text-balance text-base font-semibold text-navy-900 sm:text-[17px] dark:text-slate-100">
                   {std.title}
                 </h3>
                 <p className="mt-2 text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">

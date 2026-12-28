@@ -111,9 +111,9 @@ export function EditorialPagination({
                   onClick={() => onPageChange(token)}
                   aria-label={`ไปหน้าที่ ${token}`}
                   aria-current={isCurrent ? "page" : undefined}
-                  className={`min-w-8 cursor-pointer border-b-2 px-2 pb-1 text-center text-xs transition-colors sm:text-sm ${
+                  className={`min-w-8 cursor-pointer border-b-2 px-2 pb-1 text-center text-[13px] transition-colors sm:text-sm ${
                     isCurrent
-                      ? "border-amber-glow-500 font-bold text-medical-600 dark:text-medical-300"
+                      ? "border-amber-glow-500 font-semibold text-medical-600 dark:text-medical-300"
                       : "border-transparent font-medium text-slate-500 hover:border-slate-300 hover:text-navy-900 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-white"
                   }`}
                 >

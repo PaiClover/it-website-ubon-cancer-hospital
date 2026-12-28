@@ -180,13 +180,13 @@ export function NavbarClient() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     onNavigate={() => setOpenDesktopDropdown(null)}
-                    className={`relative whitespace-nowrap py-2 text-sm tracking-wide transition-colors ${
+                    className={`relative whitespace-nowrap py-2 text-sm tracking-wide transition-colors xl:text-[15px] ${
                       isTransparent
                         ? active
-                          ? "font-bold text-white"
+                          ? "font-semibold text-white"
                           : "font-medium text-white/95 hover:text-white"
                         : active
-                          ? "font-bold text-medical-600 dark:text-medical-300"
+                          ? "font-semibold text-medical-600 dark:text-medical-300"
                           : "font-medium text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
                     }`}
                   >
@@ -226,13 +226,13 @@ export function NavbarClient() {
                         curr === item.id ? null : item.id
                       )
                     }
-                    className={`relative inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-2 text-sm tracking-wide transition-colors ${
+                    className={`relative inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-2 text-sm tracking-wide transition-colors xl:text-[15px] ${
                       isTransparent
                         ? active || isOpen
-                          ? "font-bold text-white"
+                          ? "font-semibold text-white"
                           : "font-medium text-white/95 hover:text-white"
                         : active || isOpen
-                          ? "font-bold text-medical-600 dark:text-medical-300"
+                          ? "font-semibold text-medical-600 dark:text-medical-300"
                           : "font-medium text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
                     }`}
                   >
@@ -270,8 +270,8 @@ export function NavbarClient() {
                                 onNavigate={() => setOpenDesktopDropdown(null)}
                                 className={`block py-3 text-sm transition-colors ${
                                   childActive
-                                    ? "font-bold text-medical-600 dark:text-medical-300"
-                                    : "font-medium text-navy-900 hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
+                                    ? "font-semibold text-medical-600 dark:text-medical-300"
+                                    : "font-normal text-navy-900 hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
                                 }`}
                               >
                                 {child.label}

@@ -28,7 +28,7 @@ export function PrMediaDetailPoster({
         type="button"
         onClick={() => setViewerOpen(true)}
         aria-label={`คลิกเพื่อขยายดูรูปภาพ ${title}`}
-        className="group relative block w-full cursor-zoom-in overflow-hidden bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-dark-surface"
+        className="group relative isolate block w-full cursor-zoom-in overflow-hidden rounded-lg bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-4 sm:rounded-xl dark:bg-dark-surface"
       >
         <Image
           src={imageUrl}
@@ -38,7 +38,7 @@ export function PrMediaDetailPoster({
           priority
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 512px, 576px"
           unoptimized={isSvg}
-          className="mx-auto h-auto w-full object-contain transition-all duration-300 ease-out group-hover:scale-[1.01] group-hover:blur-[2px] group-focus-visible:scale-[1.01] group-focus-visible:blur-[2px]"
+          className="mx-auto h-auto w-full rounded-lg object-contain transition-all duration-300 ease-out group-hover:scale-[1.01] group-hover:blur-[2px] group-focus-visible:scale-[1.01] group-focus-visible:blur-[2px] sm:rounded-xl"
         />
         <span
           aria-hidden="true"

@@ -73,7 +73,7 @@ export function VisitorStatsSection() {
       {/* ส่วนหัวสถิติการเข้าชมใน Footer */}
       <h2
         id="footer-visitor-stats-heading"
-        className="text-sm font-bold tracking-tight text-navy-900 dark:text-slate-100"
+        className="text-sm font-semibold tracking-tight text-navy-900 sm:text-[15px] dark:text-slate-100"
       >
         สถิติการเข้าชมเว็บไซต์
       </h2>
@@ -85,16 +85,16 @@ export function VisitorStatsSection() {
           return (
             <div key={metric.key}>
               <dt
-                className={`text-xs ${
+                className={`text-xs sm:text-[13px] ${
                   metric.emphasis
                     ? "font-semibold text-medical-600 dark:text-medical-300"
-                    : "font-medium text-slate-500 dark:text-slate-400"
+                    : "font-normal text-slate-500 dark:text-slate-400"
                 }`}
               >
                 {metric.label}
               </dt>
               <dd
-                className={`mt-0.5 text-base font-bold tracking-tight sm:text-lg ${
+                className={`mt-0.5 text-lg font-semibold tracking-tight sm:text-xl ${
                   metric.emphasis
                     ? "text-medical-600 dark:text-medical-300"
                     : "text-navy-900 dark:text-slate-100"

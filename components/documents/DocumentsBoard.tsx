@@ -143,20 +143,23 @@ export function DocumentsBoard({
                   : undefined
               }
               aria-label={`เปิดดูเอกสาร ${doc.title}`}
-              className="group/media relative mb-3 block aspect-square w-full cursor-pointer overflow-hidden bg-slate-50 sm:mb-4 lg:mb-5 dark:bg-dark-surface"
+              className="group/media relative isolate mb-3 block aspect-square w-full cursor-pointer overflow-hidden rounded-lg bg-slate-50 sm:mb-4 sm:rounded-xl lg:mb-5 dark:bg-dark-surface"
             >
-              <Image
-                src={doc.coverImage}
-                alt={doc.title}
-                fill
-                sizes={
-                  compactMobile
-                    ? "(max-width: 768px) 50vw, 33vw"
-                    : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                }
-                unoptimized={isCoverSvg}
-                className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
-              />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <Image
+                  src={doc.coverImage}
+                  alt={doc.title}
+                  width={800}
+                  height={800}
+                  sizes={
+                    compactMobile
+                      ? "(max-width: 768px) 50vw, 33vw"
+                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  }
+                  unoptimized={isCoverSvg}
+                  className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px] sm:rounded-xl"
+                />
+              </span>
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100 group-focus-visible/media:opacity-100 group-active/media:opacity-100"
@@ -170,10 +173,10 @@ export function DocumentsBoard({
           )}
 
           <div className="flex items-baseline gap-2 sm:gap-3">
-            <span className="text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
+            <span className="text-xs font-semibold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-navy-900 sm:text-[11px] dark:text-slate-200">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-navy-900 sm:text-xs dark:text-slate-200">
               {format.label}
             </span>
           </div>
@@ -181,8 +184,8 @@ export function DocumentsBoard({
           <div
             className={`flex flex-wrap items-center gap-y-0.5 text-slate-500 dark:text-slate-400 ${
               compactMobile
-                ? "mt-2 gap-x-1.5 text-[11px] sm:mt-3.5 sm:gap-x-2 sm:text-xs"
-                : "mt-3 gap-x-2 text-xs sm:mt-4"
+                ? "mt-2 gap-x-1.5 text-xs sm:mt-3.5 sm:gap-x-2 sm:text-[13px]"
+                : "mt-3 gap-x-2 text-xs sm:mt-4 sm:text-[13px]"
             }`}
           >
             <span className="font-semibold text-medical-600 dark:text-medical-400">
@@ -193,9 +196,9 @@ export function DocumentsBoard({
           </div>
 
           <h3
-            className={`line-clamp-2 font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300 ${
+            className={`line-clamp-2 font-semibold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300 ${
               compactMobile
-                ? "mt-1.5 text-sm sm:mt-2.5 sm:text-base lg:text-lg"
+                ? "mt-1.5 text-[15px] sm:mt-2.5 sm:text-base lg:text-lg"
                 : "mt-2.5 text-base sm:mt-3 sm:text-lg lg:text-xl"
             }`}
           >
@@ -209,8 +212,8 @@ export function DocumentsBoard({
           <p
             className={`leading-relaxed text-slate-600 dark:text-slate-300 ${
               compactMobile
-                ? "mt-1.5 line-clamp-2 text-xs sm:mt-2 sm:line-clamp-3 sm:text-sm"
-                : "mt-2 line-clamp-2 text-xs sm:mt-3 sm:line-clamp-3 sm:text-sm"
+                ? "mt-1.5 line-clamp-2 text-[13px] sm:mt-2 sm:line-clamp-3 sm:text-sm"
+                : "mt-2 line-clamp-2 text-[13px] sm:mt-2.5 sm:line-clamp-3 sm:text-sm"
             }`}
           >
             {doc.description}
@@ -232,14 +235,14 @@ export function DocumentsBoard({
             <button
               type="button"
               onClick={() => setPreviewDoc(doc)}
-              className={`inline-flex items-center font-semibold transition-colors ${
+              className={`inline-flex cursor-pointer items-center transition-colors ${
                 detailHref
-                  ? "text-slate-600 underline-offset-4 hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
-                  : "border-b border-medical-600 pb-0.5 font-bold text-medical-600 hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                  ? "font-medium text-slate-600 underline-offset-4 hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
+                  : "border-b border-medical-600 pb-0.5 font-semibold text-medical-600 hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
               } ${
                 compactMobile
-                  ? "gap-1 text-[11px] sm:gap-1.5 sm:text-xs"
-                  : "gap-1.5 text-xs"
+                  ? "gap-1 text-xs sm:gap-1.5 sm:text-[13px]"
+                  : "gap-1.5 text-xs sm:text-[13px]"
               }`}
             >
               <EyeIcon className="h-3.5 w-3.5 shrink-0" />
@@ -258,10 +261,10 @@ export function DocumentsBoard({
           {detailHref ? (
             <Link
               href={detailHref}
-              className={`inline-flex items-center font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300 ${
+              className={`inline-flex items-center font-semibold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300 ${
                 compactMobile
-                  ? "gap-1 text-[11px] sm:gap-1.5 sm:text-xs"
-                  : "gap-1.5 text-xs"
+                  ? "gap-1 text-xs sm:gap-1.5 sm:text-[13px]"
+                  : "gap-1.5 text-xs sm:text-[13px]"
               }`}
             >
               <span>
@@ -429,14 +432,15 @@ export function DocumentsBoard({
               {/* พื้นที่แสดงเนื้อหาเอกสาร (.pdf / รูปภาพ / .txt) */}
               <div className="relative min-h-0 flex-1 bg-slate-100 dark:bg-black">
                 {previewFormat.previewMode === "image" ? (
-                  <div className="relative h-[62svh] min-h-[300px] w-full p-4 sm:h-[68svh]">
+                  <div className="flex h-[62svh] min-h-[300px] w-full items-center justify-center p-4 sm:h-[68svh]">
                     <Image
                       src={previewDoc.fileUrl}
                       alt={previewDoc.title}
-                      fill
+                      width={1600}
+                      height={1600}
                       sizes="(max-width: 1024px) 95vw, 960px"
                       unoptimized={previewFormat.ext === "svg"}
-                      className="object-contain p-4"
+                      className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-lg object-contain sm:rounded-xl"
                       priority
                     />
                   </div>

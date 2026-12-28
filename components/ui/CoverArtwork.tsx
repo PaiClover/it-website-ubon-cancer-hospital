@@ -77,7 +77,7 @@ export function CoverArtwork({
   if (src) {
     return (
       <div
-        className={`relative w-full overflow-hidden bg-navy-900 ${aspectClassName}`}
+        className={`relative isolate w-full overflow-hidden rounded-lg bg-navy-900 sm:rounded-xl ${aspectClassName}`}
       >
         <Image
           src={src}
@@ -96,7 +96,7 @@ export function CoverArtwork({
 
   return (
     <div
-      className={`relative w-full overflow-hidden ${style.bg} ${aspectClassName}`}
+      className={`relative isolate w-full overflow-hidden rounded-lg sm:rounded-xl ${style.bg} ${aspectClassName}`}
       role="img"
       aria-label={alt}
     >

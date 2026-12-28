@@ -74,16 +74,19 @@ export function ServiceFormsBoard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`เปิดแบบฟอร์มขอใช้บริการ ${form.title} (เปิดในแท็บใหม่)`}
-              className="group/media relative mb-3 block aspect-square w-full overflow-hidden bg-slate-50 sm:mb-4 lg:mb-5 dark:bg-dark-surface"
+              className="group/media relative isolate mb-3 block aspect-square w-full overflow-hidden rounded-lg bg-slate-50 sm:mb-4 sm:rounded-xl lg:mb-5 dark:bg-dark-surface"
             >
-              <Image
-                src={form.coverImage}
-                alt={form.title}
-                fill
-                sizes="(max-width: 768px) 50vw, 33vw"
-                unoptimized={isCoverSvg}
-                className="object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px]"
-              />
+              <span className="absolute inset-0 flex items-center justify-center">
+                <Image
+                  src={form.coverImage}
+                  alt={form.title}
+                  width={800}
+                  height={800}
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                  unoptimized={isCoverSvg}
+                  className="h-auto max-h-full w-auto max-w-full shrink-0 rounded-lg object-contain transition-all duration-300 ease-out group-hover/media:scale-[1.03] group-hover/media:blur-[3px] group-focus-visible/media:scale-[1.03] group-focus-visible/media:blur-[3px] group-active/media:scale-[1.03] group-active/media:blur-[3px] sm:rounded-xl"
+                />
+              </span>
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950/45 px-3 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover/media:opacity-100 group-focus-visible/media:opacity-100 group-active/media:opacity-100"
@@ -98,23 +101,23 @@ export function ServiceFormsBoard({
 
           {/* ลำดับและไอคอนไร้กรอบ */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-x-3">
-            <span className="text-xs font-bold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
+            <span className="text-xs font-semibold text-amber-glow-300 sm:text-sm dark:text-amber-glow-500">
               {String(index + 1).padStart(2, "0")}
             </span>
             <span className={SERVICE_FORM_ICON_COLORS[form.icon]}>
               <ServiceFormIcon icon={form.icon} />
             </span>
-            <span className="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
+            <span className="text-xs text-slate-500 sm:text-[13px] dark:text-slate-400">
               Google Forms
             </span>
           </div>
 
           {/* ชื่อบริการและคำอธิบาย */}
-          <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-base lg:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
+          <h3 className="mt-2 line-clamp-2 text-[15px] font-semibold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-base lg:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
             <Link href={detailHref}>{form.title}</Link>
           </h3>
 
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 sm:mt-2 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
+          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-slate-600 sm:mt-2 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
             {form.description}
           </p>
         </div>
@@ -125,7 +128,7 @@ export function ServiceFormsBoard({
             href={form.formUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-xs dark:text-slate-300 dark:hover:text-medical-300"
+            className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:gap-1.5 sm:text-[13px] dark:text-slate-300 dark:hover:text-medical-300"
           >
             <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
             <span>
@@ -135,7 +138,7 @@ export function ServiceFormsBoard({
 
           <Link
             href={detailHref}
-            className="inline-flex items-center gap-1 text-[11px] font-bold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-xs dark:text-slate-100 dark:hover:text-medical-300"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 transition-colors hover:text-medical-600 sm:gap-1.5 sm:text-[13px] dark:text-slate-100 dark:hover:text-medical-300"
           >
             <span>
               ดู<span className="hidden sm:inline">รายละเอียด</span>

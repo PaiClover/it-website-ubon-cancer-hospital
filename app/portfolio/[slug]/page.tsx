@@ -50,7 +50,7 @@ function PortfolioDetailSkeleton() {
         <div className="h-4 w-56 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
         <div className="h-10 w-3/4 animate-pulse bg-slate-200 dark:bg-dark-elevated" />
         <div className="h-5 w-4/5 animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
-        <div className="aspect-[16/9] w-full animate-pulse bg-slate-200 dark:bg-dark-elevated" />
+        <div className="aspect-[16/9] w-full animate-pulse rounded-lg bg-slate-200 sm:rounded-xl dark:bg-dark-elevated" />
         <div className="space-y-3 pt-4">
           <div className="h-4 w-full animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
           <div className="h-4 w-full animate-pulse bg-slate-100 dark:bg-dark-elevated/70" />
@@ -210,7 +210,7 @@ async function PortfolioDetailContent({
               >
                 <Link
                   href={`/portfolio/${item.slug}`}
-                  className="group/cover block"
+                  className="group/cover block rounded-lg sm:rounded-xl"
                 >
                   <CoverArtwork
                     src={item.coverImage}
