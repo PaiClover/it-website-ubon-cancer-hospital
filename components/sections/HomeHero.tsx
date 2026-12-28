@@ -39,12 +39,8 @@ export function HomeHero() {
             </span>
           </h1>
 
-          <p className="animate-hero-in animate-delay-200 mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            {SITE_CONFIG.tagline}
-          </p>
-
           {/* ลิงก์นำทางสไตล์นิตยสาร (เส้นใต้บาง ไม่มีกล่องสี่เหลี่ยมหรือเงา) */}
-          <div className="animate-hero-in animate-delay-300 mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+          <div className="animate-hero-in animate-delay-200 mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             <Link
               href="/about"
               className="group inline-flex items-center gap-2 border-b-2 border-amber-glow-500 pb-1.5 text-sm font-bold tracking-wide text-white transition-colors hover:border-frozen-water-500 hover:text-honey-bronze-500"

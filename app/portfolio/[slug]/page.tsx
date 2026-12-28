@@ -165,11 +165,7 @@ async function PortfolioDetailContent({
 
         {/* ภาพประกอบผลงานเพิ่มเติมพร้อมตัวแสดงภาพขนาดเต็ม */}
         {project.gallery && project.gallery.length > 0 && (
-          <ImageGallery
-            images={project.gallery}
-            title="ภาพประกอบ"
-            subtitle="คลิกที่ภาพเพื่อขยายขนาดใหญ่"
-          />
+          <ImageGallery images={project.gallery} title="ภาพประกอบ" />
         )}
 
         {/* ลิงก์กลับหน้าบอร์ดแสดงผลงาน */}

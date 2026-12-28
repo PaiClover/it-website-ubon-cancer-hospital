@@ -75,17 +75,12 @@ export default function HomePage() {
       >
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
-            <div>
-              <h2
-                id="home-news-heading"
-                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-              >
-                ข่าวสารและประกาศล่าสุด
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
-                ประกาศระบบ แจ้งเตือนความปลอดภัย และข่าวสารล่าสุด
-              </p>
-            </div>
+            <h2
+              id="home-news-heading"
+              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+            >
+              ข่าวสารและประกาศล่าสุด
+            </h2>
 
             <Link
               href="/news"
@@ -110,17 +105,12 @@ export default function HomePage() {
       >
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
-            <div>
-              <h2
-                id="home-portfolio-heading"
-                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-              >
-                ผลงานและนวัตกรรม
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-300">
-                ผลงานพัฒนาระบบ โครงสร้างเครือข่าย และบริการดิจิทัล
-              </p>
-            </div>
+            <h2
+              id="home-portfolio-heading"
+              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+            >
+              ผลงานและนวัตกรรม
+            </h2>
 
             <Link
               href="/portfolio"
@@ -145,17 +135,12 @@ export default function HomePage() {
       >
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <h2
-                id="home-documents-heading"
-                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-              >
-                เอกสารเผยแพร่
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                นโยบาย มาตรฐาน แบบฟอร์ม และเอกสารประชาสัมพันธ์ (PDF)
-              </p>
-            </div>
+            <h2
+              id="home-documents-heading"
+              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+            >
+              เอกสารเผยแพร่
+            </h2>
 
             <Link
               href="/documents"
@@ -189,17 +174,12 @@ export default function HomePage() {
       >
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <h2
-                id="home-manuals-heading"
-                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-              >
-                คู่มือการใช้งาน
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                คู่มือติดตั้ง ตั้งค่า และแก้ไขปัญหาโปรแกรมและอุปกรณ์ (PDF)
-              </p>
-            </div>
+            <h2
+              id="home-manuals-heading"
+              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+            >
+              คู่มือการใช้งาน
+            </h2>
 
             <Link
               href="/manuals"
@@ -230,17 +210,12 @@ export default function HomePage() {
       >
         <ScrollReveal>
           <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
-            <div className="max-w-2xl">
-              <h2
-                id="home-pr-media-heading"
-                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-              >
-                สื่อประชาสัมพันธ์
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                โปสเตอร์ อินโฟกราฟิก และสื่อความรู้ด้านเทคโนโลยีสารสนเทศ (คลิกที่ภาพเพื่อขยาย)
-              </p>
-            </div>
+            <h2
+              id="home-pr-media-heading"
+              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+            >
+              สื่อประชาสัมพันธ์
+            </h2>
 
             <Link
               href="/pr-media"

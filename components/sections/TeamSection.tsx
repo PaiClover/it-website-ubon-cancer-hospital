@@ -2,7 +2,6 @@
 
 import { useLayoutEffect, useState } from "react";
 import Image from "next/image";
-import { SITE_CONFIG } from "@/data/site";
 import {
   TEAM_MEMBERS,
   getTeamHead,
@@ -104,7 +103,6 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
   const head = getTeamHead();
   const staff = getTeamStaff();
   const [previewMember, setPreviewMember] = useState<TeamMember | null>(null);
-  const hasAnyPhoto = TEAM_MEMBERS.some((member) => Boolean(member.photo));
 
   // ปิดตัวแสดงรูปภาพอัตโนมัติเมื่อเปลี่ยนหน้าภายใต้ Next.js 16 Activity
   useLayoutEffect(() => {
@@ -126,22 +124,12 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
       {showHeader && (
         <ScrollReveal>
           <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
-            <div className="max-w-2xl">
-              <h2
-                id="team-section-heading"
-                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-              >
-                บุคลากรงานเทคโนโลยีสารสนเทศ
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                ทีมงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์
-                {hasAnyPhoto && (
-                  <span className="ml-1.5 text-medical-600 dark:text-medical-300">
-                    (คลิกที่รูปเพื่อขยาย)
-                  </span>
-                )}
-              </p>
-            </div>
+            <h2
+              id="team-section-heading"
+              className="max-w-2xl text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+            >
+              บุคลากรงานเทคโนโลยีสารสนเทศ
+            </h2>
 
             <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
               บุคลากรทั้งหมด{" "}
@@ -180,9 +168,6 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
               </h3>
               <p className="mt-2 text-base font-medium text-slate-600 dark:text-slate-300">
                 {head.position}
-              </p>
-              <p className="mt-4 text-xs tracking-wide text-slate-500 dark:text-slate-400">
-                {SITE_CONFIG.groupName} · {SITE_CONFIG.hospitalName}
               </p>
             </div>
           </article>

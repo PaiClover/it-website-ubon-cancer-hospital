@@ -68,22 +68,10 @@ export default function AboutPage() {
           </span>
         </nav>
 
-        <div className="animate-hero-in mt-6 flex flex-col gap-6 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
-              {ABOUT_INTRO.heading}
-            </h1>
-            <p className="mt-3 text-base font-medium leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-              {ABOUT_INTRO.subheading}
-            </p>
-          </div>
-
-          <div className="text-left text-xs text-slate-500 lg:text-right dark:text-slate-400">
-            <p className="font-bold text-navy-900 dark:text-slate-200">
-              {SITE_CONFIG.shortCode}
-            </p>
-            <p className="mt-0.5">{SITE_CONFIG.departmentName}</p>
-          </div>
+        <div className="animate-hero-in mt-6 border-b border-slate-200 pb-8 dark:border-dark-border">
+          <h1 className="max-w-3xl text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
+            {ABOUT_INTRO.heading}
+          </h1>
         </div>
       </section>
 
@@ -120,9 +108,6 @@ export default function AboutPage() {
               <h2 className="text-xl font-bold text-navy-900 dark:text-slate-100">
                 โครงสร้างสังกัด
               </h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                ลำดับสายงานภายในโรงพยาบาล
-              </p>
 
               <ol className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
                 {ORG_HIERARCHY.map((node, index) => (
@@ -221,14 +206,9 @@ export default function AboutPage() {
         className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100">
-              ขอบเขตภารกิจและงานบริการ
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              พัฒนาระบบ โครงสร้างเครือข่าย ความปลอดภัยไซเบอร์ และบริการ IT Support
-            </p>
-          </div>
+          <h2 className="max-w-2xl text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100">
+            ขอบเขตภารกิจและงานบริการ
+          </h2>
         </ScrollReveal>
 
         <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">

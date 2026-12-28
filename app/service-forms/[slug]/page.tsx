@@ -143,14 +143,9 @@ async function ServiceFormDetailContent({
         {/* แถบเปิดแบบฟอร์มออนไลน์และข้อมูลการประสานงาน (สไตล์เส้นคั่นบาง ไร้การ์ด ไร้กล่อง) */}
         <section className="mt-8 border-y border-slate-200 py-6 sm:mt-10 sm:py-8 dark:border-dark-border">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-            <div>
-              <h2 className="text-sm font-bold text-medical-600 sm:text-base dark:text-medical-400">
-                ยื่นคำขอใช้บริการออนไลน์
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                คลิกเพื่อเข้าสู่แบบฟอร์ม Google Forms สำหรับกรอกรายละเอียดคำขอใช้บริการ
-              </p>
-            </div>
+            <h2 className="text-sm font-bold text-medical-600 sm:text-base dark:text-medical-400">
+              ยื่นคำขอใช้บริการออนไลน์
+            </h2>
 
             <a
               href={form.formUrl}

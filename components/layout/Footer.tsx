@@ -64,12 +64,9 @@ export function Footer() {
 
       {/* แถบ Colophon ลิขสิทธิ์ด้านล่างสุดแยกพื้นหลัง */}
       <div className="bg-[#E4EBF1] text-slate-600 dark:bg-[#111111] dark:text-slate-400">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-5 text-xs sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-5 text-xs sm:px-6 lg:px-8">
           <p>
             © {SITE_CONFIG.shortName} {SITE_CONFIG.hospitalName}
-          </p>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            {SITE_CONFIG.shortCode} · {SITE_CONFIG.departmentName}
           </p>
         </div>
       </div>

@@ -54,14 +54,9 @@ export default function SitemapPage() {
         </nav>
 
         <div className="animate-hero-in mt-6 flex flex-col gap-5 border-b border-slate-200 pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
-              แผนผังเว็บไซต์ (Sitemap)
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              รวมลิงก์ทุกหน้าของเว็บไซต์งานเทคโนโลยีสารสนเทศ
-            </p>
-          </div>
+          <h1 className="max-w-3xl text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
+            แผนผังเว็บไซต์ (Sitemap)
+          </h1>
 
           <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
             หน้าเว็บทั้งหมด{" "}
@@ -90,14 +85,9 @@ export default function SitemapPage() {
                       href={item.href}
                       className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                     >
-                      <div>
-                        <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
-                          {item.label}
-                        </p>
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                          {item.description}
-                        </p>
-                      </div>
+                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                        {item.label}
+                      </p>
                       <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                         {item.href}
                       </span>
@@ -109,14 +99,9 @@ export default function SitemapPage() {
                     href="/team"
                     className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                   >
-                    <div>
-                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
-                        บุคลากร
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        ทำเนียบบุคลากรงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์
-                      </p>
-                    </div>
+                    <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                      บุคลากร
+                    </p>
                     <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                       /team
                     </span>
@@ -127,14 +112,9 @@ export default function SitemapPage() {
                     href="/documents"
                     className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                   >
-                    <div>
-                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
-                        เอกสารเผยแพร่
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        นโยบาย มาตรฐาน แบบฟอร์ม และเอกสารประชาสัมพันธ์ (PDF)
-                      </p>
-                    </div>
+                    <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                      เอกสารเผยแพร่
+                    </p>
                     <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                       /documents
                     </span>
@@ -145,14 +125,9 @@ export default function SitemapPage() {
                     href="/service-forms"
                     className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                   >
-                    <div>
-                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
-                        แบบฟอร์มขอใช้บริการระบบสารสนเทศ
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        ยื่นคำขอใช้บริการด้านไอทีออนไลน์สำหรับบุคลากรภายใน
-                      </p>
-                    </div>
+                    <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                      แบบฟอร์มขอใช้บริการระบบสารสนเทศ
+                    </p>
                     <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                       /service-forms
                     </span>
@@ -163,14 +138,9 @@ export default function SitemapPage() {
                     href="/manuals"
                     className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                   >
-                    <div>
-                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
-                        คู่มือการใช้งาน
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        คู่มือติดตั้ง ตั้งค่า และแก้ไขปัญหาโปรแกรมและอุปกรณ์ (PDF)
-                      </p>
-                    </div>
+                    <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                      คู่มือการใช้งาน
+                    </p>
                     <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                       /manuals
                     </span>
@@ -181,14 +151,9 @@ export default function SitemapPage() {
                     href="/pr-media"
                     className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                   >
-                    <div>
-                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
-                        สื่อประชาสัมพันธ์
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        โปสเตอร์ อินโฟกราฟิก และสื่อความรู้ด้านเทคโนโลยีสารสนเทศ
-                      </p>
-                    </div>
+                    <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                      สื่อประชาสัมพันธ์
+                    </p>
                     <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                       /pr-media
                     </span>
@@ -199,14 +164,9 @@ export default function SitemapPage() {
                     href="/search"
                     className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
                   >
-                    <div>
-                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
-                        ค้นหาข้อมูลในเว็บไซต์
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        ค้นหาข่าวสาร ผลงาน เอกสาร และคู่มือ
-                      </p>
-                    </div>
+                    <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                      ค้นหาข้อมูลในเว็บไซต์
+                    </p>
                     <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
                       /search
                     </span>
@@ -275,13 +235,13 @@ export default function SitemapPage() {
               <div>
                 <div className="flex items-end justify-between gap-4">
                   <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
-                    บอร์ดแสดงผลงาน IT ทั้งหมด ({portfolioItems.length})
+                    ผลงานและนวัตกรรมทั้งหมด ({portfolioItems.length})
                   </h2>
                   <Link
                     href="/portfolio"
                     className="border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
                   >
-                    ไปบอร์ดผลงาน →
+                    ไปหน้าผลงานและนวัตกรรม →
                   </Link>
                 </div>
 

@@ -167,11 +167,7 @@ async function NewsDetailContent({
 
         {/* ภาพประกอบเพิ่มเติมพร้อมตัวแสดงภาพขนาดเต็ม */}
         {article.gallery && article.gallery.length > 0 && (
-          <ImageGallery
-            images={article.gallery}
-            title="ภาพประกอบ"
-            subtitle="คลิกที่ภาพเพื่อขยายขนาดใหญ่"
-          />
+          <ImageGallery images={article.gallery} title="ภาพประกอบ" />
         )}
 
         {/* ลิงก์กลับหน้ารวมข่าวสาร */}

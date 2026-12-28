@@ -9,7 +9,6 @@ import { ZoomInIcon } from "@/components/ui/Icons";
 interface ImageGalleryProps {
   images: readonly MediaImage[];
   title?: string;
-  subtitle?: string;
 }
 
 /**
@@ -19,7 +18,6 @@ interface ImageGalleryProps {
 export function ImageGallery({
   images,
   title = "ภาพประกอบ",
-  subtitle = "คลิกที่ภาพเพื่อขยายขนาดใหญ่",
 }: ImageGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -42,16 +40,9 @@ export function ImageGallery({
       className="mt-10 border-t border-slate-200 pt-8 sm:mt-12 sm:pt-10 dark:border-dark-border"
     >
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h2 className="text-lg font-bold text-navy-900 sm:text-xl dark:text-slate-100">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-              {subtitle}
-            </p>
-          )}
-        </div>
+        <h2 className="text-lg font-bold text-navy-900 sm:text-xl dark:text-slate-100">
+          {title}
+        </h2>
       </div>
 
       <div

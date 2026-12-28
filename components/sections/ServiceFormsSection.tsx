@@ -14,17 +14,12 @@ export function ServiceFormsSection() {
       {/* ส่วนหัวหมวดแบบฟอร์มขอใช้บริการ */}
       <ScrollReveal>
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <h2
-              id="home-service-forms-heading"
-              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-            >
-              แบบฟอร์มขอใช้บริการระบบสารสนเทศ
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              ยื่นคำขอใช้บริการด้านไอทีออนไลน์สำหรับบุคลากรภายใน
-            </p>
-          </div>
+          <h2
+            id="home-service-forms-heading"
+            className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+          >
+            แบบฟอร์มขอใช้บริการระบบสารสนเทศ
+          </h2>
 
           <Link
             href="/service-forms"

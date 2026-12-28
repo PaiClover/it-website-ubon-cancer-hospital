@@ -33,14 +33,9 @@ export default function ContactPage() {
         </nav>
 
         <div className="animate-hero-in mt-6 border-b border-slate-200 pb-8 dark:border-dark-border">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
-              ติดต่อเรา
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              {CONTACT_INFO.parentGroup} {CONTACT_INFO.hospitalName}
-            </p>
-          </div>
+          <h1 className="max-w-3xl text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
+            ติดต่อเรา
+          </h1>
         </div>
       </section>
 
