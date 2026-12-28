@@ -116,11 +116,11 @@ async function PortfolioDetailContent({
             </time>
           </div>
 
-          <h1 className="mt-3 text-2xl font-bold leading-[1.32] tracking-tight text-navy-900 sm:mt-4 sm:text-4xl sm:leading-[1.26] lg:text-5xl lg:leading-[1.24] dark:text-slate-100">
+          <h1 className="mt-3 text-balance text-2xl font-bold leading-[1.32] tracking-tight text-navy-900 sm:mt-4 sm:text-4xl sm:leading-[1.26] lg:text-5xl lg:leading-[1.24] dark:text-slate-100">
             {project.title}
           </h1>
 
-          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-base lg:text-lg dark:text-slate-300">
+          <p className="mt-4 text-pretty text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-base lg:text-lg dark:text-slate-300">
             {project.summary}
           </p>
         </header>

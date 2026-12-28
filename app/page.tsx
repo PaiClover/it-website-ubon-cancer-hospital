@@ -71,20 +71,20 @@ export default function HomePage() {
       <section
         id="home-news"
         aria-labelledby="home-news-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24"
       >
         <ScrollReveal>
-          <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 border-b border-slate-200 pb-5 sm:mb-10 sm:pb-6 dark:border-dark-border">
             <h2
               id="home-news-heading"
-              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+              className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
             >
               ข่าวสารและประกาศล่าสุด
             </h2>
 
             <Link
               href="/news"
-              className="group inline-flex items-center gap-2 self-start border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:self-auto dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
+              className="group inline-flex shrink-0 items-center gap-2 border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
             >
               <span>ดูข่าวสารทั้งหมด</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -101,20 +101,20 @@ export default function HomePage() {
       <section
         id="home-portfolio"
         aria-labelledby="home-portfolio-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
-          <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 border-b border-slate-200 pb-5 sm:mb-10 sm:pb-6 dark:border-dark-border">
             <h2
               id="home-portfolio-heading"
-              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+              className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
             >
               ผลงานและนวัตกรรม
             </h2>
 
             <Link
               href="/portfolio"
-              className="group inline-flex items-center gap-2 self-start border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:self-auto dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
+              className="group inline-flex shrink-0 items-center gap-2 border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
             >
               <span>ดูผลงานทั้งหมด</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -131,20 +131,20 @@ export default function HomePage() {
       <section
         id="home-documents"
         aria-labelledby="home-documents-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
-          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 sm:mb-10">
             <h2
               id="home-documents-heading"
-              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+              className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
             >
               เอกสารเผยแพร่
             </h2>
 
             <Link
               href="/documents"
-              className="group inline-flex items-center gap-2 self-start border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:self-auto dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
+              className="group inline-flex shrink-0 items-center gap-2 border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
             >
               <span>ดูเอกสารทั้งหมด</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -170,20 +170,20 @@ export default function HomePage() {
       <section
         id="home-manuals"
         aria-labelledby="home-manuals-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
-          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 sm:mb-10">
             <h2
               id="home-manuals-heading"
-              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+              className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
             >
               คู่มือการใช้งาน
             </h2>
 
             <Link
               href="/manuals"
-              className="group inline-flex items-center gap-2 self-start border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:self-auto dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
+              className="group inline-flex shrink-0 items-center gap-2 border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
             >
               <span>ดูคู่มือทั้งหมด</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -206,20 +206,20 @@ export default function HomePage() {
       <section
         id="home-pr-media"
         aria-labelledby="home-pr-media-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
-          <div className="mb-10 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 border-b border-slate-200 pb-5 sm:mb-10 sm:pb-6 dark:border-dark-border">
             <h2
               id="home-pr-media-heading"
-              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+              className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
             >
               สื่อประชาสัมพันธ์
             </h2>
 
             <Link
               href="/pr-media"
-              className="group inline-flex items-center gap-2 self-start border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:self-auto dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
+              className="group inline-flex shrink-0 items-center gap-2 border-b border-navy-900 pb-1 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-300 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
             >
               <span>ดูสื่อประชาสัมพันธ์ทั้งหมด</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

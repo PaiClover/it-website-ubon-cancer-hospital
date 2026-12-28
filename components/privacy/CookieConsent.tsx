@@ -121,17 +121,17 @@ export function CookieConsent() {
           aria-label="การขอความยินยอมใช้คุกกี้ (Cookie Consent)"
           className="animate-banner-in fixed inset-x-0 bottom-0 z-50 border-t-2 border-navy-900 bg-canvas/98 backdrop-blur-sm dark:border-medical-400/60 dark:bg-dark-canvas/98"
         >
-          <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-5 text-center sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-8 lg:text-left">
             <div className="max-w-2xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-medical-600 dark:text-medical-400">
                 Cookie Notice · PDPA
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+              <p className="mt-1 text-pretty text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
                 เว็บไซต์นี้ใช้คุกกี้ที่จำเป็นและคุกกี้สถิติการเข้าชมแบบไม่ระบุตัวตน ท่านสามารถเลือกปรับแต่งได้ทุกเมื่อ
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:shrink-0">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:shrink-0 lg:justify-end">
               <button
                 type="button"
                 onClick={() => {

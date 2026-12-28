@@ -142,11 +142,11 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
         </ScrollReveal>
       )}
 
-      {/* แถวบน: หัวหน้างานเทคโนโลยีสารสนเทศ (จัดวางแบบภาพเด่นบทบรรณาธิการ) */}
+      {/* แถวบน: หัวหน้างานเทคโนโลยีสารสนเทศ (จัดกึ่งกลางบนมือถือ และเรียงแนวนอนบนจอใหญ่) */}
       {head && (
         <ScrollReveal delayMs={60}>
           <article
-            className={`flex flex-col items-start gap-6 border-b border-slate-200 sm:flex-row sm:items-center sm:gap-10 dark:border-dark-border ${
+            className={`flex flex-col items-center gap-6 border-b border-slate-200 text-center sm:flex-row sm:items-center sm:gap-10 sm:text-left dark:border-dark-border ${
               showHeader ? "py-10" : "pb-10 pt-2"
             }`}
           >
@@ -163,10 +163,10 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
                   {head.roleLabel}
                 </p>
               )}
-              <h3 className="mt-2 text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
+              <h3 className="mt-2 text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
                 {head.name}
               </h3>
-              <p className="mt-2 text-base font-medium text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-pretty text-base font-medium text-slate-600 dark:text-slate-300">
                 {head.position}
               </p>
             </div>
@@ -174,8 +174,8 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
         </ScrollReveal>
       )}
 
-      {/* แถวล่าง: ทีมบุคลากร 8 ท่าน (2 คอลัมน์บนมือถือ, 4 คอลัมน์บนจอใหญ่ ไร้การ์ดและกรอบ) */}
-      <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
+      {/* แถวล่าง: ทีมบุคลากร 8 ท่าน (2 คอลัมน์บนมือถือ, 4 คอลัมน์บนจอใหญ่ จัดชื่อและตำแหน่งกึ่งกลางใต้ภาพ) */}
+      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-4">
         {staff.map((member, index) => (
           <ScrollReveal key={member.id} delayMs={(index % 4) * 60}>
             <article className="group flex flex-col">
@@ -186,11 +186,11 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
                 }
               />
 
-              <div className="mt-3.5 border-t border-slate-200/80 pt-3 dark:border-dark-border">
-                <h3 className="text-sm font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-100 dark:group-hover:text-medical-300">
+              <div className="mt-3.5 border-t border-slate-200/80 pt-3 text-center dark:border-dark-border">
+                <h3 className="text-balance text-sm font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-100 dark:group-hover:text-medical-300">
                   {member.name}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+                <p className="mt-1 text-pretty text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
                   {member.position}
                 </p>
               </div>

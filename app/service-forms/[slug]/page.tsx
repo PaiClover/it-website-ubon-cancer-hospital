@@ -130,11 +130,11 @@ async function ServiceFormDetailContent({
               <span>Google Forms</span>
             </div>
 
-            <h1 className="mt-2 text-2xl font-bold leading-[1.32] tracking-tight text-navy-900 sm:mt-3 sm:text-4xl sm:leading-[1.26] lg:text-5xl lg:leading-[1.24] dark:text-slate-100">
+            <h1 className="mt-2 text-balance text-2xl font-bold leading-[1.32] tracking-tight text-navy-900 sm:mt-3 sm:text-4xl sm:leading-[1.26] lg:text-5xl lg:leading-[1.24] dark:text-slate-100">
               {form.title}
             </h1>
 
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base lg:text-lg dark:text-slate-300">
+            <p className="mt-2.5 text-pretty text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base lg:text-lg dark:text-slate-300">
               {form.description}
             </p>
           </div>
@@ -191,7 +191,7 @@ async function ServiceFormDetailContent({
 
         {/* รายละเอียดเพิ่มเติม (แสดงเมื่อมีการกรอกข้อมูลใน data/service-forms.ts) */}
         {form.details && form.details.length > 0 && (
-          <div className="mt-8 max-w-3xl space-y-5 text-sm leading-relaxed text-slate-700 sm:mt-10 sm:text-base dark:text-slate-200">
+          <div className="mx-auto mt-8 max-w-3xl space-y-5 text-pretty text-sm leading-[1.85] text-slate-700 sm:mt-10 sm:text-base sm:leading-[1.9] dark:text-slate-200">
             {form.details.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}

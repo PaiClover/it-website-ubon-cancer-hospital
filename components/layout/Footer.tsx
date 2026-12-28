@@ -63,14 +63,14 @@ export function Footer() {
 
       {/* แถบ Colophon ลิขสิทธิ์ นโยบายคุ้มครองข้อมูลส่วนบุคคล และการตั้งค่าคุกกี้ */}
       <div className="bg-[#E4EBF1] text-slate-700 dark:bg-[#111111] dark:text-slate-300">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-4 text-xs sm:px-6 lg:flex-row lg:items-center lg:px-8">
-          <p className="leading-relaxed">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-center text-xs sm:px-6 lg:flex-row lg:items-center lg:py-4 lg:text-left lg:px-8">
+          <p className="text-balance leading-relaxed">
             © <CopyrightYear /> {SITE_CONFIG.copyrightHolder}
           </p>
 
           <nav
             aria-label="นโยบายและความเป็นส่วนตัว"
-            className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4 lg:justify-end"
           >
             {FOOTER_LEGAL_LINKS.map((item) => (
               <Fragment key={item.href}>

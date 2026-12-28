@@ -22,25 +22,25 @@ export default function SearchPage() {
   return (
     <div className="flex flex-col">
       {/* ส่วนหัวหน้าสไตล์หัวเรื่องนิตยสาร */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-10 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-12 lg:pt-16">
+      <section className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-12 lg:px-8 lg:pb-12 lg:pt-16">
         <nav
           aria-label="ตำแหน่งหน้าปัจจุบัน"
           className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
         >
           <Link
             href="/"
-            className="transition-colors hover:text-navy-900 dark:hover:text-white"
+            className="shrink-0 transition-colors hover:text-navy-900 dark:hover:text-white"
           >
             หน้าแรก
           </Link>
-          <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
-          <span className="font-semibold text-medical-600 dark:text-medical-300">
+          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          <span className="truncate font-semibold text-medical-600 dark:text-medical-300">
             ค้นหาข้อมูล
           </span>
         </nav>
 
-        <div className="animate-hero-in mt-6 border-b border-slate-200 pb-8 dark:border-dark-border">
-          <h1 className="max-w-3xl text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
+        <div className="animate-hero-in mt-5 border-b border-slate-200 pb-6 sm:mt-6 sm:pb-8 dark:border-dark-border">
+          <h1 className="max-w-3xl text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
             ค้นหาข้อมูลในเว็บไซต์
           </h1>
         </div>

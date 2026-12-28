@@ -21,7 +21,7 @@ interface ContentRendererProps {
  */
 export function ContentRenderer({
   blocks,
-  className = "space-y-6 text-[15px] leading-[1.85] text-slate-700 sm:text-base sm:leading-[1.9] dark:text-slate-300",
+  className = "mx-auto max-w-3xl space-y-6 text-pretty text-[15px] leading-[1.85] text-slate-700 sm:text-base sm:leading-[1.95] dark:text-slate-300",
 }: ContentRendererProps) {
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
 

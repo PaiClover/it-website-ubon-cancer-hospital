@@ -50,25 +50,25 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col">
       {/* ส่วนหัวหน้าสไตล์หัวเรื่องนิตยสาร */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-10 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-14 lg:pt-16">
+      <section className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-12 lg:px-8 lg:pb-14 lg:pt-16">
         <nav
           aria-label="ตำแหน่งหน้าปัจจุบัน"
           className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
         >
           <Link
             href="/"
-            className="transition-colors hover:text-navy-900 dark:hover:text-white"
+            className="shrink-0 transition-colors hover:text-navy-900 dark:hover:text-white"
           >
             หน้าแรก
           </Link>
-          <ChevronRightIcon className="h-3.5 w-3.5 text-slate-400" />
-          <span className="font-semibold text-medical-600 dark:text-medical-300">
+          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          <span className="truncate font-semibold text-medical-600 dark:text-medical-300">
             เกี่ยวกับหน่วยงาน
           </span>
         </nav>
 
-        <div className="animate-hero-in mt-6 border-b border-slate-200 pb-8 dark:border-dark-border">
-          <h1 className="max-w-3xl text-3xl font-bold leading-[1.28] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
+        <div className="animate-hero-in mt-5 border-b border-slate-200 pb-6 sm:mt-6 sm:pb-8 dark:border-dark-border">
+          <h1 className="max-w-3xl text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
             {ABOUT_INTRO.heading}
           </h1>
         </div>
@@ -84,15 +84,15 @@ export default function AboutPage() {
       {/* 01 · ข้อความแนะนำหน่วยงาน + ลำดับโครงสร้างสังกัด */}
       <section
         id="overview"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-14 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-20"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-20"
       >
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           <ScrollReveal className="lg:col-span-7">
-            <h2 className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
+            <h2 className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
               บทบาทหน้าที่ของหน่วยงาน
             </h2>
 
-            <div className="mt-6 space-y-5 text-[15px] leading-[1.85] text-slate-700 sm:text-base sm:leading-[1.9] dark:text-slate-300">
+            <div className="mt-5 space-y-5 text-pretty text-[15px] leading-[1.85] text-slate-700 sm:mt-6 sm:text-base sm:leading-[1.9] dark:text-slate-300">
               <p className="text-base font-semibold leading-relaxed text-navy-900 sm:text-lg dark:text-slate-100">
                 {ABOUT_INTRO.summary}
               </p>
@@ -158,22 +158,22 @@ export default function AboutPage() {
       {/* 02 · วิสัยทัศน์และพันธกิจ (จัดวางแบบ Pull-Quote นิตยสารและรายการคั่นเส้นบาง) */}
       <section
         id="vision-mission"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* วิสัยทัศน์ (Pull Quote) */}
           <ScrollReveal className="lg:col-span-5">
             <h2 className="text-xl font-bold leading-snug text-navy-900 dark:text-slate-100">
               {ABOUT_INTRO.vision.title}
             </h2>
-            <blockquote className="mt-5 border-l-2 border-medical-600 pl-6 text-xl font-bold leading-[1.6] text-navy-900 sm:text-2xl dark:border-medical-300 dark:text-slate-100">
+            <blockquote className="mt-5 border-l-2 border-medical-600 pl-5 text-balance text-lg font-bold leading-[1.65] text-navy-900 sm:pl-6 sm:text-2xl sm:leading-[1.6] dark:border-medical-300 dark:text-slate-100">
               “{ABOUT_INTRO.vision.content}”
             </blockquote>
           </ScrollReveal>
 
           {/* พันธกิจหลัก */}
           <ScrollReveal delayMs={90} className="lg:col-span-7">
-            <h2 className="text-2xl font-bold leading-[1.3] text-navy-900 sm:text-3xl dark:text-slate-100">
+            <h2 className="text-balance text-2xl font-bold leading-[1.3] text-navy-900 sm:text-3xl dark:text-slate-100">
               พันธกิจหลักของหน่วยงาน
             </h2>
 
@@ -186,7 +186,7 @@ export default function AboutPage() {
                   <span className="text-xs font-bold text-medical-600 dark:text-medical-400">
                     0{idx + 1}
                   </span>
-                  <p className="text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+                  <p className="text-pretty text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
                     {mission}
                   </p>
                 </li>
@@ -199,20 +199,20 @@ export default function AboutPage() {
       {/* 03 · ขอบเขตภารกิจและงานบริการหลัก 4 ด้าน */}
       <section
         id="responsibilities"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
-          <h2 className="max-w-2xl text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100">
+          <h2 className="max-w-2xl text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100">
             ขอบเขตภารกิจและงานบริการ
           </h2>
         </ScrollReveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 sm:mt-12 sm:gap-y-12 md:grid-cols-2">
           {CORE_RESPONSIBILITIES.map((area, index) => (
             <ScrollReveal key={area.id} delayMs={index * 60}>
               <article className="border-t border-slate-200 pt-6 dark:border-dark-border">
                 <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-lg font-bold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
+                  <h3 className="text-balance text-lg font-bold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
                     {area.title}
                   </h3>
                   <span className="shrink-0 text-medical-600 dark:text-medical-400">
@@ -220,7 +220,7 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {area.description}
                 </p>
 
@@ -228,7 +228,7 @@ export default function AboutPage() {
                   {area.items.map((point) => (
                     <li
                       key={point}
-                      className="flex items-baseline gap-2.5 text-sm text-slate-700 dark:text-slate-300"
+                      className="flex items-baseline gap-2.5 text-pretty text-sm text-slate-700 dark:text-slate-300"
                     >
                       <span className="text-xs text-medical-600 dark:text-medical-400">
                         —
@@ -246,22 +246,22 @@ export default function AboutPage() {
       {/* 05 · หลักการและมาตรฐานการดำเนินงาน */}
       <section
         id="standards"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
           <div>
-            <h2 className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100">
+            <h2 className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100">
               มาตรฐานการดำเนินงาน
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 border-y border-slate-200 py-10 sm:grid-cols-2 lg:grid-cols-4 dark:border-dark-border">
+          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 border-y border-slate-200 py-8 sm:mt-10 sm:grid-cols-2 sm:py-10 lg:grid-cols-4 dark:border-dark-border">
             {DIGITAL_STANDARDS.map((std) => (
               <div key={std.title}>
-                <h3 className="text-base font-bold text-navy-900 dark:text-slate-100">
+                <h3 className="text-balance text-base font-bold text-navy-900 dark:text-slate-100">
                   {std.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2 text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {std.description}
                 </p>
               </div>

@@ -34,7 +34,9 @@ export function LineQrContact({
   }, []);
 
   return (
-    <div className={className}>
+    <div
+      className={`flex flex-col items-center text-center sm:items-start sm:text-left ${className}`}
+    >
       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
         {label}
       </p>

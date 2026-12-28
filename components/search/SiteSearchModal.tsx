@@ -476,14 +476,8 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
           )}
         </div>
 
-        {/* แถบคำแนะนำคีย์ลัดและลิงก์ไปหน้าค้นหาแบบเต็ม */}
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3.5 text-xs text-slate-500 sm:px-6 dark:border-dark-border dark:text-slate-400">
-          <div className="hidden items-center gap-4 text-xs sm:flex">
-            <span>↑↓ เลือก</span>
-            <span>Enter เปิดดู</span>
-            <span>Esc ปิด</span>
-          </div>
-
+        {/* ลิงก์ไปหน้าค้นหาแบบเต็ม */}
+        <div className="flex shrink-0 items-center justify-end border-t border-slate-200 px-5 py-3.5 text-xs sm:px-6 dark:border-dark-border">
           <Link
             href={fullSearchHref}
             onNavigate={handleClose}
