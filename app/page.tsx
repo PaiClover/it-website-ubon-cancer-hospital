@@ -54,10 +54,10 @@ export default function HomePage() {
       <section
         id="home-news"
         aria-labelledby="home-news-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24"
+        className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 pb-6 pt-10 sm:px-6 sm:pb-8 sm:pt-12 lg:scroll-mt-20 lg:px-8 lg:pb-10 lg:pt-14"
       >
         <ScrollReveal>
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-10">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-6">
             <h2
               id="home-news-heading"
               className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
@@ -84,10 +84,10 @@ export default function HomePage() {
       <section
         id="home-pr-media"
         aria-labelledby="home-pr-media-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 py-6 sm:px-6 sm:py-8 lg:scroll-mt-20 lg:px-8 lg:py-10"
       >
         <ScrollReveal>
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-10">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-6">
             <h2
               id="home-pr-media-heading"
               className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
@@ -114,10 +114,10 @@ export default function HomePage() {
       <section
         id="home-portfolio"
         aria-labelledby="home-portfolio-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 py-6 sm:px-6 sm:py-8 lg:scroll-mt-20 lg:px-8 lg:py-10"
       >
         <ScrollReveal>
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-10">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-6">
             <h2
               id="home-portfolio-heading"
               className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
@@ -147,10 +147,10 @@ export default function HomePage() {
       <section
         id="home-manuals"
         aria-labelledby="home-manuals-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 py-6 sm:px-6 sm:py-8 lg:scroll-mt-20 lg:px-8 lg:py-10"
       >
         <ScrollReveal>
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-10">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-6">
             <h2
               id="home-manuals-heading"
               className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
@@ -183,10 +183,10 @@ export default function HomePage() {
       <section
         id="home-documents"
         aria-labelledby="home-documents-heading"
-        className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+        className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 pb-12 pt-6 sm:px-6 sm:pb-14 sm:pt-8 lg:scroll-mt-20 lg:px-8 lg:pb-16 lg:pt-10"
       >
         <ScrollReveal>
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-10">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-6">
             <h2
               id="home-documents-heading"
               className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"

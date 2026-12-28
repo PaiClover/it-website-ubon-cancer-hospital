@@ -384,7 +384,7 @@ export function EditorialSlider({
 
       {/* แถบควบคุมเลื่อนซ้าย–ขวาแบบเรียบ คั่นด้วยพื้นที่ว่างและเส้นบาง */}
       {pageCount > 1 && (
-        <div className="mt-8 flex items-center justify-between gap-4">
+        <div className="mt-5 flex items-center justify-between gap-4">
           {/* เส้นบอกตำแหน่งหน้าสไลด์ */}
           <div className="flex items-center gap-2">
             {Array.from({ length: pageCount }, (_, idx) => {

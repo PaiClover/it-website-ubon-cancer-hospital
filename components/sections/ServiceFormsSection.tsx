@@ -9,11 +9,11 @@ export function ServiceFormsSection() {
     <section
       id="home-service-forms"
       aria-labelledby="home-service-forms-heading"
-      className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+      className="mx-auto w-full max-w-7xl scroll-mt-32 px-4 py-6 sm:px-6 sm:py-8 lg:scroll-mt-20 lg:px-8 lg:py-10"
     >
       {/* ส่วนหัวหมวดแบบฟอร์มขอใช้บริการ */}
       <ScrollReveal>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-10">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:mb-6">
           <h2
             id="home-service-forms-heading"
             className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
