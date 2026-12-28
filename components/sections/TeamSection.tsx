@@ -96,7 +96,11 @@ function MemberAvatar({
   );
 }
 
-export function TeamSection() {
+interface TeamSectionProps {
+  showHeader?: boolean;
+}
+
+export function TeamSection({ showHeader = true }: TeamSectionProps) {
   const head = getTeamHead();
   const staff = getTeamStaff();
   const [previewMember, setPreviewMember] = useState<TeamMember | null>(null);
@@ -110,43 +114,54 @@ export function TeamSection() {
   return (
     <section
       id="team"
-      aria-labelledby="team-section-heading"
-      className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+      aria-labelledby={showHeader ? "team-section-heading" : undefined}
+      aria-label={showHeader ? undefined : "รายชื่อบุคลากรงานเทคโนโลยีสารสนเทศ"}
+      className={
+        showHeader
+          ? "mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
+          : "mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24"
+      }
     >
       {/* ส่วนหัวหมวดบุคลากร */}
-      <ScrollReveal>
-        <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
-          <div className="max-w-2xl">
-            <h2
-              id="team-section-heading"
-              className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-            >
-              บุคลากรงานเทคโนโลยีสารสนเทศ
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-              ทีมงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์
-              {hasAnyPhoto && (
-                <span className="ml-1.5 text-medical-600 dark:text-medical-300">
-                  (คลิกที่รูปเพื่อขยาย)
-                </span>
-              )}
+      {showHeader && (
+        <ScrollReveal>
+          <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
+            <div className="max-w-2xl">
+              <h2
+                id="team-section-heading"
+                className="text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
+              >
+                บุคลากรงานเทคโนโลยีสารสนเทศ
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+                ทีมงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์
+                {hasAnyPhoto && (
+                  <span className="ml-1.5 text-medical-600 dark:text-medical-300">
+                    (คลิกที่รูปเพื่อขยาย)
+                  </span>
+                )}
+              </p>
+            </div>
+
+            <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+              บุคลากรทั้งหมด{" "}
+              <span className="text-base font-bold text-medical-600 dark:text-medical-300">
+                {TEAM_MEMBERS.length}
+              </span>{" "}
+              ท่าน
             </p>
           </div>
-
-          <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-            บุคลากรทั้งหมด{" "}
-            <span className="text-base font-bold text-medical-600 dark:text-medical-300">
-              {TEAM_MEMBERS.length}
-            </span>{" "}
-            ท่าน
-          </p>
-        </div>
-      </ScrollReveal>
+        </ScrollReveal>
+      )}
 
       {/* แถวบน: หัวหน้างานเทคโนโลยีสารสนเทศ (จัดวางแบบภาพเด่นบทบรรณาธิการ) */}
       {head && (
         <ScrollReveal delayMs={60}>
-          <article className="flex flex-col items-start gap-6 border-b border-slate-200 py-10 sm:flex-row sm:items-center sm:gap-10 dark:border-dark-border">
+          <article
+            className={`flex flex-col items-start gap-6 border-b border-slate-200 sm:flex-row sm:items-center sm:gap-10 dark:border-dark-border ${
+              showHeader ? "py-10" : "pb-10 pt-2"
+            }`}
+          >
             <MemberAvatar
               member={head}
               onPreview={

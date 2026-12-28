@@ -73,7 +73,7 @@ export function HomeHero() {
               ·
             </span>
             <Link
-              href="/about#team"
+              href="/team"
               className="font-medium text-medical-300 underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               บุคลากร IT {TEAM_MEMBERS.length} ท่าน

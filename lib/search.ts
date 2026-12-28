@@ -165,7 +165,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
       description: member.roleLabel
         ? `${member.roleLabel} · ${member.position}`
         : `${member.position} · ${SITE_CONFIG.shortName}`,
-      href: "/about#team",
+      href: "/team",
       category: "บุคลากรงานเทคโนโลยีสารสนเทศ",
       meta: member.roleLabel ?? member.position,
       keywords: [
@@ -316,6 +316,12 @@ function buildSearchIndex(): readonly SearchDocument[] {
               ? ["ผลงาน", "โครงการ", "นวัตกรรม"]
               : [item.label],
     })),
+    {
+      href: "/team",
+      label: "บุคลากร",
+      description: "ทำเนียบบุคลากรงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์",
+      keywords: ["บุคลากร", "เจ้าหน้าที่", "ทีมงาน", "หัวหน้างานเทคโนโลยีสารสนเทศ"],
+    },
     {
       href: "/documents",
       label: "เอกสารเผยแพร่",

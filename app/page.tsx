@@ -18,7 +18,7 @@ import { ServiceFormsSection } from "@/components/sections/ServiceFormsSection";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
-const HOME_SLIDER_LIMIT = 6;
+const HOME_SLIDER_LIMIT = 9;
 
 export default function HomePage() {
   const allNews = getAllNews();
@@ -28,7 +28,6 @@ export default function HomePage() {
 
   const homeNews = allNews.slice(0, HOME_SLIDER_LIMIT);
   const homePortfolio = allPortfolio.slice(0, HOME_SLIDER_LIMIT);
-  const homeManuals = USER_MANUALS.slice(0, HOME_SLIDER_LIMIT);
   const homePrMedia = prMediaItems.slice(0, HOME_SLIDER_LIMIT);
 
   const homeJumpItems: readonly SectionJumpItem[] = [
@@ -172,7 +171,6 @@ export default function HomePage() {
           <DocumentsBoard
             items={publicDocuments}
             showFilters
-            maxSliderItems={HOME_SLIDER_LIMIT}
             detailBasePath="/documents"
             detailLinkLabel="เปิดหน้าเนื้อหาเอกสาร"
             sliderAriaLabel="สไลเดอร์เอกสารเผยแพร่"
@@ -215,9 +213,8 @@ export default function HomePage() {
 
         <ScrollReveal delayMs={80}>
           <DocumentsBoard
-            items={homeManuals}
+            items={USER_MANUALS}
             showFilters={false}
-            maxSliderItems={HOME_SLIDER_LIMIT}
             detailBasePath="/manuals"
             detailLinkLabel="เปิดหน้าเนื้อหาคู่มือ"
             sliderAriaLabel="สไลเดอร์คู่มือการใช้งาน"

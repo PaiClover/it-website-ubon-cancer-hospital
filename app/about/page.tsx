@@ -8,15 +8,12 @@ import {
   type ResponsibilityIconKey,
 } from "@/data/about";
 import { SITE_CONFIG } from "@/data/site";
-import { TEAM_MEMBERS } from "@/data/team";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
   PageSectionNav,
   type SectionJumpItem,
 } from "@/components/sections/PageSectionNav";
-import { TeamSection } from "@/components/sections/TeamSection";
 import {
-  ArrowRightIcon,
   ChevronRightIcon,
   CodeIcon,
   HeadsetIcon,
@@ -27,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: "เกี่ยวกับหน่วยงาน",
   description:
-    "ข้อมูลแนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี วิสัยทัศน์ พันธกิจ บุคลากร และขอบเขตงานบริการ",
+    "ข้อมูลแนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี วิสัยทัศน์ พันธกิจ และขอบเขตงานบริการ",
 };
 
 function ResponsibilityIcon({ icon }: { icon: ResponsibilityIconKey }) {
@@ -47,7 +44,6 @@ export default function AboutPage() {
   const jumpItems: readonly SectionJumpItem[] = [
     { id: "overview", label: "แนะนำหน่วยงาน" },
     { id: "vision-mission", label: "วิสัยทัศน์ & พันธกิจ" },
-    { id: "team", label: "บุคลากร", badge: String(TEAM_MEMBERS.length) },
     { id: "responsibilities", label: "ขอบเขตบริการ" },
     { id: "standards", label: "มาตรฐานการทำงาน" },
   ];
@@ -219,10 +215,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 03 · บุคลากรงานเทคโนโลยีสารสนเทศ (จำนวน 9 ท่าน) */}
-      <TeamSection />
-
-      {/* 04 · ขอบเขตภารกิจและงานบริการหลัก 4 ด้าน */}
+      {/* 03 · ขอบเขตภารกิจและงานบริการหลัก 4 ด้าน */}
       <section
         id="responsibilities"
         className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
@@ -305,34 +298,6 @@ export default function AboutPage() {
                 </p>
               </div>
             ))}
-          </div>
-
-          {/* ลิงก์เชื่อมต่อไปยังส่วนอื่น */}
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <p className="text-sm font-semibold text-navy-900 dark:text-slate-100">
-              สำรวจส่วนอื่นของหน่วยงาน
-            </p>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Link
-                href="/portfolio"
-                className="group inline-flex items-center gap-1.5 border-b-2 border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
-              >
-                <span>ชมบอร์ดผลงาน</span>
-                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/news"
-                className="border-b border-slate-400 pb-0.5 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-dark-border dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
-              >
-                ข่าวสารล่าสุด
-              </Link>
-              <Link
-                href="/contact"
-                className="border-b border-slate-400 pb-0.5 text-sm font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-dark-border dark:text-slate-200 dark:hover:border-medical-300 dark:hover:text-medical-300"
-              >
-                ติดต่อหน่วยงาน
-              </Link>
-            </div>
           </div>
         </ScrollReveal>
       </section>

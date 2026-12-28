@@ -32,8 +32,6 @@ interface DocumentsBoardProps {
   detailLinkLabel?: string;
   /** จำนวนรายการต่อหน้าในโหมดตาราง (grid) */
   pageSize?: number;
-  /** จำกัดจำนวนรายการสูงสุดในโหมดสไลเดอร์ (slider) เช่น หน้าแรกแสดงล่าสุด 6 รายการ */
-  maxSliderItems?: number;
   /** คำอธิบายสำหรับโปรแกรมอ่านหน้าจอของแถบสไลเดอร์ */
   sliderAriaLabel?: string;
 }
@@ -45,7 +43,6 @@ export function DocumentsBoard({
   detailBasePath,
   detailLinkLabel = "เปิดหน้าเนื้อหาเอกสาร",
   pageSize = 6,
-  maxSliderItems,
   sliderAriaLabel = "สไลเดอร์เอกสารเผยแพร่",
 }: DocumentsBoardProps) {
   const boardRef = useRef<HTMLDivElement>(null);
@@ -90,10 +87,6 @@ export function DocumentsBoard({
       : items.filter((item) => item.category === selectedCategory);
 
   const hasCoverImages = filteredItems.some((item) => Boolean(item.coverImage));
-
-  const sliderItems = maxSliderItems
-    ? filteredItems.slice(0, maxSliderItems)
-    : filteredItems;
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / pageSize));
   const safePage = Math.min(Math.max(currentPage, 1), totalPages);
@@ -344,7 +337,7 @@ export function DocumentsBoard({
         </p>
       ) : layout === "slider" ? (
         <EditorialSlider key={selectedCategory} ariaLabel={sliderAriaLabel}>
-          {sliderItems.map((doc, index) => renderCard(doc, index, true))}
+          {filteredItems.map((doc, index) => renderCard(doc, index, true))}
         </EditorialSlider>
       ) : (
         <>

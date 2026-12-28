@@ -32,9 +32,19 @@ export const NAVBAR_ITEMS: readonly NavbarItem[] = [
     href: "/",
   },
   {
-    type: "link",
-    label: "เกี่ยวกับหน่วยงาน",
-    href: "/about",
+    type: "dropdown",
+    id: "about",
+    label: "แนะนำหน่วยงาน",
+    items: [
+      {
+        label: "เกี่ยวกับหน่วยงาน",
+        href: "/about",
+      },
+      {
+        label: "บุคลากร",
+        href: "/team",
+      },
+    ],
   },
   {
     type: "dropdown",

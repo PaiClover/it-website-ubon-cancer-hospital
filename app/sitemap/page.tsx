@@ -25,7 +25,7 @@ export default function SitemapPage() {
   const prMediaItems = getAllPrMedia();
   const totalUrls =
     PRIMARY_NAV_ITEMS.length +
-    6 +
+    7 +
     newsItems.length +
     portfolioItems.length +
     publicDocuments.length +
@@ -104,6 +104,24 @@ export default function SitemapPage() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/team"
+                    className="group flex items-baseline justify-between gap-4 py-4 transition-colors"
+                  >
+                    <div>
+                      <p className="text-base font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-100 dark:group-hover:text-medical-300">
+                        บุคลากร
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                        ทำเนียบบุคลากรงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                      /team
+                    </span>
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/documents"
