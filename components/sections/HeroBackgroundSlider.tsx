@@ -73,7 +73,6 @@ export function HeroBackgroundSlider({
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
           {images.map((slide, index) => {
             const isActive = index === safeIndex;
-            const isSvg = slide.src.toLowerCase().endsWith(".svg");
 
             return (
               <div
@@ -88,7 +87,7 @@ export function HeroBackgroundSlider({
                   fill
                   priority={index === 0}
                   sizes="100vw"
-                  unoptimized={isSvg}
+                  unoptimized
                   className={`object-cover transition-transform duration-[6500ms] ease-out motion-reduce:transform-none ${
                     isActive ? "scale-[1.04]" : "scale-100"
                   }`}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#FFF2E1"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#A86200" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#A86200" stroke-opacity="0.18" stroke-width="1.5"/>
+  <line x1="720" y1="0" x2="720" y2="720" stroke="#A86200" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#1B746C"/>
+
+  <!-- Left editorial typography -->
+  <rect x="84" y="176" width="232" height="34" fill="#1B746C"/>
+  <text x="102" y="199" fill="#FFFFFF" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.6">IT NEWS · WI-FI 6</text>
+
+  <text x="84" y="286" fill="#111111" font-family="system-ui, sans-serif" font-size="48" font-weight="800">ขยายสัญญาณ Wi-Fi 6</text>
+  <text x="84" y="348" fill="#1B746C" font-family="system-ui, sans-serif" font-size="42" font-weight="800">ครอบคลุมหอผู้ป่วยใน</text>
+  <text x="84" y="406" fill="#4A4A4A" font-family="system-ui, sans-serif" font-size="22">รองรับการใช้งานอุปกรณ์การแพทย์และรถเข็นคอมพิวเตอร์ไร้สาย</text>
+
+  <line x1="84" y1="454" x2="620" y2="454" stroke="#A86200" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="84" y="494" fill="#A86200" font-family="monospace" font-size="16" font-weight="700">802.11AX · SECURE VLAN · UBCH WIFI</text>
+  <text x="84" y="528" fill="#4A4A4A" font-family="system-ui, sans-serif" font-size="16">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat Wi-Fi 6 architectural emblem -->
+  <g transform="translate(772, 174)">
+    <rect x="0" y="0" width="424" height="368" fill="#FFFFFF" stroke="#1B746C" stroke-width="2.5"/>
+    <!-- Concentric wireless arcs -->
+    <path d="M92 174 A156 156 0 0 1 332 174" stroke="#2EC4B6" stroke-width="10" stroke-linecap="round"/>
+    <path d="M132 212 A106 106 0 0 1 292 212" stroke="#1B746C" stroke-width="10" stroke-linecap="round"/>
+    <path d="M170 248 A58 58 0 0 1 254 248" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="212" cy="278" r="14" fill="#124E48"/>
+
+    <!-- Status footer bar -->
+    <rect x="24" y="310" width="376" height="36" fill="#124E48"/>
+    <text x="212" y="333" text-anchor="middle" fill="#FFBF69" font-family="monospace" font-size="14" font-weight="800" letter-spacing="1.4">WI-FI 6 · IPD &amp; CLINICAL ZONES</text>
+  </g>
+</svg>

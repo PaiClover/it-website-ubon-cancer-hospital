@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <rect width="512" height="512" fill="#F4FCFC"/>
+  <rect x="48" y="48" width="416" height="416" rx="44" fill="#124E48"/>
+  <!-- Monitor / HIS terminal -->
+  <rect x="108" y="128" width="296" height="204" rx="20" fill="#FFFFFF"/>
+  <rect x="128" y="148" width="256" height="164" rx="10" fill="#092724"/>
+  <!-- Medical cross badge inside screen -->
+  <rect x="218" y="182" width="76" height="76" rx="16" fill="#1B746C"/>
+  <rect x="248" y="198" width="16" height="44" rx="4" fill="#FFFFFF"/>
+  <rect x="234" y="212" width="44" height="16" rx="4" fill="#FFFFFF"/>
+  <!-- User status bar -->
+  <rect x="164" y="276" width="184" height="14" rx="7" fill="#2EC4B6"/>
+  <!-- Monitor stand -->
+  <rect x="228" y="332" width="56" height="24" fill="#CBF3F0"/>
+  <rect x="184" y="354" width="144" height="14" rx="7" fill="#FF9F1C"/>
+  <text x="256" y="420" text-anchor="middle" fill="#CBF3F0" font-family="monospace" font-size="22" font-weight="800" letter-spacing="1.5">HIS ACCESS</text>
+</svg>

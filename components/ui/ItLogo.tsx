@@ -20,14 +20,14 @@ const SIZE_MAP = {
     px: 36,
     gap: "gap-2.5",
     title: "text-sm",
-    subtitle: "text-[11px] font-normal",
+    subtitle: "text-[11px] font-medium",
   },
   md: {
     box: "h-11 w-11",
     px: 44,
     gap: "gap-3",
     title: "text-base",
-    subtitle: "text-xs font-normal",
+    subtitle: "text-xs font-semibold",
   },
   lg: {
     box: "h-14 w-14 sm:h-16 sm:w-16",
@@ -56,7 +56,7 @@ export function ItLogo({
       : dims.title;
   const subtitleClass =
     compactOnMobile && size === "md"
-      ? "text-[10px] font-normal sm:text-xs"
+      ? "text-[11px] font-semibold sm:text-xs"
       : dims.subtitle;
 
   return (
@@ -89,8 +89,8 @@ export function ItLogo({
           <span
             className={`truncate ${subtitleClass} ${
               inverted
-                ? "text-white/90"
-                : "text-slate-600 dark:text-medical-300"
+                ? "text-white/95"
+                : "text-slate-700 dark:text-medical-300"
             }`}
           >
             {hospitalName}

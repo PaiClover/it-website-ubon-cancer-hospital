@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#092724"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#2EC4B6" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#2EC4B6" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#2EC4B6"/>
+
+  <!-- Left copy -->
+  <rect x="84" y="176" width="248" height="34" fill="#2EC4B6"/>
+  <text x="102" y="199" fill="#092724" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.6">SHOWCASE · RADIOLOGY</text>
+
+  <text x="84" y="286" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="48" font-weight="800">PACS &amp; Referral Link</text>
+  <text x="84" y="348" fill="#FFBF69" font-family="system-ui, sans-serif" font-size="40" font-weight="800">เชื่อมโยงภาพถ่ายรังสี</text>
+  <text x="84" y="406" fill="#CBF3F0" font-family="system-ui, sans-serif" font-size="22">รับ–ส่งภาพถ่าย CT/MRI/X-Ray รวดเร็วปลอดภัยกับโรงพยาบาลเครือข่าย</text>
+
+  <line x1="84" y1="454" x2="620" y2="454" stroke="#2EC4B6" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="84" y="494" fill="#FF9F1C" font-family="monospace" font-size="16" font-weight="700">DICOM FAST VIEW · ENCRYPTED REFERRAL</text>
+  <text x="84" y="528" fill="#CBF3F0" fill-opacity="0.75" font-family="system-ui, sans-serif" font-size="16">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat PACS viewer graphic -->
+  <g transform="translate(744, 174)">
+    <rect x="0" y="0" width="452" height="368" fill="#124E48" stroke="#2EC4B6" stroke-width="2.5"/>
+    <rect x="22" y="22" width="270" height="324" fill="#092724" stroke="#2EC4B6" stroke-opacity="0.6" stroke-width="1.5"/>
+    <!-- Geometric scan frame -->
+    <circle cx="157" cy="184" r="88" stroke="#2EC4B6" stroke-width="3" stroke-dasharray="10 6"/>
+    <circle cx="157" cy="184" r="50" stroke="#FF9F1C" stroke-width="3"/>
+    <line x1="157" y1="74" x2="157" y2="294" stroke="#CBF3F0" stroke-opacity="0.4" stroke-width="1.5"/>
+    <line x1="47" y1="184" x2="267" y2="184" stroke="#CBF3F0" stroke-opacity="0.4" stroke-width="1.5"/>
+    <rect x="139" y="166" width="36" height="36" fill="#1B746C"/>
+    <line x1="157" y1="174" x2="157" y2="194" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="147" y1="184" x2="167" y2="184" stroke="#FFFFFF" stroke-width="4"/>
+
+    <!-- Side metadata tiles -->
+    <rect x="312" y="22" width="118" height="94" fill="#092724"/>
+    <text x="328" y="52" fill="#CBF3F0" font-family="monospace" font-size="12" font-weight="700">MODALITY</text>
+    <text x="328" y="90" fill="#FF9F1C" font-family="monospace" font-size="24" font-weight="800">CT/MRI</text>
+
+    <rect x="312" y="136" width="118" height="94" fill="#092724"/>
+    <text x="328" y="166" fill="#CBF3F0" font-family="monospace" font-size="12" font-weight="700">TRANSFER</text>
+    <text x="328" y="204" fill="#2EC4B6" font-family="monospace" font-size="22" font-weight="800">TLS 1.3</text>
+
+    <rect x="312" y="250" width="118" height="96" fill="#1B746C"/>
+    <text x="328" y="282" fill="#CBF3F0" font-family="monospace" font-size="12" font-weight="700">NETWORK</text>
+    <text x="328" y="320" fill="#FFFFFF" font-family="monospace" font-size="22" font-weight="800">10 Gbps</text>
+  </g>
+</svg>

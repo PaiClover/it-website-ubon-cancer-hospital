@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <rect width="512" height="512" fill="#F4FCFC"/>
+  <rect x="48" y="48" width="416" height="416" rx="44" fill="#092724"/>
+  <!-- Server / NAS drive bays -->
+  <rect x="116" y="132" width="280" height="72" rx="14" fill="#124E48" stroke="#2EC4B6" stroke-width="4"/>
+  <circle cx="154" cy="168" r="10" fill="#2EC4B6"/>
+  <rect x="184" y="162" width="160" height="12" rx="6" fill="#CBF3F0"/>
+
+  <rect x="116" y="220" width="280" height="72" rx="14" fill="#124E48" stroke="#FF9F1C" stroke-width="4"/>
+  <circle cx="154" cy="256" r="10" fill="#FF9F1C"/>
+  <rect x="184" y="250" width="136" height="12" rx="6" fill="#FFBF69"/>
+
+  <rect x="116" y="308" width="280" height="56" rx="14" fill="#1B746C"/>
+  <circle cx="154" cy="336" r="9" fill="#FFFFFF"/>
+  <rect x="184" y="330" width="176" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.9"/>
+
+  <text x="256" y="418" text-anchor="middle" fill="#2EC4B6" font-family="monospace" font-size="22" font-weight="800" letter-spacing="1.5">NAS STORAGE</text>
+</svg>

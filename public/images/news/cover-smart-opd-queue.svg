@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <rect width="1280" height="720" fill="#092724"/>
+  <line x1="0" y1="120" x2="1280" y2="120" stroke="#2EC4B6" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="0" y1="600" x2="1280" y2="600" stroke="#2EC4B6" stroke-opacity="0.16" stroke-width="1.5"/>
+  <line x1="720" y1="0" x2="720" y2="720" stroke="#2EC4B6" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="0" y="0" width="14" height="720" fill="#FF9F1C"/>
+
+  <!-- Left editorial typography -->
+  <rect x="84" y="176" width="246" height="34" fill="#FF9F1C"/>
+  <text x="102" y="199" fill="#092724" font-family="monospace" font-size="15" font-weight="800" letter-spacing="1.6">IT NEWS · INNOVATION</text>
+
+  <text x="84" y="286" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="48" font-weight="800">Smart OPD Queue</text>
+  <text x="84" y="348" fill="#FFBF69" font-family="system-ui, sans-serif" font-size="42" font-weight="800">ระบบแจ้งเตือนคิวตรวจ</text>
+  <text x="84" y="406" fill="#CBF3F0" font-family="system-ui, sans-serif" font-size="22">เชื่อมโยงคิวผู้ป่วยนอกและจุดรับยา ลดความแออัดในคลินิก</text>
+
+  <line x1="84" y1="454" x2="620" y2="454" stroke="#2EC4B6" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="84" y="494" fill="#2EC4B6" font-family="monospace" font-size="16" font-weight="700">DIGITAL QUEUE · REAL-TIME DISPLAY</text>
+  <text x="84" y="528" fill="#CBF3F0" fill-opacity="0.75" font-family="system-ui, sans-serif" font-size="16">งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี</text>
+
+  <!-- Right flat queue board graphic -->
+  <g transform="translate(764, 174)">
+    <rect x="0" y="0" width="436" height="368" fill="#124E48" stroke="#2EC4B6" stroke-width="2.5"/>
+    <rect x="0" y="0" width="436" height="54" fill="#1B746C"/>
+    <text x="26" y="34" fill="#FFFFFF" font-family="monospace" font-size="16" font-weight="800" letter-spacing="1.4">OPD QUEUE MONITOR</text>
+    <circle cx="396" cy="27" r="7" fill="#FF9F1C"/>
+
+    <!-- Queue rows -->
+    <rect x="24" y="78" width="388" height="72" fill="#092724" stroke="#FF9F1C" stroke-width="2"/>
+    <text x="44" y="108" fill="#FFBF69" font-family="monospace" font-size="13" font-weight="700">NOW SERVING · ROOM 02</text>
+    <text x="44" y="138" fill="#FFFFFF" font-family="monospace" font-size="26" font-weight="800">A-108</text>
+    <rect x="288" y="98" width="104" height="32" fill="#FF9F1C"/>
+    <text x="340" y="119" text-anchor="middle" fill="#092724" font-family="monospace" font-size="13" font-weight="800">CALLING</text>
+
+    <rect x="24" y="170" width="388" height="68" fill="#092724" stroke="#2EC4B6" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="44" y="198" fill="#CBF3F0" font-family="monospace" font-size="13" font-weight="700">NEXT · PHARMACY 01</text>
+    <text x="44" y="226" fill="#2EC4B6" font-family="monospace" font-size="24" font-weight="800">P-204</text>
+    <text x="392" y="214" text-anchor="end" fill="#CBF3F0" font-family="monospace" font-size="14">~5 MIN</text>
+
+    <rect x="24" y="258" width="388" height="82" fill="#092724" stroke="#2EC4B6" stroke-opacity="0.35" stroke-width="1.5"/>
+    <text x="44" y="288" fill="#CBF3F0" font-family="monospace" font-size="13" font-weight="700">WAITING FLOW</text>
+    <rect x="44" y="306" width="348" height="12" fill="#124E48"/>
+    <rect x="44" y="306" width="246" height="12" fill="#2EC4B6"/>
+  </g>
+</svg>

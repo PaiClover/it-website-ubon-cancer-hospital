@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <rect width="512" height="512" fill="#FFF2E1"/>
+  <rect x="48" y="48" width="416" height="416" rx="44" fill="#1B746C"/>
+  <!-- Video camera body -->
+  <rect x="112" y="168" width="204" height="156" rx="24" fill="#FFFFFF"/>
+  <path d="M316 218 L396 178 V314 L316 274 Z" fill="#FF9F1C"/>
+  <!-- Camera lens -->
+  <circle cx="214" cy="246" r="44" fill="#124E48"/>
+  <circle cx="214" cy="246" r="24" fill="#2EC4B6"/>
+  <circle cx="204" cy="236" r="8" fill="#CBF3F0"/>
+  <!-- Live indicator -->
+  <circle cx="144" cy="198" r="9" fill="#FF9F1C"/>
+  <text x="256" y="418" text-anchor="middle" fill="#FFBF69" font-family="monospace" font-size="21" font-weight="800" letter-spacing="1.4">ONLINE MEETING</text>
+</svg>
