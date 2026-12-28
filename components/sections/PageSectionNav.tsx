@@ -11,7 +11,6 @@ import {
 export interface SectionJumpItem {
   id: string;
   label: string;
-  badge?: string;
 }
 
 interface PageSectionNavProps {
@@ -175,11 +174,6 @@ export function PageSectionNav({
               <span className="truncate text-sm font-bold text-navy-900 dark:text-slate-100">
                 {activeItem?.label}
               </span>
-              {activeItem?.badge && (
-                <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
-                  ({activeItem.badge})
-                </span>
-              )}
             </div>
 
             <ChevronDownIcon
@@ -221,11 +215,6 @@ export function PageSectionNav({
                           </span>
                           <span>{item.label}</span>
                         </span>
-                        {item.badge && (
-                          <span className="text-xs text-slate-500 dark:text-slate-400">
-                            ({item.badge})
-                          </span>
-                        )}
                       </a>
                     </li>
                   );
@@ -349,12 +338,6 @@ export function PageSectionNav({
                         </span>
                         <span className="truncate">{item.label}</span>
                       </span>
-
-                      {item.badge && (
-                        <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
-                          ({item.badge})
-                        </span>
-                      )}
                     </a>
                   </li>
                 );

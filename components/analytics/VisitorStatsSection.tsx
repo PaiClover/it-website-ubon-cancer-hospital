@@ -66,10 +66,7 @@ export function VisitorStatsSection() {
   }, []);
 
   return (
-    <div
-      aria-labelledby="footer-visitor-stats-heading"
-      className="border-t border-slate-300/70 pt-5 dark:border-dark-border"
-    >
+    <div aria-labelledby="footer-visitor-stats-heading">
       {/* ส่วนหัวสถิติการเข้าชมใน Footer */}
       <h2
         id="footer-visitor-stats-heading"

@@ -3,7 +3,6 @@
 import { useLayoutEffect, useState } from "react";
 import Image from "next/image";
 import {
-  TEAM_MEMBERS,
   getTeamHead,
   getTeamStaff,
   type TeamMember,
@@ -123,31 +122,23 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
       {/* ส่วนหัวหมวดบุคลากร */}
       {showHeader && (
         <ScrollReveal>
-          <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between dark:border-dark-border">
+          <div className="border-b border-slate-200 pb-6 dark:border-dark-border">
             <h2
               id="team-section-heading"
               className="max-w-2xl text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
             >
               บุคลากรงานเทคโนโลยีสารสนเทศ
             </h2>
-
-            <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-              บุคลากรทั้งหมด{" "}
-              <span className="text-base font-bold text-medical-600 dark:text-medical-300">
-                {TEAM_MEMBERS.length}
-              </span>{" "}
-              ท่าน
-            </p>
           </div>
         </ScrollReveal>
       )}
 
-      {/* แถวบน: หัวหน้างานเทคโนโลยีสารสนเทศ (จัดกึ่งกลางบนมือถือ และเรียงแนวนอนบนจอใหญ่) */}
+      {/* แถวบน: หัวหน้างานเทคโนโลยีสารสนเทศ (จัดรูปภาพและข้อความอยู่กึ่งกลางทุกขนาดหน้าจอ) */}
       {head && (
         <ScrollReveal delayMs={60}>
           <article
-            className={`flex flex-col items-center gap-6 border-b border-slate-200 text-center sm:flex-row sm:items-center sm:gap-10 sm:text-left dark:border-dark-border ${
-              showHeader ? "py-10" : "pb-10 pt-2"
+            className={`flex flex-col items-center gap-5 text-center sm:gap-6 ${
+              showHeader ? "py-10" : "pb-4 pt-2 sm:pb-6"
             }`}
           >
             <MemberAvatar
@@ -163,10 +154,10 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
                   {head.roleLabel}
                 </p>
               )}
-              <h3 className="mt-2 text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl dark:text-slate-100">
+              <h3 className="mt-1.5 text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:mt-2 sm:text-3xl dark:text-slate-100">
                 {head.name}
               </h3>
-              <p className="mt-2 text-pretty text-base font-normal text-slate-600 sm:text-lg dark:text-slate-300">
+              <p className="mt-1.5 text-pretty text-base font-normal text-slate-600 sm:mt-2 sm:text-lg dark:text-slate-300">
                 {head.position}
               </p>
             </div>

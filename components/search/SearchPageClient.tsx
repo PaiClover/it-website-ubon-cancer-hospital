@@ -65,7 +65,7 @@ export function SearchPageClient() {
               setQuery(event.target.value);
               setCurrentPage(1);
             }}
-            placeholder="พิมพ์คำที่ต้องการค้นหา เช่น ข่าวสาร, ผลงาน, คู่มือ, แบบฟอร์ม, PDPA, HIS..."
+            placeholder="พิมพ์คำที่ต้องการค้นหา"
             aria-label="ค้นหาข้อมูลในเว็บไซต์"
             className="min-w-0 flex-1 bg-transparent py-1 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none sm:text-xl dark:text-slate-100 dark:placeholder:text-slate-500"
           />

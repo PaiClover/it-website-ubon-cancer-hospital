@@ -274,7 +274,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
               }
             }}
             onKeyDown={handleKeyDown}
-            placeholder="ค้นหาข่าวสาร ผลงาน เอกสาร แบบฟอร์ม คู่มือ สื่อประชาสัมพันธ์..."
+            placeholder="พิมพ์คำที่ต้องการค้นหา"
             aria-label="พิมพ์คำค้นหา"
             className="w-full bg-transparent text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none sm:text-base dark:text-slate-100 dark:placeholder:text-slate-500"
           />
@@ -476,15 +476,15 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
           )}
         </div>
 
-        {/* ลิงก์ไปหน้าค้นหาแบบเต็ม */}
-        <div className="flex shrink-0 items-center justify-end border-t border-slate-200 px-5 py-3.5 text-xs sm:px-6 dark:border-dark-border">
+        {/* ปุ่มนำทางไปหน้าค้นหาแบบเต็ม */}
+        <div className="flex shrink-0 items-center justify-end border-t border-slate-200 px-5 py-3.5 sm:px-6 dark:border-dark-border">
           <Link
             href={fullSearchHref}
             onNavigate={handleClose}
-            className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 font-bold text-medical-600 transition-colors hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:text-white"
+            className="group inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:bg-medical-50/70 hover:text-medical-700 sm:text-[13px] dark:border-white/25 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:bg-white/10 dark:hover:text-medical-300"
           >
             <span>ดูหน้าค้นหาแบบเต็ม</span>
-            <ArrowRightIcon className="h-3.5 w-3.5" />
+            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>

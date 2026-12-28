@@ -4,7 +4,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import type { HeroSlideImage } from "@/data/site";
 import {
-  ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   PauseIcon,
@@ -109,28 +108,19 @@ export function HeroBackgroundSlider({
       {/* 3. เนื้อหาหน้าปกนิตยสาร */}
       {children}
 
-      {/* 4. แถบด้านล่างคั่นด้วยเส้นแนวนอนบาง ไม่มีกล่องควบคุม */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-4 md:flex-row">
-          <div className="hidden flex-1 md:block">
-            {hasMultipleSlides && activeSlide?.caption && (
-              <p className="truncate text-xs text-white/90">
-                {activeSlide.caption}
-              </p>
-            )}
-          </div>
+      {/* 4. แถบควบคุมภาพพื้นหลังสไลด์ด้านล่างคั่นด้วยเส้นแนวนอนบาง */}
+      {hasMultipleSlides && (
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-5 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-4 md:flex-row">
+            <div className="hidden flex-1 md:block">
+              {activeSlide?.caption && (
+                <p className="truncate text-xs text-white/90">
+                  {activeSlide.caption}
+                </p>
+              )}
+            </div>
 
-          <a
-            href="#home-news"
-            aria-label="เลื่อนลงเพื่อดูเนื้อหาด้านล่าง"
-            className="group inline-flex items-center gap-1.5 text-xs font-medium text-white/90 transition-colors hover:text-medical-300"
-          >
-            <span>เลื่อนลง</span>
-            <ChevronDownIcon className="animate-scroll-cue h-4 w-4 text-medical-300" />
-          </a>
-
-          <div className="flex flex-1 justify-center md:justify-end">
-            {hasMultipleSlides && (
+            <div className="flex flex-1 justify-center md:justify-end">
               <div
                 role="region"
                 aria-label="ตัวควบคุมภาพพื้นหลังสไลด์"
@@ -201,10 +191,10 @@ export function HeroBackgroundSlider({
                   )}
                 </button>
               </div>
-            )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

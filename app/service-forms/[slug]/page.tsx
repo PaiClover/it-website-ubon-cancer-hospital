@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CONTACT_INFO } from "@/data/contact";
 import {
   getAllServiceForms,
   getServiceFormBySlug,
@@ -141,9 +140,9 @@ async function ServiceFormDetailContent({
           </div>
         </header>
 
-        {/* แถบเปิดแบบฟอร์มออนไลน์และข้อมูลการประสานงาน (สไตล์เส้นคั่นบาง ไร้การ์ด ไร้กล่อง) */}
-        <section className="mt-8 border-y border-slate-200 py-6 sm:mt-10 sm:py-8 dark:border-dark-border">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        {/* แถบเปิดแบบฟอร์มออนไลน์ (สไตล์เส้นคั่นบาง ไร้การ์ด ไร้กล่อง) */}
+        <section className="mt-8 border-y border-slate-200 py-5 sm:mt-10 sm:py-6 dark:border-dark-border">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <h2 className="text-sm font-bold text-medical-600 sm:text-base dark:text-medical-400">
               ยื่นคำขอใช้บริการออนไลน์
             </h2>
@@ -157,36 +156,6 @@ async function ServiceFormDetailContent({
               <span>เปิดแบบฟอร์มกรอกข้อมูล</span>
               <ExternalLinkIcon className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-5 border-t border-slate-200/80 pt-5 sm:mt-8 sm:grid-cols-2 sm:gap-6 sm:pt-6 dark:border-dark-border">
-            <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                รูปแบบการให้บริการ
-              </p>
-              <p className="mt-1 text-sm font-medium text-navy-900 dark:text-slate-100">
-                แบบฟอร์มออนไลน์ผ่าน Google Forms (สำหรับบุคลากรภายในโรงพยาบาล)
-              </p>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                สอบถามข้อมูลเพิ่มเติม
-              </p>
-              <p className="mt-1 text-sm text-navy-900 dark:text-slate-100">
-                โทร. ภายใน{" "}
-                <strong className="font-bold text-medical-600 dark:text-medical-300">
-                  {CONTACT_INFO.phoneInternal}
-                </strong>{" "}
-                หรือ{" "}
-                <Link
-                  href="/contact"
-                  className="border-b border-navy-900/40 pb-0.5 font-semibold transition-colors hover:border-medical-600 hover:text-medical-600 dark:border-slate-400/50 dark:hover:border-medical-300 dark:hover:text-medical-300"
-                >
-                  ดูช่องทางติดต่อเรา
-                </Link>
-              </p>
-            </div>
           </div>
         </section>
 

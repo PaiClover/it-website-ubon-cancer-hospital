@@ -1,9 +1,7 @@
-import Link from "next/link";
 import { SITE_CONFIG } from "@/data/site";
-import { TEAM_MEMBERS } from "@/data/team";
 import { HeroAnimatedBackdrop } from "@/components/sections/HeroAnimatedBackdrop";
 import { HeroBackgroundSlider } from "@/components/sections/HeroBackgroundSlider";
-import { ArrowRightIcon } from "@/components/ui/Icons";
+import { ChevronDownIcon } from "@/components/ui/Icons";
 
 export function HomeHero() {
   const { heroBackground } = SITE_CONFIG;
@@ -60,38 +58,17 @@ export function HomeHero() {
             {SITE_CONFIG.tagline}
           </p>
 
-          {/* แถบปุ่มนำทางหลักมุมโค้งมนพอดี */}
-          <nav
-            aria-label="ลิงก์ลัดหน้าแรก"
-            className="animate-hero-in animate-delay-300 mt-9 flex flex-wrap items-center justify-center gap-2.5 sm:mt-11 sm:gap-3.5"
-          >
-            <Link
-              href="/about"
-              className="group inline-flex items-center gap-2 rounded-lg bg-amber-glow-500 px-5 py-2.5 text-sm font-semibold tracking-wide text-navy-950 transition-colors hover:bg-honey-bronze-500 sm:px-6 sm:text-[15px]"
+          {/* ปุ่มหลักเลื่อนลงสำรวจเนื้อหาด้านล่างในหน้าแรก */}
+          <div className="animate-hero-in animate-delay-300 mt-9 flex justify-center sm:mt-11">
+            <a
+              href="#home-news"
+              aria-label="เลื่อนลงเพื่อสำรวจเนื้อหาด้านล่างในหน้าแรก"
+              className="group inline-flex items-center gap-2 rounded-lg bg-amber-glow-500 px-6 py-2.5 text-sm font-semibold tracking-wide text-navy-950 transition-colors hover:bg-honey-bronze-500 sm:px-7 sm:py-3 sm:text-[15px]"
             >
-              <span>แนะนำหน่วยงาน</span>
-              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center rounded-lg border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-medium tracking-wide text-white backdrop-blur-[2px] transition-colors hover:border-white/75 hover:bg-white/20"
-            >
-              ผลงานและนวัตกรรม
-            </Link>
-            <Link
-              href="/news"
-              className="inline-flex items-center rounded-lg border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-medium tracking-wide text-white backdrop-blur-[2px] transition-colors hover:border-white/75 hover:bg-white/20"
-            >
-              ข่าวสารล่าสุด
-            </Link>
-            <Link
-              href="/team"
-              className="inline-flex items-center rounded-lg border border-medical-300/60 bg-medical-300/15 px-4 py-2.5 text-sm font-medium tracking-wide text-honey-bronze-900 backdrop-blur-[2px] transition-colors hover:border-medical-300 hover:bg-medical-300/25 hover:text-white"
-            >
-              บุคลากร IT {TEAM_MEMBERS.length} ท่าน
-            </Link>
-          </nav>
+              <span>สำรวจเนื้อหา</span>
+              <ChevronDownIcon className="animate-arrow-nudge h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </HeroBackgroundSlider>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TEAM_MEMBERS } from "@/data/team";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { ChevronRightIcon } from "@/components/ui/Icons";
 
@@ -31,18 +30,10 @@ export default function TeamPage() {
           </span>
         </nav>
 
-        <div className="animate-hero-in mt-5 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:mt-6 sm:gap-5 sm:pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
+        <div className="animate-hero-in mt-5 border-b border-slate-200 pb-6 sm:mt-6 sm:pb-8 dark:border-dark-border">
           <h1 className="max-w-3xl text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
             บุคลากรงานเทคโนโลยีสารสนเทศ
           </h1>
-
-          <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-            บุคลากรทั้งหมด{" "}
-            <span className="text-base font-bold text-medical-600 sm:text-lg dark:text-medical-300">
-              {TEAM_MEMBERS.length}
-            </span>{" "}
-            ท่าน
-          </p>
         </div>
       </section>
 

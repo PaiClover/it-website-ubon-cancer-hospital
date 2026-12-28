@@ -15,9 +15,27 @@ interface ItLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: { box: "h-8 w-8", px: 32, title: "text-sm", subtitle: "text-[11px]" },
-  md: { box: "h-10 w-10", px: 40, title: "text-base", subtitle: "text-xs" },
-  lg: { box: "h-12 w-12", px: 48, title: "text-lg", subtitle: "text-xs" },
+  sm: {
+    box: "h-9 w-9",
+    px: 36,
+    gap: "gap-2.5",
+    title: "text-sm",
+    subtitle: "text-[11px] font-normal",
+  },
+  md: {
+    box: "h-11 w-11",
+    px: 44,
+    gap: "gap-3",
+    title: "text-base",
+    subtitle: "text-xs font-normal",
+  },
+  lg: {
+    box: "h-14 w-14 sm:h-16 sm:w-16",
+    px: 64,
+    gap: "gap-3.5 sm:gap-4",
+    title: "text-lg sm:text-xl",
+    subtitle: "mt-0.5 text-[13px] font-medium sm:text-sm",
+  },
 } as const;
 
 export function ItLogo({
@@ -30,15 +48,15 @@ export function ItLogo({
   const { logo, shortName, hospitalName } = SITE_CONFIG;
   const dims = SIZE_MAP[size];
   const boxClass =
-    compactOnMobile && size === "md" ? "h-8 w-8 sm:h-10 sm:w-10" : dims.box;
-  const gapClass = compactOnMobile ? "gap-2.5 sm:gap-3" : "gap-3";
+    compactOnMobile && size === "md" ? "h-9 w-9 sm:h-11 sm:w-11" : dims.box;
+  const gapClass = compactOnMobile ? "gap-2.5 sm:gap-3" : dims.gap;
   const titleClass =
     compactOnMobile && size === "md"
       ? "text-[13px] sm:text-base"
       : dims.title;
   const subtitleClass =
     compactOnMobile && size === "md"
-      ? "text-[10px] sm:text-xs"
+      ? "text-[10px] font-normal sm:text-xs"
       : dims.subtitle;
 
   return (
@@ -52,6 +70,7 @@ export function ItLogo({
           width={dims.px}
           height={dims.px}
           priority={priority}
+          unoptimized
           className="h-full w-full object-contain"
         />
       </div>
@@ -68,7 +87,7 @@ export function ItLogo({
             {shortName}
           </span>
           <span
-            className={`truncate ${subtitleClass} font-normal ${
+            className={`truncate ${subtitleClass} ${
               inverted
                 ? "text-white/90"
                 : "text-slate-600 dark:text-medical-300"

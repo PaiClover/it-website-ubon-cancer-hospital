@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://it-uboncancer.vercel.app",
   locale: "th_TH",
   logo: {
-    src: "/images/it-logo-placeholder.svg",
+    src: "/images/logo_it_ubch.png",
     alt: "โลโก้งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
     width: 44,
     height: 44,

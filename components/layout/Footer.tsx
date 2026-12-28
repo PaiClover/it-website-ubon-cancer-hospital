@@ -9,13 +9,13 @@ import { CookieSettingsButton } from "@/components/privacy/CookieSettingsButton"
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-[#F1F4F7] text-slate-600 dark:border-dark-border dark:bg-[#181818] dark:text-slate-300">
+    <footer className="mt-auto bg-[#F1F4F7] text-slate-600 dark:bg-[#181818] dark:text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* ฝั่งซ้าย: โลโก้หน่วยงานและสถิติการเข้าชม */}
           <div className="space-y-6 lg:col-span-5">
             <Link href="/" className="group inline-block">
-              <ItLogo size="md" />
+              <ItLogo size="lg" />
             </Link>
 
             <VisitorStatsSection />
