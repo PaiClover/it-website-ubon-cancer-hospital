@@ -11,7 +11,7 @@ import {
 import {
   SERVICE_FORM_ICON_COLORS,
   ServiceFormIcon,
-} from "@/components/sections/ServiceFormsBoard";
+} from "@/components/sections/ServiceFormIcon";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
   ArrowLeftIcon,

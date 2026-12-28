@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import {
   type PublicDocument,
 } from "@/data/documents";
 import { CategoryFilterTabs } from "@/components/ui/CategoryFilterTabs";
+import { EditorialPagination } from "@/components/ui/EditorialPagination";
 import { EditorialSlider } from "@/components/ui/EditorialSlider";
 import {
   ArrowRightIcon,
@@ -29,6 +30,10 @@ interface DocumentsBoardProps {
   detailBasePath?: string;
   /** ข้อความปุ่มลิงก์ไปหน้าเนื้อหาในหน้าต่างพรีวิว */
   detailLinkLabel?: string;
+  /** จำนวนรายการต่อหน้าในโหมดตาราง (grid) */
+  pageSize?: number;
+  /** จำกัดจำนวนรายการสูงสุดในโหมดสไลเดอร์ (slider) เช่น หน้าแรกแสดงล่าสุด 6 รายการ */
+  maxSliderItems?: number;
   /** คำอธิบายสำหรับโปรแกรมอ่านหน้าจอของแถบสไลเดอร์ */
   sliderAriaLabel?: string;
 }
@@ -39,11 +44,15 @@ export function DocumentsBoard({
   layout = "slider",
   detailBasePath,
   detailLinkLabel = "เปิดหน้าเนื้อหาเอกสาร",
+  pageSize = 6,
+  maxSliderItems,
   sliderAriaLabel = "สไลเดอร์เอกสารเผยแพร่",
 }: DocumentsBoardProps) {
+  const boardRef = useRef<HTMLDivElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<
     DocumentCategory | "ทั้งหมด"
   >("ทั้งหมด");
+  const [currentPage, setCurrentPage] = useState(1);
   const [previewDoc, setPreviewDoc] = useState<PublicDocument | null>(null);
 
   // ปิดหน้าต่างพรีวิวอัตโนมัติเมื่อซ่อนหน้าภายใต้ Next.js 16 Activity
@@ -81,6 +90,23 @@ export function DocumentsBoard({
       : items.filter((item) => item.category === selectedCategory);
 
   const hasCoverImages = filteredItems.some((item) => Boolean(item.coverImage));
+
+  const sliderItems = maxSliderItems
+    ? filteredItems.slice(0, maxSliderItems)
+    : filteredItems;
+
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / pageSize));
+  const safePage = Math.min(Math.max(currentPage, 1), totalPages);
+  const pageStartIndex = (safePage - 1) * pageSize;
+  const visibleGridItems = filteredItems.slice(
+    pageStartIndex,
+    pageStartIndex + pageSize
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    boardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const previewFormat = previewDoc
     ? getDocumentFormatInfo(previewDoc.fileUrl)
@@ -288,13 +314,16 @@ export function DocumentsBoard({
   };
 
   return (
-    <div>
+    <div ref={boardRef} className="scroll-mt-24">
       {/* แถบตัวกรองหมวดหมู่เอกสารแบบเส้นคั่นแนวนอน พร้อมลูกศรเลื่อนซ้าย-ขวาและลากเมาส์ */}
       {showFilters && availableCategories.length > 1 && (
         <CategoryFilterTabs
           ariaLabel="กรองเอกสารเผยแพร่ตามหมวดหมู่"
           selected={selectedCategory}
-          onSelect={setSelectedCategory}
+          onSelect={(category) => {
+            setSelectedCategory(category);
+            setCurrentPage(1);
+          }}
           options={(["ทั้งหมด", ...availableCategories] as const).map(
             (category) => ({
               value: category,
@@ -315,18 +344,31 @@ export function DocumentsBoard({
         </p>
       ) : layout === "slider" ? (
         <EditorialSlider key={selectedCategory} ariaLabel={sliderAriaLabel}>
-          {filteredItems.map((doc, index) => renderCard(doc, index, true))}
+          {sliderItems.map((doc, index) => renderCard(doc, index, true))}
         </EditorialSlider>
       ) : (
-        <div
-          className={
-            hasCoverImages
-              ? "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-11 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:gap-x-10 lg:gap-y-14"
-              : "grid grid-cols-1 gap-x-7 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12"
-          }
-        >
-          {filteredItems.map((doc, index) => renderCard(doc, index, false))}
-        </div>
+        <>
+          <div
+            className={
+              hasCoverImages
+                ? "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-11 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:gap-x-10 lg:gap-y-14"
+                : "grid grid-cols-1 gap-x-7 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12"
+            }
+          >
+            {visibleGridItems.map((doc, index) =>
+              renderCard(doc, pageStartIndex + index, false)
+            )}
+          </div>
+
+          <EditorialPagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={filteredItems.length}
+            pageSize={pageSize}
+            onPageChange={handlePageChange}
+            itemLabel="รายการ"
+          />
+        </>
       )}
 
       {/* หน้าต่างพรีวิวเอกสารแบบแผ่นเรียบคมชัด (ไร้เงา ไร้ขอบมน) */}

@@ -1,59 +1,33 @@
+"use client";
+
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type {
-  ServiceFormIconKey,
-  ServiceRequestForm,
-} from "@/data/service-forms";
-import { EditorialSlider } from "@/components/ui/EditorialSlider";
+import type { ServiceRequestForm } from "@/data/service-forms";
 import {
-  ArrowRightIcon,
-  CloudIcon,
-  ExternalLinkIcon,
-  LayoutGridIcon,
-  MailIcon,
-  ServerIcon,
-  WifiIcon,
-} from "@/components/ui/Icons";
-
-export function ServiceFormIcon({
-  icon,
-  className = "h-4 w-4",
-}: {
-  icon: ServiceFormIconKey;
-  className?: string;
-}) {
-  switch (icon) {
-    case "mail":
-      return <MailIcon className={className} />;
-    case "workspace":
-      return <LayoutGridIcon className={className} />;
-    case "wifi":
-      return <WifiIcon className={className} />;
-    case "nas":
-      return <ServerIcon className={className} />;
-    case "cloud":
-      return <CloudIcon className={className} />;
-  }
-}
-
-export const SERVICE_FORM_ICON_COLORS: Record<ServiceFormIconKey, string> = {
-  mail: "text-light-sea-green-300 dark:text-light-sea-green-500",
-  workspace: "text-amber-glow-300 dark:text-amber-glow-500",
-  wifi: "text-light-sea-green-400 dark:text-frozen-water-400",
-  nas: "text-honey-bronze-300 dark:text-honey-bronze-500",
-  cloud: "text-frozen-water-200 dark:text-frozen-water-500",
-};
+  SERVICE_FORM_ICON_COLORS,
+  ServiceFormIcon,
+} from "@/components/sections/ServiceFormIcon";
+import { EditorialPagination } from "@/components/ui/EditorialPagination";
+import { EditorialSlider } from "@/components/ui/EditorialSlider";
+import { ArrowRightIcon, ExternalLinkIcon } from "@/components/ui/Icons";
 
 interface ServiceFormsBoardProps {
   items: readonly ServiceRequestForm[];
   /** รูปแบบการจัดวาง: ตารางคอลัมน์ (grid) หรือแถบสไลเดอร์เลื่อนซ้าย-ขวา (slider) */
   layout?: "grid" | "slider";
+  /** จำนวนแบบฟอร์มต่อหน้าในโหมดตาราง (grid) */
+  pageSize?: number;
 }
 
 export function ServiceFormsBoard({
   items,
   layout = "grid",
+  pageSize = 6,
 }: ServiceFormsBoardProps) {
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+
   if (items.length === 0) {
     return (
       <p className="border-y border-slate-200 py-14 text-center text-sm text-slate-500 dark:border-dark-border dark:text-slate-400">
@@ -61,6 +35,19 @@ export function ServiceFormsBoard({
       </p>
     );
   }
+
+  const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+  const safePage = Math.min(Math.max(currentPage, 1), totalPages);
+  const pageStartIndex = (safePage - 1) * pageSize;
+  const visibleGridItems = items.slice(
+    pageStartIndex,
+    pageStartIndex + pageSize
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    boardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const renderCard = (
     form: ServiceRequestForm,
@@ -173,8 +160,21 @@ export function ServiceFormsBoard({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-11 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:gap-x-10 lg:gap-y-14">
-      {items.map((form, index) => renderCard(form, index, false))}
+    <div ref={boardRef} className="scroll-mt-24">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-11 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:gap-x-10 lg:gap-y-14">
+        {visibleGridItems.map((form, index) =>
+          renderCard(form, pageStartIndex + index, false)
+        )}
+      </div>
+
+      <EditorialPagination
+        currentPage={safePage}
+        totalPages={totalPages}
+        totalItems={items.length}
+        pageSize={pageSize}
+        onPageChange={handlePageChange}
+        itemLabel="แบบฟอร์ม"
+      />
     </div>
   );
 }

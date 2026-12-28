@@ -18,11 +18,18 @@ import { ServiceFormsSection } from "@/components/sections/ServiceFormsSection";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
+const HOME_SLIDER_LIMIT = 6;
+
 export default function HomePage() {
   const allNews = getAllNews();
   const allPortfolio = getAllPortfolio();
   const publicDocuments = getAllDocuments();
   const prMediaItems = getAllPrMedia();
+
+  const homeNews = allNews.slice(0, HOME_SLIDER_LIMIT);
+  const homePortfolio = allPortfolio.slice(0, HOME_SLIDER_LIMIT);
+  const homeManuals = USER_MANUALS.slice(0, HOME_SLIDER_LIMIT);
+  const homePrMedia = prMediaItems.slice(0, HOME_SLIDER_LIMIT);
 
   const homeJumpItems: readonly SectionJumpItem[] = [
     { id: "home-news", label: "ข่าวสารและประกาศ" },
@@ -92,7 +99,7 @@ export default function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={80}>
-          <NewsBoard items={allNews} layout="slider" />
+          <NewsBoard items={homeNews} layout="slider" />
         </ScrollReveal>
       </section>
 
@@ -127,7 +134,7 @@ export default function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={80}>
-          <PortfolioBoard items={allPortfolio} layout="slider" />
+          <PortfolioBoard items={homePortfolio} layout="slider" />
         </ScrollReveal>
       </section>
 
@@ -165,6 +172,7 @@ export default function HomePage() {
           <DocumentsBoard
             items={publicDocuments}
             showFilters
+            maxSliderItems={HOME_SLIDER_LIMIT}
             detailBasePath="/documents"
             detailLinkLabel="เปิดหน้าเนื้อหาเอกสาร"
             sliderAriaLabel="สไลเดอร์เอกสารเผยแพร่"
@@ -207,8 +215,9 @@ export default function HomePage() {
 
         <ScrollReveal delayMs={80}>
           <DocumentsBoard
-            items={USER_MANUALS}
+            items={homeManuals}
             showFilters={false}
+            maxSliderItems={HOME_SLIDER_LIMIT}
             detailBasePath="/manuals"
             detailLinkLabel="เปิดหน้าเนื้อหาคู่มือ"
             sliderAriaLabel="สไลเดอร์คู่มือการใช้งาน"
@@ -247,7 +256,7 @@ export default function HomePage() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={80}>
-          <PrMediaBoard items={prMediaItems} layout="slider" />
+          <PrMediaBoard items={homePrMedia} layout="slider" />
         </ScrollReveal>
       </section>
     </div>

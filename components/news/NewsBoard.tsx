@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
@@ -10,6 +10,7 @@ import {
 } from "@/data/news";
 import { CoverArtwork } from "@/components/ui/CoverArtwork";
 import { CategoryFilterTabs } from "@/components/ui/CategoryFilterTabs";
+import { EditorialPagination } from "@/components/ui/EditorialPagination";
 import { EditorialSlider } from "@/components/ui/EditorialSlider";
 import {
   ArrowRightIcon,
@@ -22,16 +23,21 @@ interface NewsBoardProps {
   showFilters?: boolean;
   /** รูปแบบการจัดวาง: ตารางคอลัมน์ (grid) หรือแถบสไลเดอร์เลื่อนซ้าย-ขวา (slider) */
   layout?: "grid" | "slider";
+  /** จำนวนข่าวต่อหน้าในโหมดตาราง (grid) */
+  pageSize?: number;
 }
 
 export function NewsBoard({
   items,
   showFilters = false,
   layout = "grid",
+  pageSize = 6,
 }: NewsBoardProps) {
+  const boardRef = useRef<HTMLDivElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<
     NewsCategory | "ทั้งหมด"
   >("ทั้งหมด");
+  const [currentPage, setCurrentPage] = useState(1);
   const [previewItem, setPreviewItem] = useState<NewsItem | null>(null);
 
   useLayoutEffect(() => {
@@ -62,14 +68,29 @@ export function NewsBoard({
       ? items
       : items.filter((item) => item.category === selectedCategory);
 
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / pageSize));
+  const safePage = Math.min(Math.max(currentPage, 1), totalPages);
+  const visibleGridItems = filteredItems.slice(
+    (safePage - 1) * pageSize,
+    safePage * pageSize
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    boardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div>
+    <div ref={boardRef} className="scroll-mt-24">
       {/* แถบตัวกรองหมวดหมู่ข่าวแบบเส้นคั่นแนวนอน พร้อมลูกศรเลื่อนซ้าย-ขวาและลากเมาส์ */}
       {showFilters && (
         <CategoryFilterTabs
           ariaLabel="กรองข่าวตามหมวดหมู่"
           selected={selectedCategory}
-          onSelect={setSelectedCategory}
+          onSelect={(category) => {
+            setSelectedCategory(category);
+            setCurrentPage(1);
+          }}
           options={(["ทั้งหมด", ...NEWS_CATEGORIES] as const).map(
             (category) => ({
               value: category,
@@ -160,73 +181,84 @@ export function NewsBoard({
           ))}
         </EditorialSlider>
       ) : (
-        <div className="grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2 sm:gap-y-11 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">
-          {filteredItems.map((item) => (
-            <article
-              key={item.slug}
-              className="group flex flex-col border-b border-slate-200 pb-6 sm:pb-8 dark:border-dark-border"
-            >
-              <Link href={`/news/${item.slug}`} className="group/cover block">
-                <CoverArtwork
-                  src={item.coverImage}
-                  alt={item.title}
-                  badge={item.category}
-                  code={item.isUrgent ? "ALERT" : undefined}
-                  theme={item.accentTheme}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  hoverLabel="อ่านรายละเอียด"
-                />
-              </Link>
+        <>
+          <div className="grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2 sm:gap-y-11 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">
+            {visibleGridItems.map((item) => (
+              <article
+                key={item.slug}
+                className="group flex flex-col border-b border-slate-200 pb-6 sm:pb-8 dark:border-dark-border"
+              >
+                <Link href={`/news/${item.slug}`} className="group/cover block">
+                  <CoverArtwork
+                    src={item.coverImage}
+                    alt={item.title}
+                    badge={item.category}
+                    code={item.isUrgent ? "ALERT" : undefined}
+                    theme={item.accentTheme}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    hoverLabel="อ่านรายละเอียด"
+                  />
+                </Link>
 
-              <div className="mt-4 flex flex-1 flex-col sm:mt-5">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 sm:gap-x-2.5 dark:text-slate-400">
-                  <span className="font-semibold text-medical-600 dark:text-medical-400">
-                    {item.category}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <time dateTime={item.publishedAt}>
-                    {item.publishedAtLabel}
-                  </time>
-                  {item.isUrgent && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
-                        สำคัญ
-                      </span>
-                    </>
-                  )}
+                <div className="mt-4 flex flex-1 flex-col sm:mt-5">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 sm:gap-x-2.5 dark:text-slate-400">
+                    <span className="font-semibold text-medical-600 dark:text-medical-400">
+                      {item.category}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={item.publishedAt}>
+                      {item.publishedAtLabel}
+                    </time>
+                    {item.isUrgent && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-bold text-amber-glow-300 dark:text-amber-glow-500">
+                          สำคัญ
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  <h3 className="mt-2.5 line-clamp-2 text-base font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg lg:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
+                    <Link href={`/news/${item.slug}`}>{item.title}</Link>
+                  </h3>
+
+                  <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-3 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
+                    {item.excerpt}
+                  </p>
+
+                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-3.5 sm:mt-6 sm:pt-4 dark:border-dark-border">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewItem(item)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
+                    >
+                      <EyeIcon className="h-3.5 w-3.5" />
+                      <span>พรีวิวข่าว</span>
+                    </button>
+
+                    <Link
+                      href={`/news/${item.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
+                    >
+                      <span>อ่านข่าวเต็ม</span>
+                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
                 </div>
+              </article>
+            ))}
+          </div>
 
-                <h3 className="mt-2.5 line-clamp-2 text-base font-bold leading-snug tracking-tight text-navy-900 transition-colors group-hover:text-medical-600 sm:mt-3 sm:text-lg lg:text-xl dark:text-slate-100 dark:group-hover:text-medical-300">
-                  <Link href={`/news/${item.slug}`}>{item.title}</Link>
-                </h3>
-
-                <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-600 sm:mt-3 sm:line-clamp-3 sm:text-sm dark:text-slate-300">
-                  {item.excerpt}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-3.5 sm:mt-6 sm:pt-4 dark:border-dark-border">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewItem(item)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
-                  >
-                    <EyeIcon className="h-3.5 w-3.5" />
-                    <span>พรีวิวข่าว</span>
-                  </button>
-
-                  <Link
-                    href={`/news/${item.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
-                  >
-                    <span>อ่านข่าวเต็ม</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+          <EditorialPagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={filteredItems.length}
+            pageSize={pageSize}
+            onPageChange={handlePageChange}
+            itemLabel="ข่าว"
+          />
+        </>
       )}
 
       {/* หน้าต่างพรีวิวข่าวสารแบบแผ่นนิตยสารเรียบ (ไร้เงา ไร้กรอบมน แบ่งด้วยเส้นคั่นบาง) */}

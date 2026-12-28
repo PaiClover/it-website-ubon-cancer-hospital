@@ -4,7 +4,11 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { ServiceFormsBoard } from "@/components/sections/ServiceFormsBoard";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
+const HOME_SERVICE_FORMS_LIMIT = 6;
+
 export function ServiceFormsSection() {
+  const featuredForms = SERVICE_REQUEST_FORMS.slice(0, HOME_SERVICE_FORMS_LIMIT);
+
   return (
     <section
       id="home-service-forms"
@@ -36,9 +40,9 @@ export function ServiceFormsSection() {
         </div>
       </ScrollReveal>
 
-      {/* สไลเดอร์แบบฟอร์มทั้ง 5 รายการ แบบเรียบ ไร้การ์ด คั่นด้วยเส้นแนวนอนบาง */}
+      {/* สไลเดอร์แบบฟอร์มบนหน้าแรก (แสดงล่าสุดสูงสุด 6 รายการ) แบบเรียบ ไร้การ์ด คั่นด้วยเส้นแนวนอนบาง */}
       <ScrollReveal delayMs={70}>
-        <ServiceFormsBoard items={SERVICE_REQUEST_FORMS} layout="slider" />
+        <ServiceFormsBoard items={featuredForms} layout="slider" />
       </ScrollReveal>
     </section>
   );

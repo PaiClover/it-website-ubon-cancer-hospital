@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,6 +9,7 @@ import {
   type PrMediaItem,
 } from "@/data/pr-media";
 import { CategoryFilterTabs } from "@/components/ui/CategoryFilterTabs";
+import { EditorialPagination } from "@/components/ui/EditorialPagination";
 import { EditorialSlider } from "@/components/ui/EditorialSlider";
 import { PureImageViewer } from "@/components/media/ImageLightbox";
 import { ArrowRightIcon, ZoomInIcon } from "@/components/ui/Icons";
@@ -18,16 +19,21 @@ interface PrMediaBoardProps {
   showFilters?: boolean;
   /** รูปแบบการจัดวาง: ตารางคอลัมน์ (grid) หรือแถบสไลเดอร์เลื่อนซ้าย-ขวา (slider) */
   layout?: "grid" | "slider";
+  /** จำนวนสื่อประชาสัมพันธ์ต่อหน้าในโหมดตาราง (grid) */
+  pageSize?: number;
 }
 
 export function PrMediaBoard({
   items,
   showFilters = false,
   layout = "grid",
+  pageSize = 6,
 }: PrMediaBoardProps) {
+  const boardRef = useRef<HTMLDivElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<
     PrMediaCategory | "ทั้งหมด"
   >("ทั้งหมด");
+  const [currentPage, setCurrentPage] = useState(1);
   const [previewItem, setPreviewItem] = useState<PrMediaItem | null>(null);
 
   // ปิดตัวแสดงรูปภาพอัตโนมัติเมื่อซ่อนหน้าภายใต้ Next.js 16 Activity
@@ -39,6 +45,18 @@ export function PrMediaBoard({
     selectedCategory === "ทั้งหมด"
       ? items
       : items.filter((item) => item.category === selectedCategory);
+
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / pageSize));
+  const safePage = Math.min(Math.max(currentPage, 1), totalPages);
+  const visibleGridItems = filteredItems.slice(
+    (safePage - 1) * pageSize,
+    safePage * pageSize
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    boardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const renderItem = (item: PrMediaItem, isSlider: boolean) => {
     const isSvg = item.imageUrl.toLowerCase().endsWith(".svg");
@@ -128,13 +146,16 @@ export function PrMediaBoard({
   };
 
   return (
-    <div>
+    <div ref={boardRef} className="scroll-mt-24">
       {/* แถบตัวกรองหมวดหมู่แบบเส้นคั่นแนวนอน พร้อมลูกศรเลื่อนซ้าย-ขวาและลากเมาส์ */}
       {showFilters && (
         <CategoryFilterTabs
           ariaLabel="กรองสื่อประชาสัมพันธ์ตามหมวดหมู่"
           selected={selectedCategory}
-          onSelect={setSelectedCategory}
+          onSelect={(category) => {
+            setSelectedCategory(category);
+            setCurrentPage(1);
+          }}
           options={(["ทั้งหมด", ...PR_MEDIA_CATEGORIES] as const).map(
             (category) => ({
               value: category,
@@ -157,9 +178,20 @@ export function PrMediaBoard({
           {filteredItems.map((item) => renderItem(item, true))}
         </EditorialSlider>
       ) : (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-11 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:gap-x-10 lg:gap-y-14">
-          {filteredItems.map((item) => renderItem(item, false))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 sm:gap-y-11 md:grid-cols-3 md:gap-x-8 md:gap-y-12 lg:gap-x-10 lg:gap-y-14">
+            {visibleGridItems.map((item) => renderItem(item, false))}
+          </div>
+
+          <EditorialPagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={filteredItems.length}
+            pageSize={pageSize}
+            onPageChange={handlePageChange}
+            itemLabel="รายการ"
+          />
+        </>
       )}
 
       {/* แสดงเฉพาะตัวรูปภาพขนาดเต็ม ไร้กรอบหน้าต่างพรีวิว */}

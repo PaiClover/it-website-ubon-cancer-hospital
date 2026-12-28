@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -9,20 +9,26 @@ import {
   type SearchDocType,
 } from "@/lib/search";
 import { HighlightedText } from "@/components/search/HighlightedText";
+import { CategoryFilterTabs } from "@/components/ui/CategoryFilterTabs";
+import { EditorialPagination } from "@/components/ui/EditorialPagination";
 import {
   ArrowRightIcon,
   CloseIcon,
   SearchIcon,
 } from "@/components/ui/Icons";
 
+const SEARCH_PAGE_SIZE = 10;
+
 export function SearchPageClient() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q") ?? "";
+  const resultsTopRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState(initialQuery);
   const [selectedType, setSelectedType] = useState<SearchDocType | "ทั้งหมด">(
     "ทั้งหมด"
   );
+  const [currentPage, setCurrentPage] = useState(1);
 
   const allMatches = useMemo(() => searchSite(query, "ทั้งหมด"), [query]);
 
@@ -31,8 +37,27 @@ export function SearchPageClient() {
     return allMatches.filter((item) => item.doc.type === selectedType);
   }, [allMatches, selectedType]);
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredMatches.length / SEARCH_PAGE_SIZE)
+  );
+  const safePage = Math.min(Math.max(currentPage, 1), totalPages);
+  const pageStartIndex = (safePage - 1) * SEARCH_PAGE_SIZE;
+  const visibleMatches = filteredMatches.slice(
+    pageStartIndex,
+    pageStartIndex + SEARCH_PAGE_SIZE
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    resultsTopRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       {/* ช่องค้นหาแบบเส้นใต้เดี่ยวสไตล์นิตยสาร (ไร้กรอบกล่อง) */}
       <div className="animate-hero-in">
         <div className="relative flex items-center border-b-2 border-navy-900 pb-3 focus-within:border-medical-600 dark:border-slate-500 dark:focus-within:border-medical-300">
@@ -40,7 +65,10 @@ export function SearchPageClient() {
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setCurrentPage(1);
+            }}
             placeholder="พิมพ์คำที่ต้องการค้นหา เช่น ข่าวสาร, ผลงาน, คู่มือ, แบบฟอร์ม, PDPA, HIS..."
             aria-label="ค้นหาข้อมูลในเว็บไซต์"
             className="w-full bg-transparent px-4 py-1 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none sm:text-xl dark:text-slate-100 dark:placeholder:text-slate-500"
@@ -48,7 +76,10 @@ export function SearchPageClient() {
           {query && (
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => {
+                setQuery("");
+                setCurrentPage(1);
+              }}
               aria-label="ล้างคำค้นหา"
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-slate-400 transition-colors hover:text-navy-900 dark:hover:text-white"
             >
@@ -57,44 +88,28 @@ export function SearchPageClient() {
           )}
         </div>
 
-        {/* ตัวกรองแยกตามประเภทเนื้อหาแบบเส้นคั่นแนวนอน */}
-        <div
-          role="tablist"
-          aria-label="กรองผลลัพธ์ตามประเภทข้อมูล"
-          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-slate-200 dark:border-dark-border"
-        >
-          {(["ทั้งหมด", ...SEARCH_TYPES] as const).map((type) => {
-            const count =
+        {/* ตัวกรองแยกตามประเภทเนื้อหาแบบเส้นคั่นแนวนอน พร้อมปุ่มลูกศรและลากเมาส์ */}
+        <CategoryFilterTabs
+          ariaLabel="กรองผลลัพธ์ตามประเภทข้อมูล"
+          selected={selectedType}
+          onSelect={(type) => {
+            setSelectedType(type);
+            setCurrentPage(1);
+          }}
+          className="mt-8 mb-0"
+          options={(["ทั้งหมด", ...SEARCH_TYPES] as const).map((type) => ({
+            value: type,
+            label: type,
+            count:
               type === "ทั้งหมด"
                 ? allMatches.length
-                : allMatches.filter((item) => item.doc.type === type).length;
-            const active = selectedType === type;
-
-            return (
-              <button
-                key={type}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedType(type)}
-                className={`relative -mb-px inline-flex items-baseline gap-1.5 border-b-2 pb-3 text-sm transition-colors ${
-                  active
-                    ? "border-medical-600 font-bold text-medical-600 dark:border-medical-300 dark:text-medical-300"
-                    : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-slate-100"
-                }`}
-              >
-                <span>{type}</span>
-                <span className="text-[11px] opacity-75">
-                  ({count})
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                : allMatches.filter((item) => item.doc.type === type).length,
+          }))}
+        />
       </div>
 
       {/* สรุปจำนวนผลลัพธ์และรายการผลลัพธ์คั่นด้วยเส้นแนวนอนบาง */}
-      <div>
+      <div ref={resultsTopRef} className="scroll-mt-24">
         <p className="mb-6 text-sm text-slate-600 dark:text-slate-300">
           {query.trim() ? (
             <>
@@ -132,6 +147,7 @@ export function SearchPageClient() {
               onClick={() => {
                 setQuery("");
                 setSelectedType("ทั้งหมด");
+                setCurrentPage(1);
               }}
               className="mt-6 border-b-2 border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
             >
@@ -139,51 +155,62 @@ export function SearchPageClient() {
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
-            {filteredMatches.map(({ doc }, index) => (
-              <Link
-                key={doc.id}
-                href={doc.href}
-                className="group grid grid-cols-1 gap-3 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8"
-              >
-                <div className="flex items-baseline gap-3 lg:col-span-3">
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="text-xs">
-                    <span className="font-bold text-medical-600 dark:text-medical-400">
-                      {doc.type}
+          <>
+            <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
+              {visibleMatches.map(({ doc }, index) => (
+                <Link
+                  key={doc.id}
+                  href={doc.href}
+                  className="group grid grid-cols-1 gap-3 py-6 lg:grid-cols-12 lg:items-baseline lg:gap-8"
+                >
+                  <div className="flex items-baseline gap-3 lg:col-span-3">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                      {String(pageStartIndex + index + 1).padStart(2, "0")}
                     </span>
-                    <span className="mx-1.5 text-slate-400">·</span>
-                    <span className="text-slate-500 dark:text-slate-400">
-                      {doc.category}
+                    <div className="text-xs">
+                      <span className="font-bold text-medical-600 dark:text-medical-400">
+                        {doc.type}
+                      </span>
+                      <span className="mx-1.5 text-slate-400">·</span>
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {doc.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="min-w-0 lg:col-span-7">
+                    <h2 className="text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
+                      <HighlightedText text={doc.title} query={query} />
+                    </h2>
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      <HighlightedText text={doc.description} query={query} />
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 lg:col-span-2 lg:justify-end">
+                    {doc.meta && (
+                      <span className="text-xs text-slate-500 lg:hidden dark:text-slate-400">
+                        {doc.meta}
+                      </span>
+                    )}
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-200 dark:group-hover:text-medical-300">
+                      <span>เปิดดู</span>
+                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </span>
                   </div>
-                </div>
+                </Link>
+              ))}
+            </div>
 
-                <div className="min-w-0 lg:col-span-7">
-                  <h2 className="text-base font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-lg dark:text-slate-100 dark:group-hover:text-medical-300">
-                    <HighlightedText text={doc.title} query={query} />
-                  </h2>
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    <HighlightedText text={doc.description} query={query} />
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 lg:col-span-2 lg:justify-end">
-                  {doc.meta && (
-                    <span className="text-xs text-slate-500 lg:hidden dark:text-slate-400">
-                      {doc.meta}
-                    </span>
-                  )}
-                  <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-navy-900 transition-colors group-hover:text-medical-600 dark:text-slate-200 dark:group-hover:text-medical-300">
-                    <span>เปิดดู</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+            <EditorialPagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              totalItems={filteredMatches.length}
+              pageSize={SEARCH_PAGE_SIZE}
+              onPageChange={handlePageChange}
+              itemLabel="รายการ"
+            />
+          </>
         )}
       </div>
     </div>
