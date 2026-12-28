@@ -38,6 +38,10 @@ export const SITE_CONFIG = {
   groupName: "กลุ่มงานดิจิทัลการแพทย์",
   missionName: "ภารกิจด้านการพัฒนาระบบสุขภาพ",
   hospitalName: "โรงพยาบาลมะเร็งอุบลราชธานี",
+  copyrightHolder:
+    "Information Technology Unit, Ubon Ratchathani Cancer Hospital. All rights reserved.",
+  tagline:
+    "ดูแลและพัฒนาระบบสารสนเทศทางการแพทย์ให้มั่นคง ปลอดภัย เพื่อสนับสนุนการรักษาผู้ป่วยโรคมะเร็งอย่างต่อเนื่อง",
   description:
     "เว็บไซต์งานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ โรงพยาบาลมะเร็งอุบลราชธานี รวมข่าวสาร ผลงาน เอกสารเผยแพร่ คู่มือการใช้งาน แบบฟอร์มขอใช้บริการ และช่องทางติดต่อ",
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://it-uboncancer.vercel.app",

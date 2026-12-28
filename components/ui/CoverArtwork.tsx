@@ -134,14 +134,14 @@ export function CoverArtwork({
               {badge}
             </span>
             {code && (
-              <span className="shrink-0 text-[9px] tracking-wider text-white/75 sm:text-[11px]">
+              <span className="shrink-0 text-[9px] tracking-wider text-white/90 sm:text-[11px]">
                 {code}
               </span>
             )}
           </div>
 
           <div className="flex items-end justify-between">
-            <span className="truncate text-[8px] uppercase tracking-[0.14em] text-white/60 sm:text-[10px] sm:tracking-[0.2em]">
+            <span className="truncate text-[8px] uppercase tracking-[0.14em] text-white/80 sm:text-[10px] sm:tracking-[0.2em]">
               IT · UBON RATCHATHANI CANCER HOSPITAL
             </span>
           </div>

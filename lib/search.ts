@@ -1,15 +1,10 @@
-import { ABOUT_INTRO, CORE_RESPONSIBILITIES, DIGITAL_STANDARDS } from "@/data/about";
-import { CONTACT_INFO } from "@/data/contact";
 import { PUBLIC_DOCUMENTS } from "@/data/documents";
 import { USER_MANUALS } from "@/data/manuals";
 import { PR_MEDIA_ITEMS } from "@/data/pr-media";
 import { SERVICE_REQUEST_FORMS } from "@/data/service-forms";
 import { extractContentSearchText } from "@/data/media";
-import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { NEWS_ITEMS } from "@/data/news";
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
-import { SITE_CONFIG } from "@/data/site";
-import { TEAM_MEMBERS } from "@/data/team";
 
 export type SearchDocType =
   | "ข่าวสาร"
@@ -17,9 +12,7 @@ export type SearchDocType =
   | "เอกสารเผยแพร่"
   | "แบบฟอร์มขอใช้บริการ"
   | "คู่มือการใช้งาน"
-  | "สื่อประชาสัมพันธ์"
-  | "ข้อมูลหน่วยงาน"
-  | "หน้าเว็บไซต์";
+  | "สื่อประชาสัมพันธ์";
 
 export interface SearchDocument {
   id: string;
@@ -46,8 +39,6 @@ export const SEARCH_TYPES: readonly SearchDocType[] = [
   "แบบฟอร์มขอใช้บริการ",
   "คู่มือการใช้งาน",
   "สื่อประชาสัมพันธ์",
-  "ข้อมูลหน่วยงาน",
-  "หน้าเว็บไซต์",
 ] as const;
 
 function normalizeText(value: string): string {
@@ -116,75 +107,6 @@ function buildSearchIndex(): readonly SearchDocument[] {
     });
   }
 
-  // 3. ข้อมูลหน่วยงาน วิสัยทัศน์ พันธกิจ และภารกิจหลัก (data/about.ts)
-  docs.push({
-    id: "about:overview",
-    type: "ข้อมูลหน่วยงาน",
-    title: `${ABOUT_INTRO.heading} — วิสัยทัศน์และพันธกิจ`,
-    description: ABOUT_INTRO.summary,
-    href: "/about",
-    category: SITE_CONFIG.groupName,
-    meta: SITE_CONFIG.missionName,
-    keywords: ["วิสัยทัศน์", "พันธกิจ", "กลุ่มงานดิจิทัลการแพทย์", "ภารกิจด้านการพัฒนาระบบสุขภาพ"],
-    searchableText: normalizeText(
-      [
-        ABOUT_INTRO.heading,
-        ABOUT_INTRO.summary,
-        ...ABOUT_INTRO.paragraphs,
-        ABOUT_INTRO.vision.title,
-        ABOUT_INTRO.vision.content,
-        ...ABOUT_INTRO.missions,
-        ...DIGITAL_STANDARDS.map((s) => `${s.code} ${s.title} ${s.description}`),
-      ].join(" ")
-    ),
-  });
-
-  for (const area of CORE_RESPONSIBILITIES) {
-    docs.push({
-      id: `about:${area.id}`,
-      type: "ข้อมูลหน่วยงาน",
-      title: area.title,
-      description: area.description,
-      href: "/about",
-      category: "ขอบเขตงานบริการ IT",
-      meta: area.subtitle,
-      keywords: [area.subtitle],
-      searchableText: normalizeText(
-        [area.title, area.subtitle, area.description, ...area.items].join(" ")
-      ),
-    });
-  }
-
-  // 3.5 บุคลากรงานเทคโนโลยีสารสนเทศ (data/team.ts)
-  for (const member of TEAM_MEMBERS) {
-    docs.push({
-      id: `team:${member.id}`,
-      type: "ข้อมูลหน่วยงาน",
-      title: member.name,
-      description: member.roleLabel
-        ? `${member.roleLabel} · ${member.position}`
-        : `${member.position} · ${SITE_CONFIG.shortName}`,
-      href: "/team",
-      category: "บุคลากรงานเทคโนโลยีสารสนเทศ",
-      meta: member.roleLabel ?? member.position,
-      keywords: [
-        "บุคลากร",
-        "เจ้าหน้าที่",
-        member.position,
-        ...(member.roleLabel ? [member.roleLabel] : []),
-      ],
-      searchableText: normalizeText(
-        [
-          member.name,
-          member.position,
-          member.roleLabel ?? "",
-          "บุคลากร เจ้าหน้าที่ ทีมงาน",
-          SITE_CONFIG.shortName,
-        ].join(" ")
-      ),
-    });
-  }
-
   // 3. เอกสารเผยแพร่ (data/documents.ts)
   for (const docItem of PUBLIC_DOCUMENTS) {
     docs.push({
@@ -210,7 +132,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
     });
   }
 
-  // 3.1 แบบฟอร์มขอใช้บริการระบบสารสนเทศ (data/service-forms.ts)
+  // 4. แบบฟอร์มขอใช้บริการระบบสารสนเทศ (data/service-forms.ts)
   for (const form of SERVICE_REQUEST_FORMS) {
     docs.push({
       id: `form:${form.id}`,
@@ -232,7 +154,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
     });
   }
 
-  // 3.2 คู่มือการใช้งาน (data/manuals.ts)
+  // 5. คู่มือการใช้งาน (data/manuals.ts)
   for (const manual of USER_MANUALS) {
     docs.push({
       id: `manual:${manual.id}`,
@@ -256,7 +178,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
     });
   }
 
-  // 3.3 สื่อประชาสัมพันธ์ (data/pr-media.ts)
+  // 6. สื่อประชาสัมพันธ์ (data/pr-media.ts)
   for (const media of PR_MEDIA_ITEMS) {
     docs.push({
       id: `pr:${media.id}`,
@@ -276,101 +198,6 @@ function buildSearchIndex(): readonly SearchDocument[] {
           media.publishedAtLabel,
           "สื่อประชาสัมพันธ์ โปสเตอร์ อินโฟกราฟิก รูปภาพ",
         ].join(" ")
-      ),
-    });
-  }
-
-  // 4. หน้าหลักและเส้นทางสำคัญของเว็บไซต์ (data/navigation.ts)
-  const extraPages: readonly {
-    href: string;
-    label: string;
-    description: string;
-    keywords: readonly string[];
-  }[] = [
-    ...PRIMARY_NAV_ITEMS.map((item) => ({
-      href: item.href,
-      label: item.label,
-      description: item.description,
-      keywords:
-        item.href === "/contact"
-          ? [
-              "ติดต่อ",
-              "แผนที่",
-              "Google Map",
-              "ที่อยู่",
-              "โทรศัพท์",
-              CONTACT_INFO.phoneInternal,
-              CONTACT_INFO.officeLocationNote,
-              CONTACT_INFO.email,
-              CONTACT_INFO.lineOfficial.label,
-              CONTACT_INFO.lineOfficial.id,
-              "LINE",
-              "ไลน์",
-              CONTACT_INFO.addressLine1,
-              CONTACT_INFO.addressLine2,
-            ]
-          : item.href === "/news"
-            ? ["ข่าวประชาสัมพันธ์", "ประกาศระบบ", "พรีวิวข่าว"]
-            : item.href === "/portfolio"
-              ? ["ผลงาน", "โครงการ", "นวัตกรรม"]
-              : [item.label],
-    })),
-    {
-      href: "/team",
-      label: "บุคลากร",
-      description:
-        "รู้จักทีมผู้ดูแลและพัฒนาระบบเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์",
-      keywords: ["บุคลากร", "เจ้าหน้าที่", "ทีมงาน", "หัวหน้างานเทคโนโลยีสารสนเทศ"],
-    },
-    {
-      href: "/documents",
-      label: "เอกสารเผยแพร่",
-      description:
-        "เปิดอ่านและดาวน์โหลดเอกสารนโยบาย มาตรฐาน แบบฟอร์ม และแผนงานของหน่วยงานในรูปแบบไฟล์ PDF",
-      keywords: ["เอกสารเผยแพร่", "เอกสาร", "PDF", "นโยบาย", "ดาวน์โหลด"],
-    },
-    {
-      href: "/service-forms",
-      label: "แบบฟอร์มขอใช้บริการระบบสารสนเทศ",
-      description:
-        "เลือกยื่นคำขอเปิดสิทธิ์และใช้บริการด้านเทคโนโลยีสารสนเทศออนไลน์สำหรับบุคลากรภายในโรงพยาบาล",
-      keywords: ["แบบฟอร์มขอใช้บริการ", "แบบฟอร์ม", "Google Forms", "ออนไลน์"],
-    },
-    {
-      href: "/manuals",
-      label: "คู่มือการใช้งาน",
-      description:
-        "รวมคู่มือการติดตั้ง ตั้งค่า และวิธีแก้ไขปัญหาโปรแกรมหรืออุปกรณ์เบื้องต้นที่เปิดอ่านได้ทันที",
-      keywords: ["คู่มือการใช้งาน", "คู่มือ", "PDF", "ติดตั้ง", "ตั้งค่า"],
-    },
-    {
-      href: "/pr-media",
-      label: "สื่อประชาสัมพันธ์",
-      description:
-        "รวมโปสเตอร์ อินโฟกราฟิก และเกร็ดความรู้ด้านไอทีและความปลอดภัยข้อมูลที่เข้าใจง่ายและนำไปใช้ได้จริง",
-      keywords: ["สื่อประชาสัมพันธ์", "โปสเตอร์", "อินโฟกราฟิก", "SLA", "PDPA"],
-    },
-    {
-      href: "/sitemap",
-      label: "แผนผังเว็บไซต์ (Sitemap)",
-      description:
-        "รวมรายการหน้าและเนื้อหาทั้งหมดของเว็บไซต์ เพื่อให้เลือกเข้าถึงข้อมูลแต่ละส่วนได้อย่างสะดวก",
-      keywords: ["sitemap", "แผนผังเว็บไซต์", "โครงสร้างเว็บ", "ลิงก์ทั้งหมด"],
-    },
-  ];
-
-  for (const page of extraPages) {
-    docs.push({
-      id: `page:${page.href}`,
-      type: "หน้าเว็บไซต์",
-      title: page.label,
-      description: page.description,
-      href: page.href,
-      category: "เมนูนำทาง",
-      meta: page.href,
-      keywords: page.keywords,
-      searchableText: normalizeText(
-        [page.label, page.description, page.href, ...page.keywords].join(" ")
       ),
     });
   }

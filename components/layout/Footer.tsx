@@ -1,17 +1,19 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { FOOTER_RESOURCE_LINKS, PRIMARY_NAV_ITEMS } from "@/data/navigation";
+import { FOOTER_LEGAL_LINKS, FOOTER_LINK_GROUPS } from "@/data/navigation";
 import { SITE_CONFIG } from "@/data/site";
 import { ItLogo } from "@/components/ui/ItLogo";
+import { CopyrightYear } from "@/components/layout/CopyrightYear";
 import { VisitorStatsSection } from "@/components/analytics/VisitorStatsSection";
 import { CookieSettingsButton } from "@/components/privacy/CookieSettingsButton";
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-[#F1F4F7] text-slate-600 dark:bg-[#181818] dark:text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          {/* คอลัมน์ที่ 1: หัวเรื่องหน่วยงานและสถิติการเข้าชม */}
-          <div className="space-y-5 md:col-span-5">
+    <footer className="mt-auto border-t border-slate-200 bg-[#F1F4F7] text-slate-600 dark:border-dark-border dark:bg-[#181818] dark:text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* ฝั่งซ้าย: โลโก้หน่วยงานและสถิติการเข้าชม */}
+          <div className="space-y-6 lg:col-span-5">
             <Link href="/" className="group inline-block">
               <ItLogo size="md" />
             </Link>
@@ -19,55 +21,77 @@ export function Footer() {
             <VisitorStatsSection />
           </div>
 
-          {/* คอลัมน์ที่ 2: สารบัญหน้าหลัก */}
-          <div className="md:col-span-3">
-            <h2 className="text-sm font-bold text-navy-900 dark:text-slate-100">
-              เมนูหลัก
-            </h2>
-            <ul className="mt-4 divide-y divide-slate-200/80 border-t border-slate-200 text-sm dark:divide-dark-border dark:border-dark-border">
-              {PRIMARY_NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="block py-2.5 text-slate-600 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
+          {/* ฝั่งขวา: เมนูนำทาง 3 คอลัมน์สมดุล ครอบคลุมทุกหมวดของเว็บไซต์ */}
+          <nav
+            aria-label="ลิงก์ส่วนท้ายเว็บไซต์"
+            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:col-span-7 lg:gap-x-8"
+          >
+            {FOOTER_LINK_GROUPS.map((group, groupIndex) => {
+              const isLastGroup = groupIndex === FOOTER_LINK_GROUPS.length - 1;
+              return (
+                <div
+                  key={group.title}
+                  className={isLastGroup ? "col-span-2 sm:col-span-1" : undefined}
+                >
+                  <h2 className="border-b border-slate-300/70 pb-2.5 text-sm font-bold tracking-tight text-navy-900 dark:border-dark-border dark:text-slate-100">
+                    {group.title}
+                  </h2>
+                  <ul
+                    className={`mt-3.5 text-sm ${
+                      isLastGroup
+                        ? "grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-1"
+                        : "space-y-2.5"
+                    }`}
                   >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* คอลัมน์ที่ 3: เครื่องมือและนโยบาย */}
-          <div className="md:col-span-4">
-            <h2 className="text-sm font-bold text-navy-900 dark:text-slate-100">
-              เครื่องมือและนโยบาย
-            </h2>
-            <ul className="mt-4 divide-y divide-slate-200/80 border-t border-slate-200 text-sm dark:divide-dark-border dark:border-dark-border">
-              {FOOTER_RESOURCE_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="block py-2.5 text-slate-600 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="py-2.5">
-                <CookieSettingsButton />
-              </li>
-            </ul>
-          </div>
+                    {group.items.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="inline-block text-slate-600 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </nav>
         </div>
       </div>
 
-      {/* แถบ Colophon ลิขสิทธิ์ด้านล่างสุดแยกพื้นหลัง */}
-      <div className="bg-[#E4EBF1] text-slate-600 dark:bg-[#111111] dark:text-slate-400">
-        <div className="mx-auto max-w-7xl px-4 py-5 text-xs sm:px-6 lg:px-8">
-          <p>
-            © {SITE_CONFIG.shortName} {SITE_CONFIG.hospitalName}
+      {/* แถบ Colophon ลิขสิทธิ์ นโยบายคุ้มครองข้อมูลส่วนบุคคล และการตั้งค่าคุกกี้ */}
+      <div className="bg-[#E4EBF1] text-slate-700 dark:bg-[#111111] dark:text-slate-300">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-4 text-xs sm:px-6 lg:flex-row lg:items-center lg:px-8">
+          <p className="leading-relaxed">
+            © <CopyrightYear /> {SITE_CONFIG.copyrightHolder}
           </p>
+
+          <nav
+            aria-label="นโยบายและความเป็นส่วนตัว"
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4"
+          >
+            {FOOTER_LEGAL_LINKS.map((item) => (
+              <Fragment key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-700 underline-offset-4 transition-colors hover:text-medical-600 hover:underline dark:text-slate-300 dark:hover:text-medical-300"
+                >
+                  {item.label}
+                </a>
+                <span
+                  aria-hidden="true"
+                  className="text-slate-500 dark:text-slate-500"
+                >
+                  ·
+                </span>
+              </Fragment>
+            ))}
+            <CookieSettingsButton />
+          </nav>
         </div>
       </div>
     </footer>

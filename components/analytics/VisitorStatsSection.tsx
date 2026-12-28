@@ -68,31 +68,18 @@ export function VisitorStatsSection() {
   return (
     <div
       aria-labelledby="footer-visitor-stats-heading"
-      className="border-t border-slate-200 pt-4 dark:border-dark-border"
+      className="border-t border-slate-300/70 pt-5 dark:border-dark-border"
     >
       {/* ส่วนหัวสถิติการเข้าชมใน Footer */}
-      <div className="flex items-center justify-between gap-3">
-        <h2
-          id="footer-visitor-stats-heading"
-          className="text-xs font-bold tracking-wide text-navy-900 dark:text-slate-100"
-        >
-          สถิติการเข้าชมเว็บไซต์
-        </h2>
+      <h2
+        id="footer-visitor-stats-heading"
+        className="text-sm font-bold tracking-tight text-navy-900 dark:text-slate-100"
+      >
+        สถิติการเข้าชมเว็บไซต์
+      </h2>
 
-        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-          <span
-            className={`animate-pulse-soft h-1.5 w-1.5 rounded-full ${
-              stats?.mode === "upstash"
-                ? "bg-emerald-600 dark:bg-emerald-400"
-                : "bg-medical-500"
-            }`}
-          />
-          <span>{stats?.mode === "upstash" ? "ข้อมูลจริง" : "โหมดทดสอบ"}</span>
-        </div>
-      </div>
-
-      {/* ตัวเลขสถิติ 6 ช่วงเวลาแบบมินิมอลไร้การ์ด (2x3 บนมือถือ/แท็บเล็ต, 3x2 บนจอใหญ่) */}
-      <dl className="mt-3.5 grid grid-cols-2 gap-x-5 gap-y-3.5 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
+      {/* ตัวเลขสถิติ 6 ช่วงเวลาแบบมินิมอลไร้การ์ด (2x3 บนมือถือ, 3x2 บนแท็บเล็ตและจอใหญ่) */}
+      <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
         {METRICS.map((metric) => {
           const value = stats ? stats[metric.key] : null;
           return (

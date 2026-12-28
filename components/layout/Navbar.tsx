@@ -77,15 +77,12 @@ export function NavbarClient() {
     };
   }, []);
 
-  // คีย์ลัด Ctrl + K / Cmd + K สำหรับเปิดหน้าต่างค้นหา และ Esc สำหรับปิดเมนู/ดรอปดาวน์
+  // กด Esc สำหรับปิดเมนูมือถือหรือดรอปดาวน์
   useEffect(() => {
+    if (!openDesktopDropdown && !mobileMenuOpen) return;
+
     const handleGlobalKeyDown = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setMobileMenuOpen(false);
-        setOpenDesktopDropdown(null);
-        setSearchOpen((prev) => !prev);
-      } else if (event.key === "Escape") {
+      if (event.key === "Escape") {
         if (openDesktopDropdown) {
           setOpenDesktopDropdown(null);
         }
@@ -187,7 +184,7 @@ export function NavbarClient() {
                       isTransparent
                         ? active
                           ? "font-bold text-white"
-                          : "font-medium text-white/85 hover:text-white"
+                          : "font-medium text-white/95 hover:text-white"
                         : active
                           ? "font-bold text-medical-600 dark:text-medical-300"
                           : "font-medium text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
@@ -233,7 +230,7 @@ export function NavbarClient() {
                       isTransparent
                         ? active || isOpen
                           ? "font-bold text-white"
-                          : "font-medium text-white/85 hover:text-white"
+                          : "font-medium text-white/95 hover:text-white"
                         : active || isOpen
                           ? "font-bold text-medical-600 dark:text-medical-300"
                           : "font-medium text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
@@ -299,8 +296,8 @@ export function NavbarClient() {
                 setOpenDesktopDropdown(null);
                 setSearchOpen(true);
               }}
-              title="ค้นหาข้อมูลในเว็บไซต์ (Ctrl+K)"
-              aria-label="เปิดหน้าต่างค้นหาข้อมูลในเว็บไซต์ (Ctrl+K)"
+              title="ค้นหาข้อมูลในเว็บไซต์"
+              aria-label="เปิดหน้าต่างค้นหาข้อมูลในเว็บไซต์"
               className={`inline-flex h-9 items-center gap-2 border-b border-transparent py-1 text-sm transition-colors sm:h-10 ${
                 isTransparent
                   ? "text-white/90 hover:border-amber-glow-500 hover:text-white sm:border-white/35"
@@ -315,15 +312,6 @@ export function NavbarClient() {
                 }`}
               />
               <span className="hidden whitespace-nowrap sm:inline">ค้นหา</span>
-              <span
-                className={`hidden text-xs md:inline ${
-                  isTransparent
-                    ? "text-white/75"
-                    : "text-slate-500 dark:text-slate-400"
-                }`}
-              >
-                ⌘K
-              </span>
             </button>
 
             <ThemeToggle inverted={isTransparent} />

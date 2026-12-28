@@ -18,13 +18,11 @@ export interface CoreResponsibility {
   id: string;
   icon: ResponsibilityIconKey;
   title: string;
-  subtitle: string;
   description: string;
   items: readonly string[];
 }
 
 export interface DigitalStandard {
-  code: string;
   title: string;
   description: string;
 }
@@ -78,7 +76,6 @@ export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
     id: "his-software",
     icon: "code",
     title: "พัฒนาระบบสารสนเทศและซอฟต์แวร์",
-    subtitle: "HIS, Web Portal & Digital Health",
     description:
       "พัฒนาและดูแลระบบสารสนเทศทางการแพทย์ เว็บไซต์ และแอปพลิเคชันภายใน เพื่อให้การทำงานในโรงพยาบาลคล่องตัวขึ้น",
     items: [
@@ -91,7 +88,6 @@ export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
     id: "infrastructure",
     icon: "server",
     title: "โครงสร้างพื้นฐานเครือข่ายและเซิร์ฟเวอร์",
-    subtitle: "Network, Data Center & Backup",
     description:
       "ดูแลระบบเครือข่ายความเร็วสูง เครื่องแม่ข่าย และระบบสำรองข้อมูล ให้พร้อมใช้งานได้อย่างต่อเนื่องตลอดเวลา",
     items: [
@@ -104,7 +100,6 @@ export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
     id: "cybersecurity",
     icon: "shield",
     title: "ความมั่นคงปลอดภัยไซเบอร์และข้อมูล",
-    subtitle: "Cybersecurity, HA IT & PDPA",
     description:
       "เฝ้าระวังและป้องกันภัยคุกคามทางไซเบอร์ พร้อมกำกับดูแลสิทธิ์การเข้าถึงข้อมูลผู้ป่วยให้ปลอดภัยตามมาตรฐาน",
     items: [
@@ -117,7 +112,6 @@ export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
     id: "support-training",
     icon: "headset",
     title: "บริการสนับสนุนด้านไอที (IT Support)",
-    subtitle: "IT Service Desk & Digital Literacy",
     description:
       "ให้บริการแจ้งซ่อม ดูแลอุปกรณ์คอมพิวเตอร์ ให้คำปรึกษาการใช้งานระบบ และช่วยเสริมทักษะดิจิทัลแก่บุคลากร",
     items: [
@@ -130,25 +124,21 @@ export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
 
 export const DIGITAL_STANDARDS: readonly DigitalStandard[] = [
   {
-    code: "SMART HOSPITAL",
     title: "โรงพยาบาลอัจฉริยะ",
     description:
       "ช่วยลดการใช้กระดาษและขั้นตอนที่ซ้ำซ้อน ด้วยระบบดิจิทัลที่เชื่อมโยงการทำงานเข้าด้วยกัน",
   },
   {
-    code: "SECURITY FIRST",
     title: "ปลอดภัยตามมาตรฐาน PDPA",
     description:
       "รักษาความลับ ความถูกต้อง และความพร้อมใช้งานของข้อมูลผู้ป่วยอย่างรัดกุมตามมาตรฐาน PDPA",
   },
   {
-    code: "HIGH AVAILABILITY",
     title: "รวดเร็วและเสถียร",
     description:
       "ออกแบบระบบให้ตอบสนองไว ดูแลรักษาง่าย และเฝ้าระวังต่อเนื่องเพื่อลดปัญหาการใช้งานสะดุด",
   },
   {
-    code: "USER-CENTRIC",
     title: "ใช้งานง่ายตอบโจทย์หน้างาน",
     description:
       "พัฒนาจากความต้องการจริงของหน้างาน เพื่อให้ทั้งบุคลากรและผู้รับบริการใช้งานได้สะดวกที่สุด",

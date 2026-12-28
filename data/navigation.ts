@@ -1,9 +1,3 @@
-export interface NavItem {
-  label: string;
-  href: string;
-  description: string;
-}
-
 export interface NavbarLinkItem {
   type: "link";
   label: string;
@@ -23,6 +17,16 @@ export interface NavbarDropdownItem {
 }
 
 export type NavbarItem = NavbarLinkItem | NavbarDropdownItem;
+
+export interface FooterLinkItem {
+  label: string;
+  href: string;
+}
+
+export interface FooterLinkGroup {
+  title: string;
+  items: readonly FooterLinkItem[];
+}
 
 /** โครงสร้างเมนูหลักบนแถบ Navbar (รองรับเมนูดรอปดาวน์) */
 export const NAVBAR_ITEMS: readonly NavbarItem[] = [
@@ -91,54 +95,53 @@ export const NAVBAR_ITEMS: readonly NavbarItem[] = [
   },
 ] as const;
 
-export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
+/** กลุ่มเมนูลิงก์ใน Footer จัดหมวดหมู่สอดคล้องกับ Navbar หลัก */
+export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
   {
-    label: "หน้าแรก",
-    href: "/",
-    description:
-      "ศูนย์รวมข่าวสาร ผลงาน เอกสาร คู่มือ แบบฟอร์ม และสื่อประชาสัมพันธ์",
+    title: "หน่วยงาน",
+    items: [
+      { label: "หน้าแรก", href: "/" },
+      { label: "เกี่ยวกับหน่วยงาน", href: "/about" },
+      { label: "บุคลากร", href: "/team" },
+      { label: "ติดต่อเรา", href: "/contact" },
+    ],
   },
   {
-    label: "เกี่ยวกับหน่วยงาน",
-    href: "/about",
-    description:
-      "รู้จักบทบาทหน้าที่ โครงสร้างสังกัด วิสัยทัศน์ พันธกิจ และขอบเขตงานบริการ",
+    title: "ประชาสัมพันธ์",
+    items: [
+      { label: "ข่าวสาร", href: "/news" },
+      { label: "สื่อประชาสัมพันธ์", href: "/pr-media" },
+      { label: "ผลงานและนวัตกรรม", href: "/portfolio" },
+    ],
   },
   {
-    label: "ข่าวสาร",
-    href: "/news",
-    description:
-      "ติดตามประกาศบำรุงรักษาระบบ แจ้งเตือนความปลอดภัย และข่าวประชาสัมพันธ์",
-  },
-  {
-    label: "ผลงาน",
-    href: "/portfolio",
-    description:
-      "รวมระบบสารสนเทศ โครงสร้างเครือข่าย และบริการดิจิทัลที่พัฒนาเพื่อโรงพยาบาล",
-  },
-  {
-    label: "ติดต่อเรา",
-    href: "/contact",
-    description:
-      "ดูที่ตั้ง เวลาให้บริการ เบอร์โทรภายใน อีเมล LINE และแผนที่การเดินทาง",
+    title: "บริการและเอกสาร",
+    items: [
+      { label: "คู่มือการใช้งาน", href: "/manuals" },
+      { label: "เอกสารเผยแพร่", href: "/documents" },
+      { label: "แบบฟอร์มขอใช้บริการ", href: "/service-forms" },
+      { label: "ค้นหาข้อมูล", href: "/search" },
+    ],
   },
 ] as const;
 
-export const FOOTER_RESOURCE_LINKS: readonly NavItem[] = [
+export interface FooterLegalLink {
+  label: string;
+  /** พาธไฟล์ PDF ในโฟลเดอร์ public/documents/ (สามารถนำไฟล์ PDF จริงมาวางแทนชื่อเดิมได้ทันที) */
+  href: string;
+}
+
+/**
+ * เอกสารนโยบายด้านการคุ้มครองข้อมูลส่วนบุคคลในแถบล่างของ Footer
+ * สามารถอัปเดตไฟล์ PDF ฉบับใหม่ได้โดยวางทับในโฟลเดอร์ public/documents/ หรือแก้พาธ href ด้านล่าง
+ */
+export const FOOTER_LEGAL_LINKS: readonly FooterLegalLink[] = [
   {
-    label: "ค้นหาข้อมูล",
-    href: "/search",
-    description:
-      "ค้นหาข่าวสาร ผลงาน เอกสาร คู่มือ และข้อมูลภายในเว็บไซต์ได้ทันที",
+    label: "นโยบายการคุ้มครองข้อมูลส่วนบุคคล",
+    href: "/documents/policy_pdpa_dms.pdf",
   },
   {
-    label: "แผนผังเว็บไซต์",
-    href: "/sitemap",
-    description: "ดูรายการหน้าและเนื้อหาทั้งหมดภายในเว็บไซต์",
-  },
-  {
-    label: "XML Sitemap",
-    href: "/sitemap.xml",
-    description: "ไฟล์แผนผังโครงสร้างเว็บไซต์สำหรับระบบค้นหา (Search Engine)",
+    label: "หนังสือแจ้งการประมวลผลข้อมูลส่วนบุคคล",
+    href: "/documents/privacy_notice.pdf",
   },
 ] as const;

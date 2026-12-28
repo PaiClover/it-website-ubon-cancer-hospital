@@ -219,7 +219,7 @@ export function CategoryFilterTabs<T extends string>({
               }`}
             >
               <span>{option.label}</span>
-              <span className="text-[11px] opacity-75">({option.count})</span>
+              <span className="text-[11px] opacity-90">({option.count})</span>
             </button>
           );
         })}

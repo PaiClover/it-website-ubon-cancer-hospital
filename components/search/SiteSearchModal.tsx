@@ -359,7 +359,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                   }`}
                 >
                   <span>{type}</span>
-                  <span className="text-[11px] opacity-75">
+                  <span className="text-[11px] opacity-90">
                     ({count})
                   </span>
                 </button>

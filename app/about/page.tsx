@@ -7,7 +7,6 @@ import {
   ORG_HIERARCHY,
   type ResponsibilityIconKey,
 } from "@/data/about";
-import { SITE_CONFIG } from "@/data/site";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
   PageSectionNav,
@@ -170,9 +169,6 @@ export default function AboutPage() {
             <blockquote className="mt-5 border-l-2 border-medical-600 pl-6 text-xl font-bold leading-[1.6] text-navy-900 sm:text-2xl dark:border-medical-300 dark:text-slate-100">
               “{ABOUT_INTRO.vision.content}”
             </blockquote>
-            <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
-              — {SITE_CONFIG.groupName} · {SITE_CONFIG.hospitalName}
-            </p>
           </ScrollReveal>
 
           {/* พันธกิจหลัก */}
@@ -216,14 +212,9 @@ export default function AboutPage() {
             <ScrollReveal key={area.id} delayMs={index * 60}>
               <article className="border-t border-slate-200 pt-6 dark:border-dark-border">
                 <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-medical-600 dark:text-medical-400">
-                      0{index + 1} · {area.subtitle}
-                    </p>
-                    <h3 className="mt-1.5 text-lg font-bold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
-                      {area.title}
-                    </h3>
-                  </div>
+                  <h3 className="text-lg font-bold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
+                    {area.title}
+                  </h3>
                   <span className="shrink-0 text-medical-600 dark:text-medical-400">
                     <ResponsibilityIcon icon={area.icon} />
                   </span>
@@ -266,11 +257,8 @@ export default function AboutPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 border-y border-slate-200 py-10 sm:grid-cols-2 lg:grid-cols-4 dark:border-dark-border">
             {DIGITAL_STANDARDS.map((std) => (
-              <div key={std.code}>
-                <span className="text-xs font-bold tracking-wider text-medical-600 dark:text-medical-400">
-                  {std.code}
-                </span>
-                <h3 className="mt-2 text-base font-bold text-navy-900 dark:text-slate-100">
+              <div key={std.title}>
+                <h3 className="text-base font-bold text-navy-900 dark:text-slate-100">
                   {std.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">

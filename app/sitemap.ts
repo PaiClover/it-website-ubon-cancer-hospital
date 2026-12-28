@@ -88,12 +88,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.6,
     },
-    {
-      url: `${baseUrl}/sitemap`,
-      lastModified: latestNewsDate,
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
   ];
 
   const newsRoutes: MetadataRoute.Sitemap = newsItems.map((item) => ({

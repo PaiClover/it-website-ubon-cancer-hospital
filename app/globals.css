@@ -6,6 +6,10 @@
   --foreground: #171717;
   --surface: #ffffff;
   --border-subtle: #e5e5e5;
+  /* โทนสีตัวอักษรระดับกลางที่ปรับให้คมชัดและอ่านง่ายในโหมดสว่าง */
+  --ink-slate-400: #666666;
+  --ink-slate-500: #4a4a4a;
+  --ink-slate-600: #333333;
   color-scheme: light;
 }
 
@@ -14,6 +18,10 @@ html.dark {
   --foreground: #f5f5f5;
   --surface: #0a0a0a;
   --border-subtle: #262626;
+  /* โทนสีตัวอักษรระดับกลางที่ปรับให้สว่างคมชัดในโหมดมืด */
+  --ink-slate-400: #b8b8b8;
+  --ink-slate-500: #a0a0a0;
+  --ink-slate-600: #737373;
   color-scheme: dark;
 }
 
@@ -89,7 +97,7 @@ html.dark {
 
   /* Brand Accent Scale (Light Sea Green + Honey Bronze + Frozen Water) */
   --color-medical-700: #124e48;
-  --color-medical-600: #1b746c;
+  --color-medical-600: #14665f;
   --color-medical-500: #2ec4b6;
   --color-medical-400: #2ec4b6;
   --color-medical-300: #ffbf69;
@@ -103,15 +111,15 @@ html.dark {
   --color-cyber-400: #ffbf69;
   --color-cyber-50: #ffecd1;
 
-  /* Pure Neutral Editorial Ink & Hairline Grays (derived from White 100–400) */
+  /* Pure Neutral Editorial Ink & Hairline Grays (ปรับความคมชัดสูงทั้งโหมดสว่างและโหมดมืด) */
   --color-slate-50: #fafafa;
   --color-slate-100: #f2f2f2;
   --color-slate-200: #e5e5e5;
-  --color-slate-300: #cccccc;
-  --color-slate-400: #8c8c8c;
-  --color-slate-500: #666666;
-  --color-slate-600: #4d4d4d;
-  --color-slate-700: #333333;
+  --color-slate-300: #d9d9d9;
+  --color-slate-400: var(--ink-slate-400);
+  --color-slate-500: var(--ink-slate-500);
+  --color-slate-600: var(--ink-slate-600);
+  --color-slate-700: #2b2b2b;
   --color-slate-800: #1f1f1f;
   --color-slate-900: #111111;
   --color-slate-950: #000000;
