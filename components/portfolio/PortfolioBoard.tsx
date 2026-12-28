@@ -360,18 +360,18 @@ export function PortfolioBoard({
                 </div>
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-4 py-3.5 sm:px-8 sm:py-4 dark:border-dark-border">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3.5 sm:px-8 sm:py-4 dark:border-dark-border">
                 <button
                   type="button"
                   onClick={() => setPreviewItem(null)}
-                  className="text-xs font-semibold text-slate-500 transition-colors hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
+                  className="cursor-pointer rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:text-navy-900 sm:text-sm dark:border-white/20 dark:text-slate-200 dark:hover:border-white/40 dark:hover:text-white"
                 >
                   ปิดหน้าต่าง
                 </button>
                 <Link
                   href={`/portfolio/${previewItem.slug}`}
                   onNavigate={() => setPreviewItem(null)}
-                  className="group inline-flex items-center gap-2 border-b-2 border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 sm:text-sm dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-medical-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-medical-700 sm:px-5 sm:text-sm dark:bg-medical-300 dark:text-navy-950 dark:hover:bg-amber-glow-500"
                 >
                   <span>เปิดดูผลงานฉบับเต็ม</span>
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

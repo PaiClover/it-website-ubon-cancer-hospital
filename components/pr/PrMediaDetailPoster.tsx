@@ -51,12 +51,12 @@ export function PrMediaDetailPoster({
         </span>
       </button>
 
-      {/* แถบคำสั่งใต้ภาพสไตล์นิตยสารเรียบ ไร้กรอบกล่อง */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-slate-200 py-3.5 dark:border-dark-border">
+      {/* แถบปุ่มคำสั่งใต้ภาพมุมโค้งมนพอดี */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-slate-200 py-3.5 dark:border-dark-border">
         <button
           type="button"
           onClick={() => setViewerOpen(true)}
-          className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 sm:text-sm dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-medical-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-medical-700 sm:px-4.5 sm:py-2.5 sm:text-sm dark:bg-medical-300 dark:text-navy-950 dark:hover:bg-amber-glow-500"
         >
           <ZoomInIcon className="h-4 w-4" />
           <span>ดูภาพขนาดเต็ม</span>
@@ -65,7 +65,7 @@ export function PrMediaDetailPoster({
         <a
           href={imageUrl}
           download
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 underline-offset-4 transition-colors hover:text-medical-600 hover:underline sm:text-sm dark:text-slate-100 dark:hover:text-medical-300"
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:px-4.5 sm:py-2.5 sm:text-sm dark:border-white/25 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
         >
           <DownloadIcon className="h-4 w-4" />
           <span>ดาวน์โหลดรูปภาพ</span>

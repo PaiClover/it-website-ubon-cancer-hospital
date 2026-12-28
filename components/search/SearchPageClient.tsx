@@ -145,7 +145,7 @@ export function SearchPageClient() {
                 setSelectedType("ทั้งหมด");
                 setCurrentPage(1);
               }}
-              className="mt-6 border-b-2 border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+              className="mt-6 inline-flex cursor-pointer items-center justify-center rounded-lg bg-medical-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-medical-700 dark:bg-medical-300 dark:text-navy-950 dark:hover:bg-amber-glow-500"
             >
               รีเซ็ตการค้นหา
             </button>

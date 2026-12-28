@@ -162,16 +162,14 @@ export function CategoryFilterTabs<T extends string>({
   }, [options.length, updateScrollState]);
 
   return (
-    <div
-      className={`flex items-stretch border-b border-slate-200 dark:border-dark-border ${className}`}
-    >
+    <div className={`flex items-center gap-2 ${className}`}>
       {isOverflowing && (
         <button
           type="button"
           onClick={() => scrollTabs("left")}
           disabled={!canScrollLeft}
           aria-label="เลื่อนดูหมวดหมู่ทางซ้าย"
-          className="inline-flex shrink-0 items-center justify-center border-r border-slate-200 pb-2.5 pr-2.5 text-medical-600 transition-colors hover:text-navy-900 disabled:cursor-default disabled:text-slate-300 sm:pr-3 dark:border-dark-border dark:text-medical-300 dark:hover:text-white dark:disabled:text-slate-700"
+          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-medical-600 transition-colors hover:border-medical-600 hover:bg-medical-50/70 hover:text-medical-700 disabled:cursor-default disabled:opacity-35 disabled:hover:border-slate-200 disabled:hover:bg-transparent sm:h-9 sm:w-9 dark:border-dark-border dark:text-medical-300 dark:hover:border-medical-300 dark:hover:bg-white/10 dark:disabled:hover:border-dark-border dark:disabled:hover:bg-transparent"
         >
           <ChevronLeftIcon className="h-4 w-4" />
         </button>
@@ -185,11 +183,11 @@ export function CategoryFilterTabs<T extends string>({
         onMouseDown={handleMouseDown}
         onClickCapture={handleClickCapture}
         onDragStart={(event) => event.preventDefault()}
-        className={`no-scrollbar flex min-w-0 flex-1 select-none items-center gap-x-5 overflow-x-auto sm:gap-x-6 ${
+        className={`no-scrollbar flex min-w-0 flex-1 select-none items-center gap-2 overflow-x-auto py-0.5 ${
           isOverflowing
             ? isDragging
-              ? "cursor-grabbing px-3 sm:px-4"
-              : "cursor-grab px-3 sm:px-4"
+              ? "cursor-grabbing"
+              : "cursor-grab"
             : ""
         }`}
       >
@@ -210,16 +208,16 @@ export function CategoryFilterTabs<T extends string>({
                   inline: "center",
                 });
               }}
-              className={`inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap border-b-2 pb-3 text-[13px] transition-colors sm:text-sm ${
+              className={`inline-flex shrink-0 items-baseline gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[13px] transition-colors sm:px-4 sm:py-2 sm:text-sm ${
                 isDragging ? "cursor-grabbing" : "cursor-pointer"
               } ${
                 active
-                  ? "border-medical-600 font-semibold text-medical-600 dark:border-medical-300 dark:text-medical-300"
-                  : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-slate-100"
+                  ? "bg-medical-600 font-semibold text-white dark:bg-medical-300 dark:text-navy-950"
+                  : "border border-slate-200 bg-transparent font-medium text-slate-600 hover:border-slate-300 hover:bg-slate-100/80 hover:text-navy-900 dark:border-dark-border dark:text-slate-300 dark:hover:border-white/25 dark:hover:bg-white/10 dark:hover:text-white"
               }`}
             >
               <span>{option.label}</span>
-              <span className="text-xs opacity-90">({option.count})</span>
+              <span className="text-xs opacity-80">({option.count})</span>
             </button>
           );
         })}
@@ -231,7 +229,7 @@ export function CategoryFilterTabs<T extends string>({
           onClick={() => scrollTabs("right")}
           disabled={!canScrollRight}
           aria-label="เลื่อนดูหมวดหมู่ทางขวา"
-          className="inline-flex shrink-0 items-center justify-center border-l border-slate-200 pb-2.5 pl-2.5 text-medical-600 transition-colors hover:text-navy-900 disabled:cursor-default disabled:text-slate-300 sm:pl-3 dark:border-dark-border dark:text-medical-300 dark:hover:text-white dark:disabled:text-slate-700"
+          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-medical-600 transition-colors hover:border-medical-600 hover:bg-medical-50/70 hover:text-medical-700 disabled:cursor-default disabled:opacity-35 disabled:hover:border-slate-200 disabled:hover:bg-transparent sm:h-9 sm:w-9 dark:border-dark-border dark:text-medical-300 dark:hover:border-medical-300 dark:hover:bg-white/10 dark:disabled:hover:border-dark-border dark:disabled:hover:bg-transparent"
         >
           <ChevronRightIcon className="h-4 w-4" />
         </button>

@@ -150,27 +150,22 @@ export function CookieConsent() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 sm:gap-x-6 lg:shrink-0 lg:justify-end">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 lg:shrink-0 lg:justify-end">
               <button
                 type="button"
                 onClick={() => {
                   setAnalyticsDraft(true);
                   setSettingsOpen(true);
                 }}
-                className="cursor-pointer py-1 text-xs font-semibold text-slate-600 underline-offset-4 transition-colors hover:text-navy-900 hover:underline sm:text-sm dark:text-slate-300 dark:hover:text-white"
+                className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-navy-900 sm:text-sm dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 ตั้งค่าคุกกี้
               </button>
 
-              <span
-                aria-hidden="true"
-                className="hidden h-3.5 w-px bg-slate-300 sm:inline-block dark:bg-dark-border"
-              />
-
               <button
                 type="button"
                 onClick={handleNecessaryOnly}
-                className="cursor-pointer border-b border-navy-900/50 py-1 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:text-sm dark:border-slate-400/60 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
+                className="cursor-pointer rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:px-4 sm:text-sm dark:border-white/25 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
               >
                 ยอมรับเฉพาะที่จำเป็น
               </button>
@@ -178,7 +173,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="cursor-pointer border-b-2 border-medical-600 py-1 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 sm:text-sm dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                className="cursor-pointer rounded-lg bg-medical-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-medical-700 sm:px-4.5 sm:text-sm dark:bg-medical-300 dark:text-navy-950 dark:hover:bg-amber-glow-500"
               >
                 ยอมรับทั้งหมด
               </button>
@@ -320,16 +315,16 @@ export function CookieConsent() {
             </div>
 
             {/* แถบปุ่มเลือกโหมดและบันทึกการตั้งค่า (เลือกแล้วยังอยู่หน้านี้จนกว่าจะกดบันทึก) */}
-            <div className="flex shrink-0 flex-col items-center justify-between gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:px-7 dark:border-dark-border">
-              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
+            <div className="flex shrink-0 flex-col items-stretch justify-between gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:px-7 dark:border-dark-border">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => setAnalyticsDraft(false)}
                   aria-pressed={!analyticsDraft}
-                  className={`cursor-pointer border-b pb-0.5 text-xs transition-colors sm:text-sm ${
+                  className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs transition-colors sm:px-3.5 sm:py-2 sm:text-sm ${
                     !analyticsDraft
-                      ? "border-navy-900 font-bold text-navy-900 dark:border-slate-100 dark:text-slate-100"
-                      : "border-transparent font-medium text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
+                      ? "border-medical-600 bg-medical-50 font-semibold text-medical-700 dark:border-medical-300 dark:bg-medical-300/15 dark:text-medical-300"
+                      : "border-slate-300 font-medium text-slate-600 hover:border-slate-400 hover:text-navy-900 dark:border-white/15 dark:text-slate-300 dark:hover:border-white/35 dark:hover:text-white"
                   }`}
                 >
                   ยอมรับเฉพาะที่จำเป็น
@@ -338,10 +333,10 @@ export function CookieConsent() {
                   type="button"
                   onClick={() => setAnalyticsDraft(true)}
                   aria-pressed={analyticsDraft}
-                  className={`cursor-pointer border-b pb-0.5 text-xs transition-colors sm:text-sm ${
+                  className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs transition-colors sm:px-3.5 sm:py-2 sm:text-sm ${
                     analyticsDraft
-                      ? "border-navy-900 font-bold text-navy-900 dark:border-slate-100 dark:text-slate-100"
-                      : "border-transparent font-medium text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
+                      ? "border-medical-600 bg-medical-50 font-semibold text-medical-700 dark:border-medical-300 dark:bg-medical-300/15 dark:text-medical-300"
+                      : "border-slate-300 font-medium text-slate-600 hover:border-slate-400 hover:text-navy-900 dark:border-white/15 dark:text-slate-300 dark:hover:border-white/35 dark:hover:text-white"
                   }`}
                 >
                   ยอมรับทั้งหมด
@@ -351,7 +346,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={handleSaveCustom}
-                className="cursor-pointer border-b-2 border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 sm:text-sm dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                className="w-full cursor-pointer rounded-lg bg-medical-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-medical-700 sm:w-auto sm:px-5 sm:text-sm dark:bg-medical-300 dark:text-navy-950 dark:hover:bg-amber-glow-500"
               >
                 บันทึกการตั้งค่า
               </button>

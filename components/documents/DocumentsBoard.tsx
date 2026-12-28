@@ -396,14 +396,14 @@ export function DocumentsBoard({
                   </h3>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-3.5 text-xs sm:gap-4">
+                <div className="flex shrink-0 items-center gap-2 text-xs sm:gap-2.5">
                   <a
                     href={previewDoc.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="เปิดแท็บใหม่"
                     title="เปิดแท็บใหม่"
-                    className="inline-flex items-center gap-1 font-medium text-slate-600 transition-colors hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-2.5 py-1.5 font-medium text-navy-900 transition-colors hover:border-medical-600 hover:text-medical-600 sm:px-3 dark:border-white/20 dark:text-slate-100 dark:hover:border-medical-300 dark:hover:text-medical-300"
                   >
                     <ExternalLinkIcon className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                     <span className="hidden sm:inline">เปิดแท็บใหม่</span>
@@ -413,7 +413,7 @@ export function DocumentsBoard({
                     download
                     aria-label="ดาวน์โหลดเอกสาร"
                     title="ดาวน์โหลดเอกสาร"
-                    className="inline-flex items-center gap-1 border-b border-medical-600 pb-0.5 font-bold text-medical-600 transition-colors hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-medical-600 px-2.5 py-1.5 font-semibold text-white transition-colors hover:bg-medical-700 sm:px-3 dark:bg-medical-300 dark:text-navy-950 dark:hover:bg-amber-glow-500"
                   >
                     <DownloadIcon className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                     <span className="hidden sm:inline">ดาวน์โหลด</span>
@@ -422,7 +422,7 @@ export function DocumentsBoard({
                     type="button"
                     onClick={() => setPreviewDoc(null)}
                     aria-label="ปิดหน้าต่างพรีวิวเอกสาร"
-                    className="inline-flex items-center gap-1 font-semibold text-slate-600 transition-colors hover:text-medical-600 dark:text-slate-300 dark:hover:text-medical-300"
+                    className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-medical-600 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-medical-300"
                   >
                     <CloseIcon className="h-4 w-4" />
                   </button>
@@ -459,14 +459,14 @@ export function DocumentsBoard({
 
               {/* แถบด้านล่างของหน้าต่างพรีวิว */}
               <div
-                className={`flex shrink-0 flex-wrap items-center gap-4 border-t border-slate-200 px-4 py-3.5 sm:px-6 dark:border-dark-border ${
+                className={`flex shrink-0 flex-wrap items-center gap-3 border-t border-slate-200 px-4 py-3.5 sm:px-6 dark:border-dark-border ${
                   detailBasePath ? "justify-between" : "justify-end"
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setPreviewDoc(null)}
-                  className="text-xs font-semibold text-slate-600 transition-colors hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
+                  className="cursor-pointer rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:text-navy-900 sm:text-sm dark:border-white/20 dark:text-slate-200 dark:hover:border-white/40 dark:hover:text-white"
                 >
                   ปิดหน้าต่าง
                 </button>
@@ -474,7 +474,7 @@ export function DocumentsBoard({
                   <Link
                     href={`${detailBasePath}/${previewDoc.id}`}
                     onNavigate={() => setPreviewDoc(null)}
-                    className="group inline-flex items-center gap-1.5 border-b-2 border-medical-600 pb-0.5 text-xs font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 sm:text-sm dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+                    className="group inline-flex items-center gap-1.5 rounded-lg bg-medical-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-medical-700 sm:text-sm dark:bg-medical-300 dark:text-navy-950 dark:hover:bg-amber-glow-500"
                   >
                     <span>{detailLinkLabel}</span>
                     <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />

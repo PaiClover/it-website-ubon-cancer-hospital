@@ -304,14 +304,14 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
           </button>
         </div>
 
-        {/* แถบตัวกรองประเภทข้อมูลแบบเส้นใต้ พร้อมปุ่มลูกศรเลื่อนซ้าย-ขวา */}
-        <div className="flex shrink-0 items-stretch border-b border-slate-200 dark:border-dark-border">
+        {/* แถบตัวกรองประเภทข้อมูลมุมโค้งมน พร้อมปุ่มลูกศรเลื่อนซ้าย-ขวา */}
+        <div className="flex shrink-0 items-center gap-1.5 border-b border-slate-200 px-2.5 py-2.5 sm:px-3 dark:border-dark-border">
           <button
             type="button"
             onClick={() => scrollTabs("left")}
             disabled={!canScrollLeft}
             aria-label="เลื่อนดูแท็บหมวดหมู่ทางซ้าย"
-            className="inline-flex shrink-0 items-center justify-center border-r border-slate-200 px-2.5 text-medical-600 transition-colors hover:text-navy-900 disabled:cursor-default disabled:text-slate-300 sm:px-3 dark:border-dark-border dark:text-medical-300 dark:hover:text-white dark:disabled:text-slate-700"
+            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-medical-600 transition-colors hover:bg-slate-100 hover:text-navy-900 disabled:cursor-default disabled:text-slate-300 disabled:hover:bg-transparent dark:text-medical-300 dark:hover:bg-white/10 dark:hover:text-white dark:disabled:text-slate-700 dark:disabled:hover:bg-transparent"
           >
             <ChevronLeftIcon className="h-4 w-4" />
           </button>
@@ -322,7 +322,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
             onMouseDown={handleTabsMouseDown}
             onClickCapture={handleTabsClickCapture}
             onDragStart={(event) => event.preventDefault()}
-            className={`no-scrollbar flex min-w-0 flex-1 select-none items-center gap-x-5 overflow-x-auto px-4 pt-3 ${
+            className={`no-scrollbar flex min-w-0 flex-1 select-none items-center gap-1.5 overflow-x-auto ${
               isDraggingTabs ? "cursor-grabbing" : "cursor-grab"
             }`}
           >
@@ -350,16 +350,16 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                       inline: "center",
                     });
                   }}
-                  className={`inline-flex shrink-0 items-baseline gap-1 whitespace-nowrap border-b-2 pb-2.5 text-[13px] transition-colors ${
+                  className={`inline-flex shrink-0 items-baseline gap-1 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs transition-colors sm:text-[13px] ${
                     isDraggingTabs ? "cursor-grabbing" : "cursor-pointer"
                   } ${
                     active
-                      ? "border-medical-600 font-semibold text-medical-600 dark:border-medical-300 dark:text-medical-300"
-                      : "border-transparent font-medium text-slate-500 hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
+                      ? "bg-medical-600 font-semibold text-white dark:bg-medical-300 dark:text-navy-950"
+                      : "font-medium text-slate-600 hover:bg-slate-100 hover:text-navy-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                   }`}
                 >
                   <span>{type}</span>
-                  <span className="text-xs opacity-90">
+                  <span className="text-[11px] opacity-80">
                     ({count})
                   </span>
                 </button>
@@ -372,7 +372,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
             onClick={() => scrollTabs("right")}
             disabled={!canScrollRight}
             aria-label="เลื่อนดูแท็บหมวดหมู่ทางขวา"
-            className="inline-flex shrink-0 items-center justify-center border-l border-slate-200 px-2.5 text-medical-600 transition-colors hover:text-navy-900 disabled:cursor-default disabled:text-slate-300 sm:px-3 dark:border-dark-border dark:text-medical-300 dark:hover:text-white dark:disabled:text-slate-700"
+            className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-medical-600 transition-colors hover:bg-slate-100 hover:text-navy-900 disabled:cursor-default disabled:text-slate-300 disabled:hover:bg-transparent dark:text-medical-300 dark:hover:bg-white/10 dark:hover:text-white dark:disabled:text-slate-700 dark:disabled:hover:bg-transparent"
           >
             <ChevronRightIcon className="h-4 w-4" />
           </button>

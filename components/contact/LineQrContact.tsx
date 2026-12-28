@@ -68,13 +68,13 @@ export function LineQrContact({
         </span>
       </button>
 
-      {/* ลิงก์เปิดไปยังหน้า LINE ทางการ */}
-      <div className="mt-3.5">
+      {/* ปุ่มเปิดไปยังหน้า LINE ทางการ */}
+      <div className="mt-4">
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 border-b-2 border-medical-600 pb-0.5 text-sm font-semibold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
+          className="inline-flex items-center gap-2 rounded-lg bg-medical-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-medical-700 sm:px-4.5 sm:py-2.5 sm:text-sm dark:bg-medical-300 dark:text-navy-950 dark:hover:bg-amber-glow-500"
         >
           <span>{linkLabel}</span>
           <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />

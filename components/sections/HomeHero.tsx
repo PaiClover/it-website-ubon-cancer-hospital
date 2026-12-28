@@ -60,39 +60,34 @@ export function HomeHero() {
             {SITE_CONFIG.tagline}
           </p>
 
-          {/* แถบลิงก์นำทางหลักสไตล์นิตยสารรวมไว้ในระดับเดียวอย่างเป็นระเบียบ */}
+          {/* แถบปุ่มนำทางหลักมุมโค้งมนพอดี */}
           <nav
             aria-label="ลิงก์ลัดหน้าแรก"
-            className="animate-hero-in animate-delay-300 mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 sm:mt-11 sm:gap-x-8"
+            className="animate-hero-in animate-delay-300 mt-9 flex flex-wrap items-center justify-center gap-2.5 sm:mt-11 sm:gap-3.5"
           >
             <Link
               href="/about"
-              className="group inline-flex items-center gap-2 border-b-2 border-amber-glow-500 pb-1.5 text-sm font-semibold tracking-wide text-white transition-colors hover:border-frozen-water-500 hover:text-honey-bronze-500 sm:text-[15px]"
+              className="group inline-flex items-center gap-2 rounded-lg bg-amber-glow-500 px-5 py-2.5 text-sm font-semibold tracking-wide text-navy-950 transition-colors hover:bg-honey-bronze-500 sm:px-6 sm:text-[15px]"
             >
               <span>แนะนำหน่วยงาน</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
 
-            <span
-              aria-hidden="true"
-              className="hidden h-4 w-px bg-white/25 sm:inline-block"
-            />
-
             <Link
               href="/portfolio"
-              className="border-b border-white/50 pb-1.5 text-sm font-medium tracking-wide text-white/90 transition-colors hover:border-medical-300 hover:text-white"
+              className="inline-flex items-center rounded-lg border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-medium tracking-wide text-white backdrop-blur-[2px] transition-colors hover:border-white/75 hover:bg-white/20"
             >
               ผลงานและนวัตกรรม
             </Link>
             <Link
               href="/news"
-              className="border-b border-white/50 pb-1.5 text-sm font-medium tracking-wide text-white/90 transition-colors hover:border-medical-300 hover:text-white"
+              className="inline-flex items-center rounded-lg border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-medium tracking-wide text-white backdrop-blur-[2px] transition-colors hover:border-white/75 hover:bg-white/20"
             >
               ข่าวสารล่าสุด
             </Link>
             <Link
               href="/team"
-              className="border-b border-medical-300/60 pb-1.5 text-sm font-medium tracking-wide text-medical-300 transition-colors hover:border-white hover:text-white"
+              className="inline-flex items-center rounded-lg border border-medical-300/60 bg-medical-300/15 px-4 py-2.5 text-sm font-medium tracking-wide text-honey-bronze-900 backdrop-blur-[2px] transition-colors hover:border-medical-300 hover:bg-medical-300/25 hover:text-white"
             >
               บุคลากร IT {TEAM_MEMBERS.length} ท่าน
             </Link>

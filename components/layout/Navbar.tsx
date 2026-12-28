@@ -250,13 +250,13 @@ export function NavbarClient() {
                     )}
                   </button>
 
-                  {/* แผงดรอปดาวน์แบบเรียบสไตล์นิตยสาร (ไร้เงา ไร้ขอบมน คั่นด้วยเส้นบาง) */}
+                  {/* แผงดรอปดาวน์มุมโค้งมนเรียบ ไร้เงา */}
                   {isOpen && (
                     <div
                       id={menuId}
                       className="absolute left-0 top-full z-50 w-56 pt-3"
                     >
-                      <ul className="animate-drawer-in divide-y divide-slate-200/80 border-x border-b border-t-2 border-x-slate-200 border-b-slate-200 border-t-navy-900 bg-canvas px-5 py-1 dark:divide-dark-border dark:border-x-dark-border dark:border-b-dark-border dark:border-t-medical-400/70 dark:bg-dark-canvas">
+                      <ul className="animate-drawer-in space-y-0.5 rounded-xl border border-slate-200 bg-canvas p-1.5 dark:border-white/15 dark:bg-dark-canvas">
                         {item.items.map((child) => {
                           const childActive = isActiveRoute(
                             pathname,
@@ -268,10 +268,10 @@ export function NavbarClient() {
                                 href={child.href}
                                 aria-current={childActive ? "page" : undefined}
                                 onNavigate={() => setOpenDesktopDropdown(null)}
-                                className={`block py-3 text-sm transition-colors ${
+                                className={`block rounded-lg px-3.5 py-2.5 text-sm transition-colors ${
                                   childActive
-                                    ? "font-semibold text-medical-600 dark:text-medical-300"
-                                    : "font-normal text-navy-900 hover:text-medical-600 dark:text-slate-100 dark:hover:text-medical-300"
+                                    ? "bg-medical-50 font-semibold text-medical-700 dark:bg-medical-300/15 dark:text-medical-300"
+                                    : "font-medium text-navy-900 hover:bg-slate-100 hover:text-medical-600 dark:text-slate-100 dark:hover:bg-white/10 dark:hover:text-medical-300"
                                 }`}
                               >
                                 {child.label}
