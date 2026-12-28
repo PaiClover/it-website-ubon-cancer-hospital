@@ -1,10 +1,10 @@
-export interface NavbarLinkItem {
+interface NavbarLinkItem {
   type: "link";
   label: string;
   href: string;
 }
 
-export interface NavbarDropdownLinkItem {
+interface NavbarDropdownLinkItem {
   label: string;
   href: string;
 }
@@ -16,14 +16,14 @@ export interface NavbarDropdownItem {
   items: readonly NavbarDropdownLinkItem[];
 }
 
-export type NavbarItem = NavbarLinkItem | NavbarDropdownItem;
+type NavbarItem = NavbarLinkItem | NavbarDropdownItem;
 
-export interface FooterLinkItem {
+interface FooterLinkItem {
   label: string;
   href: string;
 }
 
-export interface FooterLinkGroup {
+interface FooterLinkGroup {
   title: string;
   items: readonly FooterLinkItem[];
 }
@@ -125,7 +125,7 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
   },
 ] as const;
 
-export interface FooterLegalLink {
+interface FooterLegalLink {
   label: string;
   /** พาธไฟล์ PDF ในโฟลเดอร์ public/documents/ (สามารถนำไฟล์ PDF จริงมาวางแทนชื่อเดิมได้ทันที) */
   href: string;

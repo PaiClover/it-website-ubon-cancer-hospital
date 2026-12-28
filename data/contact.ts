@@ -21,7 +21,6 @@ export const CONTACT_INFO = {
    */
   lineOfficial: {
     label: "LINE ทางการ",
-    id: "@488rrkth",
     qrImage: "/images/contact/line_it_official.png",
     qrAlt: "QR Code LINE ทางการ งานเทคโนโลยีสารสนเทศ (@488rrkth)",
     linkLabel: "ติดต่อเจ้าหน้าที่ผ่าน LINE",

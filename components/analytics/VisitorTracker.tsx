@@ -7,7 +7,7 @@ import {
 } from "@/lib/cookie-consent";
 import type { VisitorStatsPayload } from "@/lib/visitor-stats";
 
-export const FIRST_VISIT_LOCAL_KEY = "ubch_it_first_visit_counted";
+const FIRST_VISIT_LOCAL_KEY = "ubch_it_first_visit_counted";
 export const STATS_UPDATED_EVENT = "ubch:stats-updated";
 
 // ป้องกันการส่ง POST ซ้ำระหว่าง React StrictMode หรือการเปลี่ยนหน้าเร็วๆ

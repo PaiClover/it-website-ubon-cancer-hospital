@@ -20,7 +20,7 @@ export interface TeamMember {
   photo?: string;
 }
 
-export const TEAM_MEMBERS: readonly TeamMember[] = [
+const TEAM_MEMBERS: readonly TeamMember[] = [
   {
     id: "apichat-buayai",
     name: "อภิชาติ บัวใหญ่",

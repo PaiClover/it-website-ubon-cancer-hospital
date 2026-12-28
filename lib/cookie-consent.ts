@@ -10,7 +10,7 @@ export interface CookieConsentState {
 }
 
 export const CONSENT_STORAGE_KEY = "ubch_it_cookie_consent";
-export const CONSENT_COOKIE_NAME = "ubch_it_consent";
+const CONSENT_COOKIE_NAME = "ubch_it_consent";
 export const CONSENT_VERSION = 1;
 export const CONSENT_UPDATED_EVENT = "ubch:consent-updated";
 export const OPEN_COOKIE_SETTINGS_EVENT = "ubch:open-cookie-settings";

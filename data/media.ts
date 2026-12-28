@@ -15,7 +15,7 @@ export interface MediaImage {
   alt: string;
 }
 
-export interface InlineImageBlock extends MediaImage {
+interface InlineImageBlock extends MediaImage {
   type: "image";
   /** คำบรรยายใต้ภาพสำหรับรูปภาพแทรกระหว่างย่อหน้าในเนื้อหา (ใส่หรือไม่ใส่ก็ได้) */
   caption?: string;

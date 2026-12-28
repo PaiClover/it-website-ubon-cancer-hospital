@@ -159,9 +159,9 @@ export const PUBLIC_DOCUMENTS: readonly PublicDocument[] = [
   },
 ] as const;
 
-export type SupportedPreviewMode = "pdf" | "image" | "text" | "download";
+type SupportedPreviewMode = "pdf" | "image" | "text" | "download";
 
-export interface DocumentFormatInfo {
+interface DocumentFormatInfo {
   ext: string;
   label: string;
   previewMode: SupportedPreviewMode;

@@ -94,11 +94,7 @@ function MemberAvatar({
   );
 }
 
-interface TeamSectionProps {
-  showHeader?: boolean;
-}
-
-export function TeamSection({ showHeader = true }: TeamSectionProps) {
+export function TeamSection() {
   const head = getTeamHead();
   const staff = getTeamStaff();
   const [previewMember, setPreviewMember] = useState<TeamMember | null>(null);
@@ -111,36 +107,13 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
   return (
     <section
       id="team"
-      aria-labelledby={showHeader ? "team-section-heading" : undefined}
-      aria-label={showHeader ? undefined : "รายชื่อบุคลากรงานเทคโนโลยีสารสนเทศ"}
-      className={
-        showHeader
-          ? "mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-16 sm:px-6 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
-          : "mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24"
-      }
+      aria-label="รายชื่อบุคลากรงานเทคโนโลยีสารสนเทศ"
+      className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24"
     >
-      {/* ส่วนหัวหมวดบุคลากร */}
-      {showHeader && (
-        <ScrollReveal>
-          <div className="border-b border-slate-200 pb-6 dark:border-dark-border">
-            <h2
-              id="team-section-heading"
-              className="max-w-2xl text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
-            >
-              บุคลากรงานเทคโนโลยีสารสนเทศ
-            </h2>
-          </div>
-        </ScrollReveal>
-      )}
-
       {/* แถวบน: หัวหน้างานเทคโนโลยีสารสนเทศ (จัดรูปภาพและข้อความอยู่กึ่งกลางทุกขนาดหน้าจอ) */}
       {head && (
         <ScrollReveal delayMs={60}>
-          <article
-            className={`flex flex-col items-center gap-5 text-center sm:gap-6 ${
-              showHeader ? "py-10" : "pb-4 pt-2 sm:pb-6"
-            }`}
-          >
+          <article className="flex flex-col items-center gap-5 pb-4 pt-2 text-center sm:gap-6 sm:pb-6">
             <MemberAvatar
               member={head}
               onPreview={

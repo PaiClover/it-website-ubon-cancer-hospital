@@ -9,7 +9,7 @@ import {
   CloseIcon,
 } from "@/components/ui/Icons";
 
-export interface ViewableImage {
+interface ViewableImage {
   src: string;
   alt: string;
   title?: string;

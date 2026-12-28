@@ -9,7 +9,7 @@ import {
 } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/Icons";
 
-export interface CategoryFilterOption<T extends string> {
+interface CategoryFilterOption<T extends string> {
   value: T;
   label: string;
   count: number;

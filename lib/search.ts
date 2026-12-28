@@ -14,7 +14,7 @@ export type SearchDocType =
   | "คู่มือการใช้งาน"
   | "สื่อประชาสัมพันธ์";
 
-export interface SearchDocument {
+interface SearchDocument {
   id: string;
   type: SearchDocType;
   title: string;
@@ -27,7 +27,7 @@ export interface SearchDocument {
   searchableText: string;
 }
 
-export interface SearchResult {
+interface SearchResult {
   doc: SearchDocument;
   score: number;
 }
@@ -205,7 +205,7 @@ function buildSearchIndex(): readonly SearchDocument[] {
   return docs;
 }
 
-export const SEARCH_INDEX: readonly SearchDocument[] = buildSearchIndex();
+const SEARCH_INDEX: readonly SearchDocument[] = buildSearchIndex();
 
 /** ค้นหาและจัดอันดับผลลัพธ์แบบทันที (รองรับทั้งภาษาไทยและอังกฤษ) */
 export function searchSite(
@@ -265,7 +265,7 @@ export function searchSite(
   return results.sort((a, b) => b.score - a.score);
 }
 
-export interface TextSegment {
+interface TextSegment {
   text: string;
   match: boolean;
 }

@@ -1,4 +1,4 @@
-export interface SiteLogoConfig {
+interface SiteLogoConfig {
   /**
    * วิธีเปลี่ยนเป็นโลโก้จริงของหน่วยงาน:
    * 1. นำไฟล์โลโก้ไปวางในโฟลเดอร์ public/images/ (เช่น public/images/it-logo.png หรือ .svg)
@@ -6,8 +6,6 @@ export interface SiteLogoConfig {
    */
   src: string;
   alt: string;
-  width: number;
-  height: number;
 }
 
 export interface HeroSlideImage {
@@ -18,7 +16,7 @@ export interface HeroSlideImage {
   caption?: string;
 }
 
-export interface HeroBackgroundConfig {
+interface HeroBackgroundConfig {
   /**
    * วิธีเปลี่ยนเป็นรูปภาพถ่ายจริงหลายภาพในหน้าแรก (Crossfade Slideshow):
    * 1. นำไฟล์รูปแนวนอน (แนะนำ 1920x1080 ขึ้นไป .jpg / .webp / .png) วางใน public/images/hero/
@@ -49,8 +47,6 @@ export const SITE_CONFIG = {
   logo: {
     src: "/images/logo_it_ubch.png",
     alt: "โลโก้งานเทคโนโลยีสารสนเทศ โรงพยาบาลมะเร็งอุบลราชธานี",
-    width: 44,
-    height: 44,
   } satisfies SiteLogoConfig,
   heroBackground: {
     images: [

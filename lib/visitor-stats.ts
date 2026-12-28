@@ -42,7 +42,7 @@ function formatUtcDateKey(date: Date): string {
 }
 
 /** คำนวณวัน-7 วันล่าสุด-เดือน-ปี ตามเขตเวลาประเทศไทย (Asia/Bangkok, UTC+7) */
-export function getBangkokDateBuckets(now: Date = new Date()): BangkokBuckets {
+function getBangkokDateBuckets(now: Date = new Date()): BangkokBuckets {
   const formatter = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Bangkok",
     year: "numeric",

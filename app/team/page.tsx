@@ -38,7 +38,7 @@ export default function TeamPage() {
       </section>
 
       {/* รายชื่อและรูปถ่ายบุคลากร */}
-      <TeamSection showHeader={false} />
+      <TeamSection />
     </div>
   );
 }

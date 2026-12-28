@@ -4,8 +4,6 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --surface: #ffffff;
-  --border-subtle: #e5e5e5;
   /* โทนสีตัวอักษรระดับกลางที่ปรับให้คมชัดและอ่านง่ายในโหมดสว่าง */
   --ink-slate-400: #666666;
   --ink-slate-500: #4a4a4a;
@@ -21,8 +19,6 @@
 html.dark {
   --background: #000000;
   --foreground: #f5f5f5;
-  --surface: #0a0a0a;
-  --border-subtle: #262626;
   /* โทนสีตัวอักษรระดับกลางที่ปรับให้สว่างคมชัดในโหมดมืด */
   --ink-slate-400: #b8b8b8;
   --ink-slate-500: #a0a0a0;
@@ -37,9 +33,7 @@ html.dark {
 
 @theme inline {
   /* Core surfaces (Tropical Sunrise: Pure White Light Mode / Pure Black Dark Mode) */
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
   --color-canvas: #ffffff;
 
   /* Pure Black Dark Mode surfaces */
@@ -49,77 +43,38 @@ html.dark {
   --color-dark-border: #262626;
 
   /* Tropical Sunrise Palette: Amber Glow (#ff9f1c) */
-  --color-amber-glow: #ff9f1c;
-  --color-amber-glow-100: #382100;
-  --color-amber-glow-200: #704100;
   --color-amber-glow-300: #a86200;
-  --color-amber-glow-400: #e08300;
   --color-amber-glow-500: #ff9f1c;
-  --color-amber-glow-600: #ffb347;
-  --color-amber-glow-700: #ffc675;
-  --color-amber-glow-800: #ffd9a3;
   --color-amber-glow-900: #ffecd1;
 
   /* Tropical Sunrise Palette: Honey Bronze (#ffbf69) */
-  --color-honey-bronze: #ffbf69;
-  --color-honey-bronze-100: #482900;
-  --color-honey-bronze-200: #915200;
   --color-honey-bronze-300: #d97b00;
-  --color-honey-bronze-400: #ffa023;
   --color-honey-bronze-500: #ffbf69;
-  --color-honey-bronze-600: #ffcc89;
-  --color-honey-bronze-700: #ffd9a6;
-  --color-honey-bronze-800: #ffe5c4;
-  --color-honey-bronze-900: #fff2e1;
 
   /* Tropical Sunrise Palette: Frozen Water (#cbf3f0) */
-  --color-frozen-water: #cbf3f0;
-  --color-frozen-water-100: #114844;
   --color-frozen-water-200: #229088;
-  --color-frozen-water-300: #3ad1c7;
   --color-frozen-water-400: #81e2db;
   --color-frozen-water-500: #cbf3f0;
-  --color-frozen-water-600: #d4f5f3;
-  --color-frozen-water-700: #dff7f6;
-  --color-frozen-water-800: #eafaf9;
-  --color-frozen-water-900: #f4fcfc;
 
   /* Tropical Sunrise Palette: Light Sea Green (#2ec4b6) */
-  --color-light-sea-green: #2ec4b6;
   --color-light-sea-green-100: #092724;
   --color-light-sea-green-200: #124e48;
   --color-light-sea-green-300: #1b746c;
   --color-light-sea-green-400: #249b8f;
   --color-light-sea-green-500: #2ec4b6;
   --color-light-sea-green-600: #50d6c9;
-  --color-light-sea-green-700: #7ce0d6;
-  --color-light-sea-green-800: #a7eae4;
-  --color-light-sea-green-900: #d3f5f1;
 
-  /* Structural Primary Ink (Pure Editorial Black & Deep Sea Green) */
+  /* Structural Primary Ink (Pure Editorial Black) */
   --color-navy-950: #000000;
   --color-navy-900: #111111;
-  --color-navy-800: #1f1f1f;
-  --color-navy-700: #124e48;
-  --color-navy-600: #1b746c;
-  --color-navy-100: #cbf3f0;
-  --color-navy-50: #f4fcfc;
 
   /* Brand Accent Scale (Light Sea Green + Honey Bronze + Frozen Water) */
   --color-medical-700: #124e48;
   --color-medical-600: #1b746c;
-  --color-medical-500: #2ec4b6;
   --color-medical-400: #2ec4b6;
   --color-medical-300: #ffbf69;
-  --color-medical-200: #cbf3f0;
   --color-medical-100: #cbf3f0;
   --color-medical-50: #f4fcfc;
-
-  /* Secondary Sunrise Highlight (Amber Glow & Honey Bronze) */
-  --color-cyber-600: #a86200;
-  --color-cyber-500: #ff9f1c;
-  --color-cyber-400: #ffbf69;
-  --color-cyber-50: #ffecd1;
 
   /* Pure Neutral Editorial Ink & Hairline Grays (ปรับความคมชัดสูงทั้งโหมดสว่างและโหมดมืด) */
   --color-slate-50: #fafafa;
@@ -131,8 +86,6 @@ html.dark {
   --color-slate-600: var(--ink-slate-600);
   --color-slate-700: #2b2b2b;
   --color-slate-800: #1f1f1f;
-  --color-slate-900: #111111;
-  --color-slate-950: #000000;
 
   /* Typography — Anuphan ทั้งเว็บไซต์ */
   --font-sans: var(--font-anuphan), ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -210,18 +163,6 @@ body {
   }
 }
 
-@keyframes ubch-pulse-soft {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.86);
-  }
-}
-
 @keyframes ubch-circuit-flow {
   from {
     stroke-dashoffset: 0;
@@ -271,10 +212,6 @@ body {
 
 .animate-drawer-in {
   animation: ubch-drawer-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-pulse-soft {
-  animation: ubch-pulse-soft 2.8s ease-in-out infinite;
 }
 
 .group:hover .circuit-dash-flow {
@@ -393,7 +330,6 @@ input[type="search"]::-webkit-search-results-decoration {
   .animate-modal-panel,
   .animate-banner-in,
   .animate-drawer-in,
-  .animate-pulse-soft,
   .group:hover .circuit-dash-flow,
   .animate-arrow-nudge {
     animation: none !important;

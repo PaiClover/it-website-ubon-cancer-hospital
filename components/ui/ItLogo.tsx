@@ -3,9 +3,7 @@ import { SITE_CONFIG } from "@/data/site";
 
 interface ItLogoProps {
   /** ขนาดของโลโก้ */
-  size?: "sm" | "md" | "lg";
-  /** แสดงข้อความชื่อหน่วยงานข้างโลโก้ */
-  showText?: boolean;
+  size?: "md" | "lg";
   /** ใช้บนพื้นหลังสีเข้ม */
   inverted?: boolean;
   /** โหลดภาพแบบ priority สำหรับโลโก้ส่วนบนของหน้า */
@@ -15,13 +13,6 @@ interface ItLogoProps {
 }
 
 const SIZE_MAP = {
-  sm: {
-    box: "h-9 w-9",
-    px: 36,
-    gap: "gap-2.5",
-    title: "text-sm",
-    subtitle: "text-[11px] font-medium",
-  },
   md: {
     box: "h-11 w-11",
     px: 44,
@@ -40,7 +31,6 @@ const SIZE_MAP = {
 
 export function ItLogo({
   size = "md",
-  showText = true,
   inverted = false,
   priority = false,
   compactOnMobile = false,
@@ -75,28 +65,26 @@ export function ItLogo({
         />
       </div>
 
-      {showText && (
-        <div className="flex min-w-0 flex-col leading-tight">
-          <span
-            className={`truncate ${titleClass} font-bold tracking-tight ${
-              inverted
-                ? "text-white"
-                : "text-navy-900 dark:text-slate-100"
-            }`}
-          >
-            {shortName}
-          </span>
-          <span
-            className={`truncate ${subtitleClass} ${
-              inverted
-                ? "text-white/95"
-                : "text-slate-700 dark:text-medical-300"
-            }`}
-          >
-            {hospitalName}
-          </span>
-        </div>
-      )}
+      <div className="flex min-w-0 flex-col leading-tight">
+        <span
+          className={`truncate ${titleClass} font-bold tracking-tight ${
+            inverted
+              ? "text-white"
+              : "text-navy-900 dark:text-slate-100"
+          }`}
+        >
+          {shortName}
+        </span>
+        <span
+          className={`truncate ${subtitleClass} ${
+            inverted
+              ? "text-white/95"
+              : "text-slate-700 dark:text-medical-300"
+          }`}
+        >
+          {hospitalName}
+        </span>
+      </div>
     </div>
   );
 }

@@ -6,20 +6,20 @@
  * หมายเหตุ: สามารถแก้ไขข้อความ วิสัยทัศน์ พันธกิจ หรือขอบเขตงานได้จากไฟล์นี้ไฟล์เดียว
  */
 
-export interface OrgHierarchyLevel {
+interface OrgHierarchyLevel {
   level: string;
   name: string;
   highlight?: boolean;
 }
 
-export interface CoreResponsibility {
+interface CoreResponsibility {
   id: string;
   title: string;
   description: string;
   items: readonly string[];
 }
 
-export interface DigitalStandard {
+interface DigitalStandard {
   title: string;
   description: string;
 }

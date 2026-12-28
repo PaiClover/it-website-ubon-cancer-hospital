@@ -17,7 +17,7 @@ export function readStoredTheme(): ThemeMode {
   }
 }
 
-export function applyTheme(theme: ThemeMode): void {
+function applyTheme(theme: ThemeMode): void {
   if (typeof window === "undefined") return;
 
   const root = document.documentElement;
