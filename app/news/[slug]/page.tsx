@@ -94,7 +94,7 @@ async function NewsDetailContent({
     .slice(0, 3);
 
   return (
-    <article className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+    <article className="mx-auto w-full max-w-7xl px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7 lg:px-8 lg:pb-20 lg:pt-8">
       <div className="animate-hero-in">
         {/* ส่วนหัวบทความสไตล์นิตยสาร */}
         <header className="max-w-4xl">
@@ -171,7 +171,7 @@ async function NewsDetailContent({
         )}
 
         {/* ลิงก์กลับหน้ารวมข่าวสาร */}
-        <div className="mt-10 flex items-center justify-end border-t border-slate-200 pt-6 sm:mt-12 dark:border-dark-border">
+        <div className="mt-10 flex items-center justify-end sm:mt-12">
           <Link
             href="/news"
             className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
@@ -204,7 +204,7 @@ async function NewsDetailContent({
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 border-t border-slate-200 pt-6 sm:mt-8 sm:grid-cols-2 sm:gap-y-10 sm:pt-8 lg:grid-cols-3 lg:gap-x-8 dark:border-dark-border">
+          <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-8 sm:mt-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3 lg:gap-x-8">
             {relatedNews.map((item) => (
               <article
                 key={item.slug}
@@ -263,9 +263,8 @@ export default function NewsDetailPage({
 }) {
   return (
     <div className="flex flex-col">
-      <div className="border-b border-slate-200 dark:border-dark-border">
-        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
-          <nav
+      <div className="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+        <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex items-center gap-1.5 overflow-hidden text-xs text-slate-500 dark:text-slate-400"
           >
@@ -291,7 +290,6 @@ export default function NewsDetailPage({
               <NewsBreadcrumbTitle params={params} />
             </Suspense>
           </nav>
-        </div>
       </div>
 
       <Suspense fallback={<NewsDetailSkeleton />}>

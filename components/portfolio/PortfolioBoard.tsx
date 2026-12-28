@@ -161,7 +161,7 @@ export function PortfolioBoard({
                   {project.summary}
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-t border-slate-200/80 pt-3 sm:mt-6 sm:gap-4 sm:pt-4 dark:border-dark-border">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-1 sm:mt-5 sm:gap-4">
                   <button
                     type="button"
                     onClick={() => setPreviewItem(project)}
@@ -238,7 +238,7 @@ export function PortfolioBoard({
                     {project.summary}
                   </p>
 
-                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-3.5 sm:mt-6 sm:pt-4 dark:border-dark-border">
+                  <div className="mt-5 flex items-center justify-between gap-4 pt-1 sm:mt-6">
                     <button
                       type="button"
                       onClick={() => setPreviewItem(project)}
@@ -304,7 +304,7 @@ export function PortfolioBoard({
                 </button>
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-8 sm:py-8">
+              <div className="editorial-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-8 sm:py-8">
                 <CoverArtwork
                   src={previewItem.coverImage}
                   alt={previewItem.title}

@@ -68,7 +68,7 @@ export default function ContactPage() {
                 <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
                   วันและเวลาให้บริการ
                 </h2>
-                <dl className="mt-4 divide-y divide-slate-200/80 border-t border-slate-200/80 dark:divide-dark-border dark:border-dark-border">
+                <dl className="mt-4 divide-y divide-slate-200/80 dark:divide-dark-border">
                   {CONTACT_INFO.serviceHours.map((slot) => (
                     <div
                       key={slot.label}
@@ -97,7 +97,7 @@ export default function ContactPage() {
 
                 <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-12 sm:items-start sm:gap-8">
                   {/* โทรศัพท์ภายในและอีเมลติดต่อ */}
-                  <div className="space-y-6 sm:col-span-6">
+                  <div className="space-y-7 sm:col-span-6">
                     <div>
                       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         เบอร์โทรศัพท์ภายใน
@@ -107,7 +107,7 @@ export default function ContactPage() {
                       </p>
                     </div>
 
-                    <div className="border-t border-slate-200/80 pt-6 dark:border-dark-border">
+                    <div>
                       <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                         อีเมลติดต่อ
                       </p>
@@ -140,13 +140,11 @@ export default function ContactPage() {
       <section className="mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-24">
         <ScrollReveal delayMs={100}>
           <article>
-            <div className="border-b border-slate-200 pb-4 dark:border-dark-border">
-              <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
-                {CONTACT_INFO.googleMap.title}
-              </h2>
-            </div>
+            <h2 className="text-xl font-bold leading-snug text-navy-900 sm:text-2xl dark:text-slate-100">
+              {CONTACT_INFO.googleMap.title}
+            </h2>
 
-            <div className="relative mt-6 h-[340px] w-full bg-slate-100 sm:h-[420px] lg:h-[480px] dark:bg-dark-elevated">
+            <div className="relative mt-5 h-[340px] w-full bg-slate-100 sm:h-[420px] lg:h-[480px] dark:bg-dark-elevated">
               <iframe
                 title={CONTACT_INFO.googleMap.title}
                 src={CONTACT_INFO.googleMap.embedUrl}

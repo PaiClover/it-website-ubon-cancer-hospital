@@ -22,7 +22,7 @@ export default function SearchPage() {
   return (
     <div className="flex flex-col">
       {/* ส่วนหัวหน้าสไตล์หัวเรื่องนิตยสาร */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-12 lg:px-8 lg:pb-12 lg:pt-16">
+      <section className="mx-auto w-full max-w-7xl px-4 pb-6 pt-8 sm:px-6 sm:pb-8 sm:pt-12 lg:px-8 lg:pb-10 lg:pt-16">
         <nav
           aria-label="ตำแหน่งหน้าปัจจุบัน"
           className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
@@ -39,7 +39,7 @@ export default function SearchPage() {
           </span>
         </nav>
 
-        <div className="animate-hero-in mt-5 border-b border-slate-200 pb-6 sm:mt-6 sm:pb-8 dark:border-dark-border">
+        <div className="animate-hero-in mt-5 sm:mt-6">
           <h1 className="max-w-3xl text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
             ค้นหาข้อมูลในเว็บไซต์
           </h1>

@@ -33,11 +33,11 @@ export function Footer() {
                   key={group.title}
                   className={isLastGroup ? "col-span-2 sm:col-span-1" : undefined}
                 >
-                  <h2 className="border-b border-slate-300/70 pb-2.5 text-sm font-bold tracking-tight text-navy-900 dark:border-dark-border dark:text-slate-100">
+                  <h2 className="text-sm font-bold tracking-tight text-navy-900 dark:text-slate-100">
                     {group.title}
                   </h2>
                   <ul
-                    className={`mt-3.5 text-sm ${
+                    className={`mt-3 text-sm ${
                       isLastGroup
                         ? "grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-1"
                         : "space-y-2.5"

@@ -27,19 +27,19 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     position: "นักวิชาการคอมพิวเตอร์ชำนาญการ",
     roleLabel: "หัวหน้างานเทคโนโลยีสารสนเทศ",
     isHead: true,
-    photo: "/images/team/boss_it.jpg",
+    photo: "/images/team/boss_it.png",
   },
   {
     id: "panya-leelachai",
     name: "ปัญญา ลีลาชัย",
     position: "นักวิชาการคอมพิวเตอร์",
-    photo: "/images/team/staff1.jpg",
+    photo: "/images/team/staff_1.png",
   },
   {
     id: "kritsadawut-samma",
     name: "กฤษฎาวุฒิ สัมมา",
     position: "นักวิชาการคอมพิวเตอร์",
-    photo: "/images/team/staff2.jpg",
+    photo: "/images/team/staff_2.png",
   },
   {
     id: "nawaphon-sommueang",

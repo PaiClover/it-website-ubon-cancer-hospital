@@ -94,7 +94,7 @@ async function PrMediaDetailContent({
     .slice(0, 3);
 
   return (
-    <article className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+    <article className="mx-auto w-full max-w-7xl px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7 lg:px-8 lg:pb-20 lg:pt-8">
       {/* จัดวางแบบ Responsive 2 คอลัมน์บนจอใหญ่ (ข้อมูลซ้าย + โปสเตอร์ขวา) และเรียงบน-ล่างบนมือถือ */}
       <div className="animate-hero-in grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
         {/* คอลัมน์ข้อมูลและรายละเอียด */}
@@ -127,7 +127,7 @@ async function PrMediaDetailContent({
           )}
 
           {/* ลิงก์กลับหน้ารวมสื่อประชาสัมพันธ์บนจอใหญ่ */}
-          <div className="mt-8 hidden border-t border-slate-200 pt-6 lg:block dark:border-dark-border">
+          <div className="mt-8 hidden lg:block">
             <Link
               href="/pr-media"
               className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
@@ -145,7 +145,7 @@ async function PrMediaDetailContent({
       </div>
 
       {/* ลิงก์กลับหน้ารวมสื่อประชาสัมพันธ์บนมือถือและแท็บเล็ต */}
-      <div className="mt-10 flex items-center justify-end border-t border-slate-200 pt-6 lg:hidden dark:border-dark-border">
+      <div className="mt-10 flex items-center justify-end lg:hidden">
         <Link
           href="/pr-media"
           className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
@@ -177,7 +177,7 @@ async function PrMediaDetailContent({
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 border-t border-slate-200 pt-6 sm:mt-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 sm:pt-8 lg:gap-x-8 dark:border-dark-border">
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 lg:gap-x-8">
             {relatedItems.map((item) => {
               const isSvg = item.imageUrl.toLowerCase().endsWith(".svg");
               return (
@@ -239,9 +239,8 @@ export default function PrMediaDetailPage({
 }) {
   return (
     <div className="flex flex-col">
-      <div className="border-b border-slate-200 dark:border-dark-border">
-        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
-          <nav
+      <div className="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+        <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex items-center gap-1.5 overflow-hidden text-xs text-slate-500 dark:text-slate-400"
           >
@@ -267,7 +266,6 @@ export default function PrMediaDetailPage({
               <PrMediaBreadcrumbTitle params={params} />
             </Suspense>
           </nav>
-        </div>
       </div>
 
       <Suspense fallback={<PrMediaDetailSkeleton />}>

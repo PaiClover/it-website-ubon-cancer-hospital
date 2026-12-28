@@ -186,7 +186,7 @@ export function TeamSection({ showHeader = true }: TeamSectionProps) {
                 }
               />
 
-              <div className="mt-3.5 border-t border-slate-200/80 pt-3 text-center dark:border-dark-border">
+              <div className="mt-3.5 text-center">
                 <h3 className="text-balance text-sm font-bold leading-snug text-navy-900 transition-colors group-hover:text-medical-600 sm:text-base dark:text-slate-100 dark:group-hover:text-medical-300">
                   {member.name}
                 </h3>

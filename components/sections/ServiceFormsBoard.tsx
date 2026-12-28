@@ -62,12 +62,8 @@ export function ServiceFormsBoard({
     return (
       <article
         key={form.id}
-        className={`group flex flex-col justify-between ${
+        className={`group flex flex-col justify-between border-b border-slate-200 pb-5 sm:pb-7 lg:pb-8 dark:border-dark-border ${
           isSlider ? "h-full" : ""
-        } ${
-          form.coverImage
-            ? "border-b border-slate-200 pb-5 sm:pb-7 lg:pb-8 dark:border-dark-border"
-            : "border-y border-slate-200 py-5 sm:py-6 dark:border-dark-border"
         }`}
       >
         <div>
@@ -124,7 +120,7 @@ export function ServiceFormsBoard({
         </div>
 
         {/* แถบลิงก์กรอกแบบฟอร์มและดูรายละเอียดด้านล่าง */}
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-t border-slate-200/80 pt-3 sm:mt-5 sm:gap-4 sm:pt-4 dark:border-dark-border">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-1 sm:mt-5 sm:gap-4">
           <a
             href={form.formUrl}
             target="_blank"

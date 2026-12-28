@@ -120,7 +120,7 @@ export function PrMediaBoard({
             {item.description}
           </p>
 
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-t border-slate-200/80 pt-3 sm:mt-5 sm:gap-4 sm:pt-4 dark:border-dark-border">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-1 sm:mt-5 sm:gap-4">
             <button
               type="button"
               onClick={() => setPreviewItem(item)}

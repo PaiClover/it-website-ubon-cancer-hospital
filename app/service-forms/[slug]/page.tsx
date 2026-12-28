@@ -100,7 +100,7 @@ async function ServiceFormDetailContent({
     .slice(0, 3);
 
   return (
-    <article className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+    <article className="mx-auto w-full max-w-7xl px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-7 lg:px-8 lg:pb-20 lg:pt-8">
       <div className="animate-hero-in">
         {/* ส่วนหัวแบบฟอร์มสไตล์นิตยสารพร้อมภาพประกอบ 1:1 */}
         <header className="flex items-start gap-4 sm:gap-6 lg:gap-8">
@@ -191,7 +191,7 @@ async function ServiceFormDetailContent({
 
         {/* รายละเอียดเพิ่มเติม (แสดงเมื่อมีการกรอกข้อมูลใน data/service-forms.ts) */}
         {form.details && form.details.length > 0 && (
-          <div className="mx-auto mt-8 max-w-3xl space-y-5 text-pretty text-sm leading-[1.85] text-slate-700 sm:mt-10 sm:text-base sm:leading-[1.9] dark:text-slate-200">
+          <div className="mt-8 max-w-3xl space-y-5 text-sm leading-relaxed text-slate-700 sm:mt-10 sm:text-base dark:text-slate-200">
             {form.details.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
@@ -199,7 +199,7 @@ async function ServiceFormDetailContent({
         )}
 
         {/* ลิงก์กลับหน้ารวมแบบฟอร์มขอใช้บริการ */}
-        <div className="mt-10 flex items-center justify-end border-t border-slate-200 pt-6 sm:mt-12 dark:border-dark-border">
+        <div className="mt-10 flex items-center justify-end sm:mt-12">
           <Link
             href="/service-forms"
             className="inline-flex items-center gap-1.5 border-b border-medical-600 pb-0.5 text-sm font-bold text-medical-600 transition-colors hover:border-navy-900 hover:text-navy-900 dark:border-medical-300 dark:text-medical-300 dark:hover:border-white dark:hover:text-white"
@@ -232,7 +232,7 @@ async function ServiceFormDetailContent({
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 border-t border-slate-200 pt-6 sm:mt-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 sm:pt-8 lg:gap-x-8 dark:border-dark-border">
+          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 lg:gap-x-8">
             {relatedForms.map((item) => {
               const isItemSvg = item.coverImage
                 ? item.coverImage.toLowerCase().endsWith(".svg")
@@ -302,9 +302,8 @@ export default function ServiceFormDetailPage({
 }) {
   return (
     <div className="flex flex-col">
-      <div className="border-b border-slate-200 dark:border-dark-border">
-        <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
-          <nav
+      <div className="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+        <nav
             aria-label="ตำแหน่งหน้าปัจจุบัน"
             className="flex items-center gap-1.5 overflow-hidden text-xs text-slate-500 dark:text-slate-400"
           >
@@ -331,7 +330,6 @@ export default function ServiceFormDetailPage({
               <ServiceFormBreadcrumbTitle params={params} />
             </Suspense>
           </nav>
-        </div>
       </div>
 
       <Suspense fallback={<ServiceFormDetailSkeleton />}>

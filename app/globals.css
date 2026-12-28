@@ -10,6 +10,11 @@
   --ink-slate-400: #666666;
   --ink-slate-500: #4a4a4a;
   --ink-slate-600: #333333;
+  /* แถบเลื่อน (Scrollbar) โหมดสว่าง */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #c4c9cf;
+  --scrollbar-thumb-hover: #1b746c;
+  --scrollbar-thumb-active: #124e48;
   color-scheme: light;
 }
 
@@ -22,6 +27,11 @@ html.dark {
   --ink-slate-400: #b8b8b8;
   --ink-slate-500: #a0a0a0;
   --ink-slate-600: #737373;
+  /* แถบเลื่อน (Scrollbar) โหมดมืด */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #363636;
+  --scrollbar-thumb-hover: #ffbf69;
+  --scrollbar-thumb-active: #ff9f1c;
   color-scheme: dark;
 }
 
@@ -404,6 +414,73 @@ body {
 
 html.dark :focus-visible {
   outline-color: #ff9f1c;
+}
+
+/* แถบเลื่อนหลักของเว็บไซต์และแถบเลื่อนในหน้าต่างค้นหา/พรีวิว (บาง เรียบ ปลายมนเล็กน้อย) */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .editorial-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 4px;
+  border: 2px solid var(--background);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+html::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+html::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.editorial-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.editorial-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 4px;
+}
+
+.editorial-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+.editorial-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+.editorial-scrollbar::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+.editorial-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* ซ่อน scrollbar สำหรับแถบสไลเดอร์แนวนอนแบบเรียบ */

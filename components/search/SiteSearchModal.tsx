@@ -381,7 +381,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
         {/* พื้นที่แสดงผลลัพธ์ทั้งหมดของหมวดที่เลือก เลื่อนขึ้น-ลงได้ */}
         <div
           ref={resultsContainerRef}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
+          className="editorial-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6"
         >
           {results.length === 0 ? (
             <div className="py-10 text-center">

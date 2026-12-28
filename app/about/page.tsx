@@ -108,7 +108,7 @@ export default function AboutPage() {
                 โครงสร้างสังกัด
               </h2>
 
-              <ol className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
+              <ol className="mt-6 divide-y divide-slate-200 border-t border-slate-200 dark:divide-dark-border dark:border-dark-border">
                 {ORG_HIERARCHY.map((node, index) => (
                   <li
                     key={node.name}
@@ -177,7 +177,7 @@ export default function AboutPage() {
               พันธกิจหลักของหน่วยงาน
             </h2>
 
-            <ol className="mt-6 divide-y divide-slate-200 border-y border-slate-200 dark:divide-dark-border dark:border-dark-border">
+            <ol className="mt-6 divide-y divide-slate-200 border-t border-slate-200 dark:divide-dark-border dark:border-dark-border">
               {ABOUT_INTRO.missions.map((mission, idx) => (
                 <li
                   key={mission}
@@ -224,7 +224,7 @@ export default function AboutPage() {
                   {area.description}
                 </p>
 
-                <ul className="mt-5 space-y-2 border-t border-slate-200/70 pt-4 dark:border-dark-border">
+                <ul className="mt-4 space-y-2">
                   {area.items.map((point) => (
                     <li
                       key={point}
@@ -255,7 +255,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 border-y border-slate-200 py-8 sm:mt-10 sm:grid-cols-2 sm:py-10 lg:grid-cols-4 dark:border-dark-border">
+          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
             {DIGITAL_STANDARDS.map((std) => (
               <div key={std.title}>
                 <h3 className="text-balance text-base font-bold text-navy-900 dark:text-slate-100">

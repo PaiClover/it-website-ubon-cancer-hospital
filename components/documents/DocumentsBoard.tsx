@@ -123,12 +123,8 @@ export function DocumentsBoard({
     return (
       <article
         key={doc.id}
-        className={`group flex flex-col justify-between ${
+        className={`group flex flex-col justify-between border-b border-slate-200 pb-5 sm:pb-7 lg:pb-8 dark:border-dark-border ${
           isSlider ? "h-full" : ""
-        } ${
-          doc.coverImage
-            ? "border-b border-slate-200 pb-5 sm:pb-7 lg:pb-8 dark:border-dark-border"
-            : "border-y border-slate-200 py-5 sm:py-6 dark:border-dark-border"
         }`}
       >
         <div>
@@ -222,14 +218,14 @@ export function DocumentsBoard({
         </div>
 
         <div
-          className={`flex flex-wrap items-center border-t border-slate-200/80 dark:border-dark-border ${
+          className={`flex flex-wrap items-center ${
             detailHref
               ? compactMobile
-                ? "mt-3.5 justify-between gap-x-2 gap-y-1.5 pt-3 sm:mt-5 sm:gap-4 sm:pt-4"
-                : "mt-5 justify-between gap-4 pt-3.5 sm:mt-6 sm:pt-4"
+                ? "mt-3.5 justify-between gap-x-2 gap-y-1.5 pt-1 sm:mt-5 sm:gap-4"
+                : "mt-5 justify-between gap-4 pt-1 sm:mt-6"
               : compactMobile
-                ? "mt-3.5 gap-x-3 gap-y-2 pt-3 sm:mt-5 sm:gap-x-5 sm:pt-4"
-                : "mt-5 gap-x-5 gap-y-2 pt-3.5 sm:mt-6 sm:pt-4"
+                ? "mt-3.5 gap-x-3 gap-y-2 pt-1 sm:mt-5 sm:gap-x-5"
+                : "mt-5 gap-x-5 gap-y-2 pt-1 sm:mt-6"
           }`}
         >
           {canPreview && (

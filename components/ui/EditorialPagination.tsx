@@ -50,7 +50,7 @@ export function EditorialPagination({
   pageSize,
   onPageChange,
   itemLabel = "รายการ",
-  className = "mt-10 border-t border-slate-200 pt-6 sm:mt-12 sm:pt-7 dark:border-dark-border",
+  className = "mt-10 sm:mt-12",
 }: EditorialPaginationProps) {
   if (totalPages <= 1 || totalItems === 0) return null;
 

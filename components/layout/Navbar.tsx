@@ -337,7 +337,7 @@ export function NavbarClient() {
         {mobileMenuOpen && (
           <div
             id="mobile-navigation-drawer"
-            className="animate-drawer-in relative z-40 max-h-[calc(100svh-65px)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-canvas px-4 pb-6 pt-2 sm:max-h-[calc(100svh-73px)] sm:px-6 lg:hidden dark:border-dark-border dark:bg-dark-canvas"
+            className="animate-drawer-in editorial-scrollbar relative z-40 max-h-[calc(100svh-65px)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-canvas px-4 pb-6 pt-2 sm:max-h-[calc(100svh-73px)] sm:px-6 lg:hidden dark:border-dark-border dark:bg-dark-canvas"
           >
             <div className="divide-y divide-slate-200 border-b border-slate-200 dark:divide-dark-border dark:border-dark-border">
               <button

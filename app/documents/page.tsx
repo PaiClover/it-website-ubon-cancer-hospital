@@ -17,7 +17,7 @@ export default function DocumentsPage() {
   return (
     <div className="flex flex-col">
       {/* ส่วนหัวหน้าสไตล์หัวเรื่องนิตยสาร */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-12 lg:px-8 lg:pb-14 lg:pt-16">
+      <section className="mx-auto w-full max-w-7xl px-4 pb-6 pt-8 sm:px-6 sm:pb-8 sm:pt-12 lg:px-8 lg:pb-10 lg:pt-16">
         <nav
           aria-label="ตำแหน่งหน้าปัจจุบัน"
           className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
@@ -34,7 +34,7 @@ export default function DocumentsPage() {
           </span>
         </nav>
 
-        <div className="animate-hero-in mt-5 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:mt-6 sm:gap-5 sm:pb-8 lg:flex-row lg:items-end lg:justify-between dark:border-dark-border">
+        <div className="animate-hero-in mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-end sm:justify-between sm:gap-5">
           <h1 className="max-w-3xl text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-4xl sm:leading-[1.24] lg:text-5xl lg:leading-[1.22] dark:text-slate-100">
             เอกสารเผยแพร่
           </h1>

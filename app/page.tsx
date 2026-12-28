@@ -74,7 +74,7 @@ export default function HomePage() {
         className="mx-auto w-full max-w-7xl scroll-mt-36 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24"
       >
         <ScrollReveal>
-          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 border-b border-slate-200 pb-5 sm:mb-10 sm:pb-6 dark:border-dark-border">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 sm:mb-10">
             <h2
               id="home-news-heading"
               className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
@@ -104,7 +104,7 @@ export default function HomePage() {
         className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
-          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 border-b border-slate-200 pb-5 sm:mb-10 sm:pb-6 dark:border-dark-border">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 sm:mb-10">
             <h2
               id="home-portfolio-heading"
               className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
@@ -209,7 +209,7 @@ export default function HomePage() {
         className="mx-auto w-full max-w-7xl scroll-mt-36 border-t border-slate-200 px-4 py-12 sm:px-6 sm:py-16 lg:scroll-mt-24 lg:px-8 lg:py-24 dark:border-dark-border"
       >
         <ScrollReveal>
-          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 border-b border-slate-200 pb-5 sm:mb-10 sm:pb-6 dark:border-dark-border">
+          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-3 sm:mb-10">
             <h2
               id="home-pr-media-heading"
               className="text-balance text-2xl font-bold leading-[1.3] tracking-tight text-navy-900 sm:text-3xl lg:text-4xl lg:leading-[1.25] dark:text-slate-100"
