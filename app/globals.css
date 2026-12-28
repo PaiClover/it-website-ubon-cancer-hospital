@@ -493,6 +493,16 @@ html::-webkit-scrollbar-button {
   display: none;
 }
 
+/* ซ่อนปุ่มกากบาทล้างข้อความอัตโนมัติของเบราว์เซอร์ในช่องค้นหา เพื่อไม่ให้ซ้อนกับปุ่มของเว็บไซต์ */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 /* เคารพการตั้งค่าลดการเคลื่อนไหวของผู้ใช้งาน (Accessibility) */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -6,8 +6,6 @@
  * หมายเหตุ: สามารถแก้ไขข้อความ วิสัยทัศน์ พันธกิจ หรือขอบเขตงานได้จากไฟล์นี้ไฟล์เดียว
  */
 
-export type ResponsibilityIconKey = "code" | "server" | "shield" | "headset";
-
 export interface OrgHierarchyLevel {
   level: string;
   name: string;
@@ -16,7 +14,6 @@ export interface OrgHierarchyLevel {
 
 export interface CoreResponsibility {
   id: string;
-  icon: ResponsibilityIconKey;
   title: string;
   description: string;
   items: readonly string[];
@@ -74,7 +71,6 @@ export const ABOUT_INTRO = {
 export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
   {
     id: "his-software",
-    icon: "code",
     title: "พัฒนาระบบสารสนเทศและซอฟต์แวร์",
     description:
       "พัฒนาและดูแลระบบสารสนเทศทางการแพทย์ เว็บไซต์ และแอปพลิเคชันภายใน เพื่อให้การทำงานในโรงพยาบาลคล่องตัวขึ้น",
@@ -86,7 +82,6 @@ export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
   },
   {
     id: "infrastructure",
-    icon: "server",
     title: "โครงสร้างพื้นฐานเครือข่ายและเซิร์ฟเวอร์",
     description:
       "ดูแลระบบเครือข่ายความเร็วสูง เครื่องแม่ข่าย และระบบสำรองข้อมูล ให้พร้อมใช้งานได้อย่างต่อเนื่องตลอดเวลา",
@@ -98,7 +93,6 @@ export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
   },
   {
     id: "cybersecurity",
-    icon: "shield",
     title: "ความมั่นคงปลอดภัยไซเบอร์และข้อมูล",
     description:
       "เฝ้าระวังและป้องกันภัยคุกคามทางไซเบอร์ พร้อมกำกับดูแลสิทธิ์การเข้าถึงข้อมูลผู้ป่วยให้ปลอดภัยตามมาตรฐาน",
@@ -110,7 +104,6 @@ export const CORE_RESPONSIBILITIES: readonly CoreResponsibility[] = [
   },
   {
     id: "support-training",
-    icon: "headset",
     title: "บริการสนับสนุนด้านไอที (IT Support)",
     description:
       "ให้บริการแจ้งซ่อม ดูแลอุปกรณ์คอมพิวเตอร์ ให้คำปรึกษาการใช้งานระบบ และช่วยเสริมทักษะดิจิทัลแก่บุคลากร",

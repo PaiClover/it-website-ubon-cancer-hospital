@@ -363,7 +363,7 @@ export function DocumentsBoard({
         </>
       )}
 
-      {/* หน้าต่างพรีวิวเอกสารแบบแผ่นเรียบคมชัด (ไร้เงา ไร้ขอบมน) */}
+      {/* หน้าต่างพรีวิวเอกสารแบบแผ่นเรียบคมชัด มุมโค้งมน ไร้เงา */}
       {previewDoc &&
         previewFormat &&
         typeof document !== "undefined" &&
@@ -380,7 +380,7 @@ export function DocumentsBoard({
               className="animate-backdrop fixed inset-0 bg-navy-950/80"
             />
 
-            <div className="animate-modal-panel relative z-10 flex max-h-[90svh] w-full max-w-5xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
+            <div className="animate-modal-panel relative z-10 flex max-h-[90svh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-canvas sm:rounded-2xl dark:border-white/20 dark:bg-dark-canvas">
               {/* ส่วนหัวหน้าต่างพรีวิว */}
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 dark:border-dark-border">
                 <div className="min-w-0 flex-1">

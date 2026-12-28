@@ -258,7 +258,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
         className="animate-backdrop fixed inset-0 bg-navy-950/75"
       />
 
-      <div className="animate-modal-panel relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
+      <div className="animate-modal-panel relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-canvas sm:rounded-2xl dark:border-white/20 dark:bg-dark-canvas">
         {/* ช่องกรอกคำค้น */}
         <div className="flex shrink-0 items-center gap-3 border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-dark-border">
           <SearchIcon className="h-5 w-5 shrink-0 text-medical-600 dark:text-medical-400" />
@@ -289,7 +289,7 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
                 }
                 inputRef.current?.focus();
               }}
-              className="text-xs font-semibold text-slate-500 transition-colors hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
+              className="shrink-0 cursor-pointer text-xs font-semibold text-slate-500 transition-colors hover:text-navy-900 dark:text-slate-400 dark:hover:text-white"
             >
               ล้าง
             </button>

@@ -272,7 +272,7 @@ export function PortfolioBoard({
         </>
       )}
 
-      {/* หน้าต่างพรีวิวผลงานแบบแผ่นนิตยสารเรียบเหมือนข่าวสาร (ไร้เงา ไร้กรอบมน แบ่งด้วยเส้นคั่นบาง) */}
+      {/* หน้าต่างพรีวิวผลงานแบบแผ่นนิตยสารเรียบ มุมโค้งมน ไร้เงา แบ่งด้วยเส้นคั่นบาง */}
       {previewItem &&
         typeof document !== "undefined" &&
         createPortal(
@@ -288,7 +288,7 @@ export function PortfolioBoard({
               className="animate-backdrop fixed inset-0 bg-navy-950/75"
             />
 
-            <div className="animate-modal-panel relative z-10 flex max-h-[90svh] w-full max-w-3xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
+            <div className="animate-modal-panel relative z-10 flex max-h-[90svh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-canvas sm:rounded-2xl dark:border-white/20 dark:bg-dark-canvas">
               <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200 px-4 py-3.5 sm:px-8 sm:py-4 dark:border-dark-border">
                 <span className="truncate text-xs font-semibold text-medical-600 dark:text-medical-400">
                   Quick Preview · {previewItem.category}

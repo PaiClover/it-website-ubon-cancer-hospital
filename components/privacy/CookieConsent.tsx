@@ -201,7 +201,7 @@ export function CookieConsent() {
             className="animate-backdrop fixed inset-0 bg-navy-950/75"
           />
 
-          <div className="animate-modal-panel relative z-10 flex max-h-[88svh] w-full max-w-xl flex-col overflow-hidden border-y-2 border-navy-900 bg-canvas dark:border-medical-400/60 dark:bg-dark-canvas">
+          <div className="animate-modal-panel relative z-10 flex max-h-[88svh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-canvas sm:rounded-2xl dark:border-white/20 dark:bg-dark-canvas">
             {/* ส่วนหัวหน้าต่าง */}
             <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-7 sm:py-5 dark:border-dark-border">
               <div className="min-w-0">

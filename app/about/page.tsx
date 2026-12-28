@@ -5,39 +5,19 @@ import {
   CORE_RESPONSIBILITIES,
   DIGITAL_STANDARDS,
   ORG_HIERARCHY,
-  type ResponsibilityIconKey,
 } from "@/data/about";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
   PageSectionNav,
   type SectionJumpItem,
 } from "@/components/sections/PageSectionNav";
-import {
-  ChevronRightIcon,
-  CodeIcon,
-  HeadsetIcon,
-  ServerIcon,
-  ShieldCheckIcon,
-} from "@/components/ui/Icons";
+import { ChevronRightIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "เกี่ยวกับหน่วยงาน",
   description:
     "ข้อมูลแนะนำงานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ ภารกิจด้านการพัฒนาระบบสุขภาพ โรงพยาบาลมะเร็งอุบลราชธานี วิสัยทัศน์ พันธกิจ และขอบเขตงานบริการ",
 };
-
-function ResponsibilityIcon({ icon }: { icon: ResponsibilityIconKey }) {
-  switch (icon) {
-    case "code":
-      return <CodeIcon className="h-5 w-5" />;
-    case "server":
-      return <ServerIcon className="h-5 w-5" />;
-    case "shield":
-      return <ShieldCheckIcon className="h-5 w-5" />;
-    case "headset":
-      return <HeadsetIcon className="h-5 w-5" />;
-  }
-}
 
 export default function AboutPage() {
   const jumpItems: readonly SectionJumpItem[] = [
@@ -211,14 +191,9 @@ export default function AboutPage() {
           {CORE_RESPONSIBILITIES.map((area, index) => (
             <ScrollReveal key={area.id} delayMs={index * 60}>
               <article className="border-t border-slate-200 pt-6 dark:border-dark-border">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-balance text-lg font-semibold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
-                    {area.title}
-                  </h3>
-                  <span className="shrink-0 text-medical-600 dark:text-medical-400">
-                    <ResponsibilityIcon icon={area.icon} />
-                  </span>
-                </div>
+                <h3 className="text-balance text-lg font-semibold leading-snug text-navy-900 sm:text-xl dark:text-slate-100">
+                  {area.title}
+                </h3>
 
                 <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {area.description}

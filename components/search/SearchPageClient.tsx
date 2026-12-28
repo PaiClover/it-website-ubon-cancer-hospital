@@ -11,11 +11,7 @@ import {
 import { HighlightedText } from "@/components/search/HighlightedText";
 import { CategoryFilterTabs } from "@/components/ui/CategoryFilterTabs";
 import { EditorialPagination } from "@/components/ui/EditorialPagination";
-import {
-  ArrowRightIcon,
-  CloseIcon,
-  SearchIcon,
-} from "@/components/ui/Icons";
+import { ArrowRightIcon, SearchIcon } from "@/components/ui/Icons";
 
 const SEARCH_PAGE_SIZE = 10;
 
@@ -60,7 +56,7 @@ export function SearchPageClient() {
     <div className="space-y-8 sm:space-y-10">
       {/* ช่องค้นหาแบบเส้นใต้เดี่ยวสไตล์นิตยสาร (ไร้กรอบกล่อง) */}
       <div className="animate-hero-in">
-        <div className="relative flex items-center border-b-2 border-navy-900 pb-3 focus-within:border-medical-600 dark:border-slate-500 dark:focus-within:border-medical-300">
+        <div className="relative flex items-center gap-3 border-b-2 border-navy-900 pb-3 focus-within:border-medical-600 sm:gap-4 dark:border-slate-500 dark:focus-within:border-medical-300">
           <SearchIcon className="h-5 w-5 shrink-0 text-medical-600 dark:text-medical-400" />
           <input
             type="search"
@@ -71,7 +67,7 @@ export function SearchPageClient() {
             }}
             placeholder="พิมพ์คำที่ต้องการค้นหา เช่น ข่าวสาร, ผลงาน, คู่มือ, แบบฟอร์ม, PDPA, HIS..."
             aria-label="ค้นหาข้อมูลในเว็บไซต์"
-            className="w-full bg-transparent px-4 py-1 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none sm:text-xl dark:text-slate-100 dark:placeholder:text-slate-500"
+            className="min-w-0 flex-1 bg-transparent py-1 text-base text-navy-900 placeholder:text-slate-400 focus:outline-none sm:text-xl dark:text-slate-100 dark:placeholder:text-slate-500"
           />
           {query && (
             <button
@@ -81,9 +77,9 @@ export function SearchPageClient() {
                 setCurrentPage(1);
               }}
               aria-label="ล้างคำค้นหา"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-slate-400 transition-colors hover:text-navy-900 dark:hover:text-white"
+              className="ml-2 shrink-0 cursor-pointer px-1 text-xs font-semibold text-slate-500 transition-colors hover:text-navy-900 sm:ml-3 sm:text-sm dark:text-slate-400 dark:hover:text-white"
             >
-              <CloseIcon className="h-4 w-4" />
+              ล้าง
             </button>
           )}
         </div>
