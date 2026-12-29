@@ -41,8 +41,15 @@ export const SEARCH_TYPES: readonly SearchDocType[] = [
   "สื่อประชาสัมพันธ์",
 ] as const;
 
+export const MAX_SEARCH_QUERY_LENGTH = 120;
+const MAX_SEARCH_TOKENS = 12;
+
 function normalizeText(value: string): string {
   return value.toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function normalizeQuery(value: string): string {
+  return normalizeText(value.slice(0, MAX_SEARCH_QUERY_LENGTH));
 }
 
 /** สร้าง Static Search Index ครั้งเดียวจากไฟล์ข้อมูล TypeScript ทั้งหมดในเว็บไซต์ */
@@ -212,7 +219,7 @@ export function searchSite(
   rawQuery: string,
   filterType: SearchDocType | "ทั้งหมด" = "ทั้งหมด"
 ): SearchResult[] {
-  const normalized = normalizeText(rawQuery);
+  const normalized = normalizeQuery(rawQuery);
   const candidates =
     filterType === "ทั้งหมด"
       ? SEARCH_INDEX
@@ -222,7 +229,7 @@ export function searchSite(
     return candidates.map((doc) => ({ doc, score: 0 }));
   }
 
-  const tokens = normalized.split(" ").filter(Boolean);
+  const tokens = normalized.split(" ").filter(Boolean).slice(0, MAX_SEARCH_TOKENS);
   const results: SearchResult[] = [];
 
   for (const doc of candidates) {
@@ -275,12 +282,14 @@ export function splitHighlightSegments(
   text: string,
   rawQuery: string
 ): TextSegment[] {
-  const normalized = normalizeText(rawQuery);
+  const normalized = normalizeQuery(rawQuery);
   if (!normalized) return [{ text, match: false }];
 
   const tokens = Array.from(
     new Set(normalized.split(" ").filter((t) => t.length > 0))
-  ).sort((a, b) => b.length - a.length);
+  )
+    .slice(0, MAX_SEARCH_TOKENS)
+    .sort((a, b) => b.length - a.length);
 
   if (tokens.length === 0) return [{ text, match: false }];
 

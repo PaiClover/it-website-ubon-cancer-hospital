@@ -42,7 +42,9 @@ export const SITE_CONFIG = {
     "ดูแลและพัฒนาระบบสารสนเทศทางการแพทย์ให้มั่นคง ปลอดภัย เพื่อสนับสนุนการรักษาผู้ป่วยโรคมะเร็งอย่างต่อเนื่อง",
   description:
     "เว็บไซต์งานเทคโนโลยีสารสนเทศ กลุ่มงานดิจิทัลการแพทย์ โรงพยาบาลมะเร็งอุบลราชธานี รวมข่าวสาร ผลงาน เอกสารเผยแพร่ คู่มือการใช้งาน แบบฟอร์มขอใช้บริการ และช่องทางติดต่อ",
-  baseUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://it-uboncancer.vercel.app",
+  baseUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    "https://it-website-ubon-cancer-hospital.vercel.app",
   locale: "th_TH",
   logo: {
     src: "/images/logo_it_ubch.png",

@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
+  MAX_SEARCH_QUERY_LENGTH,
   SEARCH_TYPES,
   searchSite,
   type SearchDocType,
@@ -17,7 +18,10 @@ const SEARCH_PAGE_SIZE = 10;
 
 export function SearchPageClient() {
   const searchParams = useSearchParams();
-  const initialQuery = searchParams.get("q") ?? "";
+  const initialQuery = (searchParams.get("q") ?? "").slice(
+    0,
+    MAX_SEARCH_QUERY_LENGTH
+  );
   const resultsTopRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState(initialQuery);
@@ -61,8 +65,9 @@ export function SearchPageClient() {
           <input
             type="search"
             value={query}
+            maxLength={MAX_SEARCH_QUERY_LENGTH}
             onChange={(event) => {
-              setQuery(event.target.value);
+              setQuery(event.target.value.slice(0, MAX_SEARCH_QUERY_LENGTH));
               setCurrentPage(1);
             }}
             placeholder="พิมพ์คำที่ต้องการค้นหา"

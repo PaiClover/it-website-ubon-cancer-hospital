@@ -10,7 +10,7 @@ export interface CookieConsentState {
 }
 
 export const CONSENT_STORAGE_KEY = "ubch_it_cookie_consent";
-const CONSENT_COOKIE_NAME = "ubch_it_consent";
+export const CONSENT_COOKIE_NAME = "ubch_it_consent";
 export const CONSENT_VERSION = 1;
 export const CONSENT_UPDATED_EVENT = "ubch:consent-updated";
 export const OPEN_COOKIE_SETTINGS_EVENT = "ubch:open-cookie-settings";
@@ -42,6 +42,16 @@ export function readStoredConsent(): CookieConsentState | null {
   }
 }
 
+export function syncConsentCookie(analytics: boolean): void {
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+
+  // บันทึกคุกกี้ความยินยอมแบบ First-party (อายุ 180 วัน) พร้อม flag Secure บน HTTPS
+  const maxAgeSeconds = 180 * 24 * 60 * 60;
+  const value = analytics ? "all" : "necessary";
+  const secureFlag = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${CONSENT_COOKIE_NAME}=${value}; Path=/; Max-Age=${maxAgeSeconds}; SameSite=Lax${secureFlag}`;
+}
+
 export function saveCookieConsent(analytics: boolean): CookieConsentState {
   const nextState: CookieConsentState = {
     necessary: true,
@@ -60,10 +70,7 @@ export function saveCookieConsent(analytics: boolean): CookieConsentState {
       // ละเว้นกรณีเบราว์เซอร์ปิด localStorage (เช่น Private Mode เข้มงวด)
     }
 
-    // บันทึกคุกกี้ความยินยอมแบบ First-party (อายุ 180 วัน)
-    const maxAgeSeconds = 180 * 24 * 60 * 60;
-    const value = analytics ? "all" : "necessary";
-    document.cookie = `${CONSENT_COOKIE_NAME}=${value}; Path=/; Max-Age=${maxAgeSeconds}; SameSite=Lax`;
+    syncConsentCookie(analytics);
 
     window.dispatchEvent(
       new CustomEvent<CookieConsentState>(CONSENT_UPDATED_EVENT, {

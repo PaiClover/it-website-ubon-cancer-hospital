@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  MAX_SEARCH_QUERY_LENGTH,
   SEARCH_TYPES,
   searchSite,
   type SearchDocType,
@@ -266,8 +267,9 @@ export function SiteSearchModal({ isOpen, onClose }: SiteSearchModalProps) {
             ref={inputRef}
             type="search"
             value={query}
+            maxLength={MAX_SEARCH_QUERY_LENGTH}
             onChange={(event) => {
-              setQuery(event.target.value);
+              setQuery(event.target.value.slice(0, MAX_SEARCH_QUERY_LENGTH));
               setActiveIndex(0);
               if (resultsContainerRef.current) {
                 resultsContainerRef.current.scrollTop = 0;

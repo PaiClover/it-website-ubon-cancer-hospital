@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import {
   CONSENT_UPDATED_EVENT,
   readStoredConsent,
+  syncConsentCookie,
 } from "@/lib/cookie-consent";
 import type { VisitorStatsPayload } from "@/lib/visitor-stats";
 
@@ -43,9 +44,17 @@ async function recordFirstVisitIfConsented(): Promise<void> {
 
   inFlightFirstVisitPost = (async () => {
     try {
+      // ให้แน่ใจว่าคุกกี้ความยินยอมถูกส่งไปพร้อมคำขอเพื่อผ่านการตรวจ PDPA ฝั่งเซิร์ฟเวอร์
+      syncConsentCookie(true);
+
       const response = await fetch("/api/stats", {
         method: "POST",
         credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Requested-With": "ubch-it-stats",
+        },
+        body: JSON.stringify({ event: "first_visit" }),
       });
       if (!response.ok) return;
 

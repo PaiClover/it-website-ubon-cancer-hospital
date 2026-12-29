@@ -150,6 +150,7 @@ export default function ContactPage() {
                 src={CONTACT_INFO.googleMap.embedUrl}
                 width="100%"
                 height="100%"
+                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
                 className="absolute inset-0 h-full w-full border-0"

@@ -1,9 +1,12 @@
+import { createHash } from "node:crypto";
+
 /**
  * ระบบจัดเก็บและอ่านสถิติการเข้าชมเว็บไซต์ (Requirement ข้อ 4)
  * - ไม่ใช้ฐานข้อมูลแบบดั้งเดิม (SQL/NoSQL)
  * - รองรับ Upstash Redis REST API (Free Tier บน Vercel Marketplace) เมื่อตั้งค่า Env Vars
  * - มีโหมดจำลองในหน่วยความจำ (Demo Store) อัตโนมัติสำหรับพัฒนาในเครื่องโดยไม่ต้องตั้งค่าเพิ่มเติม
  * - คำนวณช่วงเวลา วันนี้ / เมื่อวาน / 7 วันล่าสุด / เดือนที่แล้ว / ปีนี้ ตามเวลาประเทศไทย (Asia/Bangkok)
+ * - มีระบบ Rate Limiting แบบแฮช IP (SHA-256 ไม่เก็บ IP จริงตามหลัก PDPA) เพื่อป้องกันการยิงสคริปต์ปั่นยอด
  */
 
 export interface VisitorStatsPayload {
@@ -14,8 +17,12 @@ export interface VisitorStatsPayload {
   thisYear: number;
   total: number;
   counted: boolean;
-  mode: "upstash" | "demo";
   asOfDate: string;
+}
+
+interface RateLimitDecision {
+  allowed: boolean;
+  retryAfterSeconds?: number;
 }
 
 interface BangkokBuckets {
@@ -30,6 +37,11 @@ interface BangkokBuckets {
 const KEY_PREFIX = "ubch:it:stats";
 const DEMO_SCHEMA_VERSION = 2;
 const DEMO_LAST_7_DAY_DEFAULTS = [24, 138, 112, 96, 104, 89, 79] as const;
+
+// จำกัดอัตราการบันทึกการเข้าชมครั้งแรกต่อ IP (ออกแบบให้รองรับเครือข่าย NAT ของโรงพยาบาล แต่กันการยิงสคริปต์รัว)
+const RATE_LIMIT_10M_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_10M_MAX = 5;
+const RATE_LIMIT_24H_MAX = 30;
 
 function pad2(num: number): string {
   return String(num).padStart(2, "0");
@@ -118,6 +130,7 @@ function toSafeInt(value: number | string | null | undefined): number {
 // โหมดจำลองในหน่วยความจำเมื่อยังไม่ได้ตั้งค่า Upstash Redis (สำหรับทดสอบในเครื่องพัฒนา)
 interface DemoStatsStore {
   counters: Record<string, number>;
+  rateLimits: Map<string, { count: number; expiresAt: number }>;
   initializedForDate?: string;
   schemaVersion?: number;
 }
@@ -128,10 +141,16 @@ const globalForDemoStats = globalThis as typeof globalThis & {
 
 function getDemoStore(buckets: BangkokBuckets): DemoStatsStore {
   if (!globalForDemoStats.__ubchItDemoStats) {
-    globalForDemoStats.__ubchItDemoStats = { counters: {} };
+    globalForDemoStats.__ubchItDemoStats = {
+      counters: {},
+      rateLimits: new Map(),
+    };
   }
 
   const store = globalForDemoStats.__ubchItDemoStats;
+  if (!store.rateLimits) {
+    store.rateLimits = new Map();
+  }
 
   if (
     store.initializedForDate !== buckets.todayKey ||
@@ -149,6 +168,81 @@ function getDemoStore(buckets: BangkokBuckets): DemoStatsStore {
   }
 
   return store;
+}
+
+function hashClientIp(clientIp: string, todayKey: string): string {
+  const salt =
+    process.env.UPSTASH_REDIS_REST_TOKEN ??
+    process.env.KV_REST_API_TOKEN ??
+    "ubch-it-stats-salt";
+  return createHash("sha256")
+    .update(`${salt}:${todayKey}:${clientIp}`)
+    .digest("hex")
+    .slice(0, 24);
+}
+
+/** ตรวจสอบและนับโควตา Rate Limit ฝั่งเซิร์ฟเวอร์ (ไม่เก็บ IP จริง ใช้เฉพาะค่าแฮช) */
+export async function checkVisitRateLimit(
+  clientIp: string
+): Promise<RateLimitDecision> {
+  const now = Date.now();
+  const buckets = getBangkokDateBuckets(new Date(now));
+  const ipHash = hashClientIp(clientIp, buckets.todayKey);
+  const slot10m = Math.floor(now / RATE_LIMIT_10M_WINDOW_MS);
+  const rl10mKey = `${KEY_PREFIX}:rl:10m:${ipHash}:${slot10m}`;
+  const rl24hKey = `${KEY_PREFIX}:rl:24h:${buckets.todayKey}:${ipHash}`;
+
+  const upstash = getUpstashConfig();
+  if (upstash) {
+    try {
+      const results = await runUpstashPipeline(upstash, [
+        ["INCR", rl10mKey],
+        ["EXPIRE", rl10mKey, 660],
+        ["INCR", rl24hKey],
+        ["EXPIRE", rl24hKey, 90000],
+      ]);
+
+      const count10m = toSafeInt(results[0]?.result);
+      const count24h = toSafeInt(results[2]?.result);
+
+      if (count10m > RATE_LIMIT_10M_MAX || count24h > RATE_LIMIT_24H_MAX) {
+        return { allowed: false, retryAfterSeconds: 600 };
+      }
+      return { allowed: true };
+    } catch {
+      // หาก Upstash ขัดข้องชั่วคราว ให้ถอยกลับไปตรวจ Rate Limit ในหน่วยความจำแทน
+    }
+  }
+
+  const demo = getDemoStore(buckets);
+  for (const [key, entry] of demo.rateLimits.entries()) {
+    if (entry.expiresAt <= now) {
+      demo.rateLimits.delete(key);
+    }
+  }
+
+  const entry10m = demo.rateLimits.get(rl10mKey) ?? {
+    count: 0,
+    expiresAt: now + RATE_LIMIT_10M_WINDOW_MS,
+  };
+  entry10m.count += 1;
+  demo.rateLimits.set(rl10mKey, entry10m);
+
+  const entry24h = demo.rateLimits.get(rl24hKey) ?? {
+    count: 0,
+    expiresAt: now + 24 * 60 * 60 * 1000,
+  };
+  entry24h.count += 1;
+  demo.rateLimits.set(rl24hKey, entry24h);
+
+  if (
+    entry10m.count > RATE_LIMIT_10M_MAX ||
+    entry24h.count > RATE_LIMIT_24H_MAX
+  ) {
+    return { allowed: false, retryAfterSeconds: 600 };
+  }
+
+  return { allowed: true };
 }
 
 function sumDemoLast7Days(
@@ -192,7 +286,6 @@ export async function readVisitorStats(): Promise<VisitorStatsPayload> {
         thisYear: toSafeInt(results[8]?.result),
         total: toSafeInt(results[9]?.result),
         counted: false,
-        mode: "upstash",
         asOfDate: buckets.todayKey,
       };
     } catch {
@@ -209,7 +302,6 @@ export async function readVisitorStats(): Promise<VisitorStatsPayload> {
     thisYear: demo.counters[`year:${buckets.yearKey}`] ?? 0,
     total: demo.counters["total"] ?? 0,
     counted: false,
-    mode: "demo",
     asOfDate: buckets.todayKey,
   };
 }
@@ -257,7 +349,6 @@ export async function incrementFirstVisitStats(): Promise<VisitorStatsPayload> {
         thisYear: toSafeInt(results[4]?.result),
         total: toSafeInt(results[5]?.result),
         counted: true,
-        mode: "upstash",
         asOfDate: buckets.todayKey,
       };
     } catch {
@@ -282,7 +373,6 @@ export async function incrementFirstVisitStats(): Promise<VisitorStatsPayload> {
     thisYear: demo.counters[`year:${buckets.yearKey}`],
     total: demo.counters["total"],
     counted: true,
-    mode: "demo",
     asOfDate: buckets.todayKey,
   };
 }
